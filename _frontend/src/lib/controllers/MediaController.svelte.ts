@@ -28,18 +28,12 @@ class MediaController {
         this.alreadyInitialized = true
 
         $effect(() => {
-            if (!this.filters) {
-            }
             console.group(
                 "%cUpdating via effect",
                 "color: grey; font-weight: normal"
             )
-            this.updateMedia()
-            console.groupEnd()
-        })
-
-        $effect(() => {
             this.updateMedia(vars.clusterName)
+            console.groupEnd()
         })
 
         const keys = new PressedKeys()
@@ -67,6 +61,7 @@ class MediaController {
         orientation: "both" as string
     })
     private _filtersOverrides: typeof this.filters | null = null
+    private loadGeneration = 0
 
     public updateMedia = async (
         newCluster: string | undefined = undefined,
@@ -79,7 +74,10 @@ class MediaController {
 
         if (filters) this._filtersOverrides = filters
 
-        this.setMedia(await this.loadMedia(0, newCluster))
+        const generation = ++this.loadGeneration
+        const media = await this.loadMedia(0, newCluster)
+        if (generation !== this.loadGeneration) return
+        await this.setMedia(media)
     }
 
     // TODO: Change to event
@@ -122,9 +120,6 @@ class MediaController {
         if ([this.selectedTags, this.filters, this._filtersOverrides].length) {
         }
 
-        if (this.isCurrentlyLoadingNewMedia) return []
-        this.isCurrentlyLoadingNewMedia = true
-
         let dataPromise: ReturnType<
             typeof query<"media_query_from_database">
         > | null = null
@@ -163,19 +158,21 @@ class MediaController {
             ...m,
             tags: m.tags?.split(",").map(t => +t) || []
         }))
-        this.isCurrentlyLoadingNewMedia = false
         return processedData
     }
 
     public async loadMoreMedia() {
-        if (this.isCurrentlyLoadingNewMedia)
-            this.isCurrentlyLoadingNewMedia = true
-
-        this.setMedia(
-            this.media.concat(await this.loadMedia(this.media.length))
-        )
-
-        this.isCurrentlyLoadingNewMedia = false
+        if (this.isCurrentlyLoadingNewMedia) return
+        this.isCurrentlyLoadingNewMedia = true
+        const generation = this.loadGeneration
+        try {
+            const more = await this.loadMedia(this.media.length)
+            if (generation === this.loadGeneration) {
+                await this.setMedia(this.media.concat(more))
+            }
+        } finally {
+            this.isCurrentlyLoadingNewMedia = false
+        }
     }
 }
 

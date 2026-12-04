@@ -4,6 +4,8 @@ import { prompts } from "$lib/controllers/PromptController"
 import type { TagExtended } from "$lib/controllers/TagsController.svelte"
 import { type IconName } from "$lib/possibleIcons.svelte"
 
+import type { TorrentFileEntry } from "./torrentFileTree"
+
 interface importParams {
     cluster: string
     tags: TagExtended[]
@@ -17,7 +19,7 @@ export abstract class ImportSource {
 
     filename: string
     name?: string
-    size: number
+    size = $state(0)
     progress = $state(0)
     error = $state("")
     selected = $state<string[]>([])
@@ -120,34 +122,57 @@ export class TransmissionImportSource extends ImportSource {
     private torrentId: number
     private downloadDir: string
     private files: string[]
+    private fileEntries: TorrentFileEntry[]
 
     constructor(
         torrentId: number,
-        files: string[],
+        files: (string | TorrentFileEntry)[],
         downloadDir: string,
         name: string
     ) {
-        if (files.length > 1) {
-            super({ filename: files[0], name })
+        const entries: TorrentFileEntry[] = files.map(f =>
+            typeof f === "string" ? { name: f, length: 0 } : f
+        )
+        const fileNames = entries.map(f => f.name)
+
+        if (entries.length > 1) {
+            super({ filename: fileNames[0], name })
         } else {
-            super({ filename: files[0] })
+            super({ filename: fileNames[0], size: entries[0]?.length ?? 0 })
         }
         this.torrentId = torrentId
         this.downloadDir = downloadDir
-        this.files = files
+        this.files = fileNames
+        this.fileEntries = entries
+    }
+
+    get isMultiFile(): boolean {
+        return this.files.length > 1
+    }
+
+    get totalFiles(): number {
+        return this.files.length
     }
 
     async select(): Promise<void> {
         if (this.files.length === 1) {
             this.selected = this.files
+            this.size = this.fileEntries[0]?.length ?? 0
             return
         }
-        const filesToImport = await prompts.selectMultiple(
-            "Select files to import",
-            this.files.map(f => ({ name: f, value: f }))
+        const filesToImport = await prompts.selectTorrentFiles(
+            this.name || "Select files to import",
+            this.fileEntries,
+            this.selected
         )
-        if (filesToImport) {
+        if (filesToImport !== null) {
             this.selected = filesToImport
+            const selectedSet = new Set(filesToImport)
+            this.size = this.fileEntries.reduce(
+                (sum, entry) =>
+                    sum + (selectedSet.has(entry.name) ? entry.length : 0),
+                0
+            )
         }
     }
 

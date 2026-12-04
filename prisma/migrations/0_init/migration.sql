@@ -24,6 +24,7 @@ CREATE TABLE "Tags" (
     "tag" TEXT NOT NULL,
     "icon" TEXT,
     "collapsed" BOOLEAN NOT NULL DEFAULT false,
+    "hidden" BOOLEAN NOT NULL DEFAULT false,
     "description" TEXT,
     "parentId" INTEGER,
 
@@ -142,6 +143,48 @@ CREATE TABLE "CustomIcon" (
 );
 
 -- CreateTable
+CREATE TABLE "MediaSource" (
+    "id" SERIAL NOT NULL,
+    "name" TEXT NOT NULL,
+    "baseUrl" TEXT NOT NULL,
+    "searchEndpoint" TEXT NOT NULL,
+    "queryParam" TEXT NOT NULL DEFAULT 'tags',
+    "pageParam" TEXT NOT NULL DEFAULT 'page',
+    "limitParam" TEXT NOT NULL DEFAULT 'limit',
+    "authType" TEXT,
+    "username" TEXT,
+    "apiKey" TEXT,
+    "mapping" TEXT NOT NULL DEFAULT '{}',
+    "enabled" BOOLEAN NOT NULL DEFAULT true,
+
+    CONSTRAINT "MediaSource_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "SmartTag" (
+    "id" SERIAL NOT NULL,
+    "tagId" INTEGER NOT NULL,
+    "mediaSourceId" INTEGER NOT NULL,
+    "query" TEXT NOT NULL,
+    "isPool" BOOLEAN NOT NULL DEFAULT false,
+    "lastSyncAt" TIMESTAMP(3),
+    "status" TEXT NOT NULL DEFAULT 'idle',
+    "lastError" TEXT,
+
+    CONSTRAINT "SmartTag_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "MediaSourceReference" (
+    "id" SERIAL NOT NULL,
+    "mediaId" TEXT NOT NULL,
+    "mediaSourceId" INTEGER NOT NULL,
+    "sourceMediaId" TEXT NOT NULL,
+
+    CONSTRAINT "MediaSourceReference_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "_ClustersToCredentials" (
     "A" INTEGER NOT NULL,
     "B" INTEGER NOT NULL,
@@ -192,6 +235,15 @@ CREATE UNIQUE INDEX "ScheduledJob_name_key" ON "ScheduledJob"("name");
 CREATE UNIQUE INDEX "CustomIcon_name_key" ON "CustomIcon"("name");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "MediaSource_name_key" ON "MediaSource"("name");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "SmartTag_tagId_key" ON "SmartTag"("tagId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "MediaSourceReference_mediaSourceId_sourceMediaId_key" ON "MediaSourceReference"("mediaSourceId", "sourceMediaId");
+
+-- CreateIndex
 CREATE INDEX "_ClustersToCredentials_B_index" ON "_ClustersToCredentials"("B");
 
 -- CreateIndex
@@ -219,6 +271,18 @@ ALTER TABLE "Story" ADD CONSTRAINT "Story_clusterId_fkey" FOREIGN KEY ("clusterI
 ALTER TABLE "Session" ADD CONSTRAINT "Session_credentialsId_fkey" FOREIGN KEY ("credentialsId") REFERENCES "Credentials"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "SmartTag" ADD CONSTRAINT "SmartTag_tagId_fkey" FOREIGN KEY ("tagId") REFERENCES "Tags"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "SmartTag" ADD CONSTRAINT "SmartTag_mediaSourceId_fkey" FOREIGN KEY ("mediaSourceId") REFERENCES "MediaSource"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "MediaSourceReference" ADD CONSTRAINT "MediaSourceReference_mediaId_fkey" FOREIGN KEY ("mediaId") REFERENCES "Media"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "MediaSourceReference" ADD CONSTRAINT "MediaSourceReference_mediaSourceId_fkey" FOREIGN KEY ("mediaSourceId") REFERENCES "MediaSource"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "_ClustersToCredentials" ADD CONSTRAINT "_ClustersToCredentials_A_fkey" FOREIGN KEY ("A") REFERENCES "Clusters"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -241,3 +305,4 @@ ALTER TABLE "_MediaToTags" ADD CONSTRAINT "_MediaToTags_A_fkey" FOREIGN KEY ("A"
 
 -- AddForeignKey
 ALTER TABLE "_MediaToTags" ADD CONSTRAINT "_MediaToTags_B_fkey" FOREIGN KEY ("B") REFERENCES "Tags"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+

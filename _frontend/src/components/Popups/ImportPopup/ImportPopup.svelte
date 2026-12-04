@@ -17,6 +17,7 @@
     import ImportPopupImportablesSelection from "./ImportPopupImportablesSelection.svelte"
     import ImportPopupTransmissionSection from "./ImportPopupTransmissionSection.svelte"
     import {
+        TransmissionImportSource,
         UploadImportSource,
         UrlImportSource,
         type ImportSource
@@ -112,8 +113,24 @@
 
             <div class="sidebar-queue-entries">
                 {#each queue as queueEntry}
+                    {@const isEditableTorrent =
+                        queueEntry instanceof TransmissionImportSource &&
+                        queueEntry.isMultiFile}
+                    <!-- svelte-ignore a11y_click_events_have_key_events -->
+                    <!-- svelte-ignore a11y_no_static_element_interactions -->
                     <div
                         class="sidebar-queue-entry"
+                        class:editable={isEditableTorrent}
+                        title={isEditableTorrent
+                            ? "Click to edit selected files"
+                            : undefined}
+                        onclick={async () => {
+                            if (!isEditableTorrent) return
+                            await queueEntry.select()
+                            if (queueEntry.selected.length === 0) {
+                                queue.splice(queue.indexOf(queueEntry), 1)
+                            }
+                        }}
                         style={queueEntry.error
                             ? "background: red"
                             : queueEntry.progress
@@ -123,14 +140,21 @@
                         <Icon name={queueEntry.icon} size={0.9} />
                         <span>
                             {queueEntry.name || queueEntry.filename}
-                            {#if queueEntry.size}
+                            {#if isEditableTorrent}
+                                ({queueEntry.selected
+                                    .length}/{queueEntry.totalFiles}
+                                files{#if queueEntry.size}, {prettyBytes(
+                                        queueEntry.size
+                                    )}{/if})
+                            {:else if queueEntry.size}
                                 ({prettyBytes(queueEntry.size)})
                             {/if}
                         </span>
                         <Button
                             noMargin
                             icon="mdiClose"
-                            onclick={() => {
+                            onclick={e => {
+                                e.stopPropagation()
                                 queue.splice(queue.indexOf(queueEntry), 1)
                             }}
                             styleOverride="outline: none"
@@ -265,6 +289,10 @@
 
                 &:hover {
                     background: var(--color-dark-level-1-hover);
+                }
+
+                &.editable {
+                    cursor: pointer;
                 }
             }
         }

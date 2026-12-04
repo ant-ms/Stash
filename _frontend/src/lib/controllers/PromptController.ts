@@ -1,5 +1,7 @@
 import { mount, unmount } from "svelte"
 
+import type { TorrentFileEntry } from "$components/Popups/ImportPopup/torrentFileTree"
+import TorrentFileTreePopup from "$components/Popups/ImportPopup/TorrentFileTreePopup.svelte"
 import CodePromptPopup from "$components/Popups/Prompts/CodePromptPopup.svelte"
 import IconPromptPopup from "$components/Popups/Prompts/IconPromptPopup.svelte"
 import NotifyPromptPopup from "$components/Popups/Prompts/NotifyPromptPopup.svelte"
@@ -77,6 +79,27 @@ export const prompts = {
                 props: {
                     question,
                     options,
+                    selected: selected || [],
+                    onresult: result => {
+                        if (result != null) resolve(result)
+                        else resolve(null)
+                        unmount(element)
+                    }
+                }
+            })
+        }),
+
+    selectTorrentFiles: (
+        title: string,
+        files: TorrentFileEntry[],
+        selected: string[] = []
+    ): Promise<string[] | null> =>
+        new Promise(resolve => {
+            const element = mount(TorrentFileTreePopup, {
+                target: document.body,
+                props: {
+                    title,
+                    files,
                     selected: selected || [],
                     onresult: result => {
                         if (result != null) resolve(result)

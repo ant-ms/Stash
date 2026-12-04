@@ -33,6 +33,7 @@
             onchange={(min, max) => {
                 mediaController.filters.durationMin = min
                 mediaController.filters.durationMax = max
+                update()
             }}
         />
         <Select
