@@ -67,12 +67,17 @@ const actions = async () => {
             icon:
                 varsSvelte.layout.viewMode == "table"
                     ? "mdiViewGrid"
-                    : "mdiTable",
+                    : varsSvelte.layout.viewMode == "collections"
+                      ? "mdiFolderMultipleImage"
+                      : "mdiTable",
             label: "/View Mode",
             action: varsSvelte.layout.viewMode,
             onEnter: () => {
-                varsSvelte.layout.viewMode =
-                    varsSvelte.layout.viewMode == "grid" ? "table" : "grid"
+                const modes = ["grid", "table", "collections"] as const
+                const nextIdx =
+                    (modes.indexOf(varsSvelte.layout.viewMode) + 1) %
+                    modes.length
+                varsSvelte.layout.viewMode = modes[nextIdx]
                 get(controller).setPopup(null)
             }
         },

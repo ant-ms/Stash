@@ -7,7 +7,7 @@ class Layout {
     isFilterBarVisible = $state(false)
     windowControlsSpacerVisible = $state(false)
     isFullscreen = $state(false)
-    viewMode: "grid" | "table" = $state("grid")
+    viewMode: "grid" | "table" | "collections" = $state("grid")
 }
 
 class Vars {
