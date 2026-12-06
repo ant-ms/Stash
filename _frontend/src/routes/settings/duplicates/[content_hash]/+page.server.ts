@@ -8,7 +8,14 @@ export const load: PageServerLoad = async ({ params }) => ({
             content_hash: params.content_hash
         },
         include: {
-            tags: true
+            tags: true,
+            cluster: {
+                select: {
+                    id: true,
+                    name: true,
+                    icon: true
+                }
+            }
         }
     })
 })
