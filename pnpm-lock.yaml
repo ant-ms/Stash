@@ -75,7 +75,7 @@ importers:
         version: 3.0.2
       runed:
         specifier: ^0.38.0
-        version: 0.38.0(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(zod@4.6.7)
+        version: 0.38.0(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(zod@4.6.7)
       select-files:
         specifier: ^1.0.1
         version: 1.0.1
@@ -84,10 +84,10 @@ importers:
         version: 1.0.6
       svelte-local-storage-store:
         specifier: ^0.6.4
-        version: 0.6.4(svelte@5.59.2)
+        version: 0.6.4(svelte@5.60.2)
       svelte-markdown:
         specifier: ^0.4.1
-        version: 0.4.1(svelte@5.59.2)
+        version: 0.4.1(svelte@5.60.2)
       turndown:
         specifier: ^7.2.5
         version: 7.2.5
@@ -109,13 +109,13 @@ importers:
         version: 7.10.1
       '@sveltejs/adapter-node':
         specifier: ^5.5.8
-        version: 5.5.8(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))
+        version: 5.5.8(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))
       '@sveltejs/kit':
         specifier: ^2.70.4
-        version: 2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
+        version: 2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.2
-        version: 7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
+        version: 7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
       '@types/fuzzy-search':
         specifier: ^2.1.5
         version: 2.1.5
@@ -127,7 +127,7 @@ importers:
         version: 5.0.6
       eslint-plugin-svelte:
         specifier: 3.24.1
-        version: 3.24.1(eslint@10.3.0(jiti@2.7.0))(svelte@5.59.2)
+        version: 3.24.1(eslint@10.3.0(jiti@2.7.0))(svelte@5.60.2)
       hash-wasm:
         specifier: ^4.13.0
         version: 4.13.0
@@ -145,7 +145,7 @@ importers:
         version: 2.0.1(postcss@8.5.34)
       prettier-plugin-svelte:
         specifier: ^4.2.0
-        version: 4.2.0(prettier@3.10.1)(svelte@5.59.2)
+        version: 4.2.0(prettier@3.10.1)(svelte@5.60.2)
       pretty-bytes:
         specifier: ^7.2.0
         version: 7.2.0
@@ -171,17 +171,17 @@ importers:
         specifier: ^7.5.0
         version: 7.5.0(stylelint@18.1.0)
       svelte:
-        specifier: 5.59.2
-        version: 5.59.2
+        specifier: 5.60.2
+        version: 5.60.2
       svelte-check:
         specifier: ^4.7.8
-        version: 4.7.8(picomatch@4.0.7)(svelte@5.59.2)(typescript@7.0.2)
+        version: 4.7.8(picomatch@4.0.7)(svelte@5.60.2)(typescript@7.0.2)
       svelte-loading-spinners:
         specifier: ^0.3.6
         version: 0.3.6
       svelte-preprocess:
         specifier: ^6.0.5
-        version: 6.0.5(postcss-load-config@3.1.4(postcss@8.5.34))(postcss@8.5.34)(sass@1.108.2)(svelte@5.59.2)(typescript@7.0.2)
+        version: 6.0.5(postcss-load-config@3.1.4(postcss@8.5.34))(postcss@8.5.34)(sass@1.108.2)(svelte@5.60.2)(typescript@7.0.2)
       ts-exif-parser:
         specifier: ^0.2.2
         version: 0.2.2
@@ -3408,8 +3408,8 @@ packages:
       typescript:
         optional: true
 
-  svelte@5.59.2:
-    resolution: {integrity: sha512-XsSgJYzoRJ1GfD5IOJorwRy77eIEv8I1p+3wDQGkDIEbVd8BFXCy4PTQ8diPtuazRRHq6IWidBg2m3rDrqNtcA==}
+  svelte@5.60.2:
+    resolution: {integrity: sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==}
     engines: {node: '>=18'}
 
   tar@7.5.24:
@@ -4571,20 +4571,20 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/adapter-node@5.5.8(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))':
+  '@sveltejs/adapter-node@5.5.8(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))':
     dependencies:
       '@rollup/plugin-commonjs': 29.0.3(rollup@4.68.9)
       '@rollup/plugin-json': 6.1.0(rollup@4.68.9)
       '@rollup/plugin-node-resolve': 16.0.3(rollup@4.68.9)
       '@rollup/plugin-replace': 6.0.3(rollup@4.68.9)
-      '@sveltejs/kit': 2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
+      '@sveltejs/kit': 2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
       rollup: 4.68.9
 
-  '@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))':
+  '@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
-      '@sveltejs/vite-plugin-svelte': 7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
+      '@sveltejs/vite-plugin-svelte': 7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
       '@types/cookie': 0.6.0
       acorn: 8.19.0
       cookie: 0.6.0
@@ -4595,7 +4595,7 @@ snapshots:
       mrmime: 2.0.1
       set-cookie-parser: 3.2.3
       sirv: 3.0.2
-      svelte: 5.59.2
+      svelte: 5.60.2
       vite: 7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
@@ -4603,11 +4603,11 @@ snapshots:
 
   '@sveltejs/load-config@0.2.3': {}
 
-  '@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))':
+  '@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))':
     dependencies:
       deepmerge: 4.3.1
       obug: 3.0.0
-      svelte: 5.59.2
+      svelte: 5.60.2
       vite: 7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)
       vitefu: 1.1.4(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
 
@@ -5461,7 +5461,7 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-plugin-svelte@3.24.1(eslint@10.3.0(jiti@2.7.0))(svelte@5.59.2):
+  eslint-plugin-svelte@3.24.1(eslint@10.3.0(jiti@2.7.0))(svelte@5.60.2):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.3.0(jiti@2.7.0))
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -5473,9 +5473,9 @@ snapshots:
       postcss-load-config: 3.1.4(postcss@8.5.34)
       postcss-safe-parser: 7.1.0(postcss@8.5.34)
       semver: 7.8.6
-      svelte-eslint-parser: 1.13.0(svelte@5.59.2)
+      svelte-eslint-parser: 1.13.0(svelte@5.60.2)
     optionalDependencies:
-      svelte: 5.59.2
+      svelte: 5.60.2
     transitivePeerDependencies:
       - ts-node
 
@@ -6351,10 +6351,10 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-svelte@4.2.0(prettier@3.10.1)(svelte@5.59.2):
+  prettier-plugin-svelte@4.2.0(prettier@3.10.1)(svelte@5.60.2):
     dependencies:
       prettier: 3.10.1
-      svelte: 5.59.2
+      svelte: 5.60.2
 
   prettier@3.10.1: {}
 
@@ -6519,14 +6519,14 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.68.9
       fsevents: 2.3.3
 
-  runed@0.38.0(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(zod@4.6.7):
+  runed@0.38.0(@sveltejs/kit@2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(zod@4.6.7):
     dependencies:
       dequal: 2.0.3
       esm-env: 1.2.2
       lz-string: 1.5.0
-      svelte: 5.59.2
+      svelte: 5.60.2
     optionalDependencies:
-      '@sveltejs/kit': 2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.59.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
+      '@sveltejs/kit': 2.70.4(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1)))(svelte@5.60.2)(typescript@7.0.2)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.108.2)(yaml@2.9.1))
       zod: 4.6.7
 
   sade@1.8.1:
@@ -6715,7 +6715,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svelte-check@4.7.8(picomatch@4.0.7)(svelte@5.59.2)(typescript@7.0.2):
+  svelte-check@4.7.8(picomatch@4.0.7)(svelte@5.60.2)(typescript@7.0.2):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@sveltejs/load-config': 0.2.3
@@ -6723,7 +6723,7 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picocolors: 1.1.1
       sade: 1.8.1
-      svelte: 5.59.2
+      svelte: 5.60.2
       typescript: 7.0.2
     transitivePeerDependencies:
       - picomatch
@@ -6732,7 +6732,7 @@ snapshots:
     dependencies:
       dropzone: 5.9.3
 
-  svelte-eslint-parser@1.13.0(svelte@5.59.2):
+  svelte-eslint-parser@1.13.0(svelte@5.60.2):
     dependencies:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1
@@ -6742,30 +6742,30 @@ snapshots:
       postcss-selector-parser: 7.2.1
       semver: 7.8.6
     optionalDependencies:
-      svelte: 5.59.2
+      svelte: 5.60.2
 
   svelte-loading-spinners@0.3.6: {}
 
-  svelte-local-storage-store@0.6.4(svelte@5.59.2):
+  svelte-local-storage-store@0.6.4(svelte@5.60.2):
     dependencies:
-      svelte: 5.59.2
+      svelte: 5.60.2
 
-  svelte-markdown@0.4.1(svelte@5.59.2):
+  svelte-markdown@0.4.1(svelte@5.60.2):
     dependencies:
       '@types/marked': 5.0.2
       marked: 5.1.2
-      svelte: 5.59.2
+      svelte: 5.60.2
 
-  svelte-preprocess@6.0.5(postcss-load-config@3.1.4(postcss@8.5.34))(postcss@8.5.34)(sass@1.108.2)(svelte@5.59.2)(typescript@7.0.2):
+  svelte-preprocess@6.0.5(postcss-load-config@3.1.4(postcss@8.5.34))(postcss@8.5.34)(sass@1.108.2)(svelte@5.60.2)(typescript@7.0.2):
     dependencies:
-      svelte: 5.59.2
+      svelte: 5.60.2
     optionalDependencies:
       postcss: 8.5.34
       postcss-load-config: 3.1.4(postcss@8.5.34)
       sass: 1.108.2
       typescript: 7.0.2
 
-  svelte@5.59.2:
+  svelte@5.60.2:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
