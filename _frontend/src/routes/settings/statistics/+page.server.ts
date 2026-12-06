@@ -78,7 +78,7 @@ export const load: PageServerLoad = async () => {
                 tag: true,
                 _count: {
                     select: {
-                        Media: { where: { deleted: false } }
+                        media: { where: { deleted: false } }
                     }
                 }
             },
