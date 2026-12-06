@@ -93,46 +93,67 @@
     main {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: var(--space-md);
 
-        padding: 0.75rem;
-        border-radius: 3px;
+        padding: var(--space-lg);
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-lg);
 
-        background: var(--color-dark-level-base);
+        background: var(--color-dark-level-1);
+        box-shadow: var(--shadow-xs);
 
-        .header,
-        .row,
-        .footer {
+        .header {
             display: flex;
-            gap: 0.5rem;
+            gap: var(--space-sm);
             align-items: center;
+
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--divider-color);
+
+            font-size: var(--text-md);
+
+            b {
+                font-weight: var(--weight-semibold);
+            }
         }
 
         .row {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
 
             span {
                 flex-grow: 1;
+                font-size: var(--text-sm);
+                color: var(--color-text-muted);
             }
 
             input {
-                width: 10rem;
-                padding: 0.2rem 0.4rem;
-                border: 1px solid var(--border-color-base);
-                border-radius: 3px;
+                width: 10.5rem;
+                padding: var(--space-xs) var(--space-sm);
+                border: 1px solid var(--border-color-1);
+                border-radius: var(--radius-sm);
 
-                font-size: 0.85rem;
+                font-family: var(--font-mono);
+                font-size: var(--text-xs);
                 color: inherit;
 
-                background: var(--color-dark-level-1);
+                background: var(--color-dark-level-lower);
 
                 &:disabled {
-                    opacity: 0.4;
+                    opacity: 0.45;
                 }
             }
         }
 
         .footer {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
             justify-content: flex-end;
+
+            margin-top: auto;
+            padding-top: var(--space-xs);
         }
     }
 </style>

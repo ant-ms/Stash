@@ -47,14 +47,19 @@
 
 <style lang="scss">
     main {
-        z-index: 10;
+        z-index: 20;
 
+        padding: var(--space-xs);
         border: 1px solid var(--border-color-1);
-        border-radius: 0.5em;
-
-        // padding: 5px 0;
+        border-radius: var(--radius-md);
 
         background: var(--color-dark-level-base);
-        box-shadow: 0 0.2rem 0.5rem 0 hsl(var(--dropdown-shadow-color) / 0.4);
+        box-shadow: var(--shadow-md);
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2xs);
+        }
     }
 </style>

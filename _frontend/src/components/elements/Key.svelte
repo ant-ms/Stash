@@ -56,20 +56,23 @@
 
         width: 1.75em;
         height: 1.75em;
-        margin-left: 0.25em;
-        border: 1px solid hsl(0, 0%, 17%);
-        border-radius: 5px;
+        margin-left: var(--space-xs);
+        border: 1px solid var(--border-color-1);
+        border-radius: var(--radius-xs);
 
-        background: hsl(0, 0%, 7%);
-        box-shadow:
-            rgba(0, 0, 0, 0.3) 0px 1px 3px 0px,
-            rgba(0, 0, 0, 0.2) 0px 1px 2px 0px;
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: var(--weight-medium);
+        color: var(--color-text);
+
+        background: var(--color-dark-level-2);
+        box-shadow: var(--shadow-xs);
 
         &.compact {
-            width: 1.25em;
-            height: 1.25em;
-            margin-left: 0.2em;
-            border-radius: 4px;
+            width: 1.35em;
+            height: 1.35em;
+            margin-left: var(--space-2xs);
+            border-radius: var(--radius-xs);
         }
     }
 </style>

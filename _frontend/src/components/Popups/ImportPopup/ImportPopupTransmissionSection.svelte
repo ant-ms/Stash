@@ -12,6 +12,7 @@
 
     const { queue = $bindable() }: { queue: ImportSource[] } = $props()
 
+    let loading = $state(true)
     let data: {
         files: { bytesCompleted: number; length: number; name: string }[]
         id: number
@@ -20,21 +21,31 @@
         downloadDir: string
     }[] = $state([])
 
+    const availableTorrents = $derived(
+        data.filter(d => !queue.some(q => q.filename === d.files[0]?.name))
+    )
+
     onMount(async () => {
-        data = await query("getAllCompletedTorrents", {})
+        try {
+            data = await query("getAllCompletedTorrents", {})
+        } finally {
+            loading = false
+        }
     })
 </script>
 
-{#if !data.length}
+{#if loading}
     <p>Loading...</p>
+{:else if !availableTorrents.length}
+    <p>No completed torrents available.</p>
 {:else}
     <FuzzyTemplate
-        {data}
+        data={availableTorrents}
         searchAttributes={["name"]}
         onselected={async torrent => {
             const newSource = new TransmissionImportSource(
                 torrent.id,
-                torrent.files.map(f => f.name),
+                torrent.files.map(f => ({ name: f.name, length: f.length })),
                 torrent.downloadDir,
                 torrent.name
             )
@@ -45,10 +56,6 @@
             }
 
             queue.push(newSource)
-            const valuesInQueue = queue.map(q => q.filename)
-            data = [...data].filter(
-                d => !valuesInQueue.includes(d.files[0].name)
-            )
         }}
     >
         {#snippet children(result)}
@@ -68,15 +75,31 @@
     </FuzzyTemplate>
 {/if}
 
-<style>
+<style lang="scss">
     .transmission-row {
-        display: grid;
-        grid-template-columns: 30px 310px 1px;
+        display: flex;
+        gap: var(--space-sm);
+        align-items: center;
+        width: 100%;
 
         span:nth-child(2) {
-            /*background: #333;
-            border-radius: 5px;
-            padding: 3px;*/
+            overflow: hidden;
+            flex: 1;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        span:nth-child(3) {
+            flex-shrink: 0;
+
+            padding: var(--space-2xs) var(--space-xs);
+            border-radius: var(--radius-pill);
+
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+
+            background: var(--color-dark-level-1);
         }
     }
 </style>

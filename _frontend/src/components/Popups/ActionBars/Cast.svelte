@@ -298,10 +298,10 @@
         justify-content: center;
 
         width: 64px;
-        height: calc(100% - 1em);
-        padding-top: 0.5em;
-        padding-bottom: 0.5em;
-        border-left: 1px solid var(--border-color-1);
+        height: calc(100% - var(--space-lg));
+        padding-top: var(--space-sm);
+        padding-bottom: var(--space-sm);
+        border-left: 1px solid var(--divider-color);
 
         background: var(--color-dark-level-1);
 
@@ -322,15 +322,19 @@
             align-items: center;
             justify-content: center;
 
-            width: 45px;
-            height: 37px;
-            margin: 0.25em;
+            width: 44px;
+            height: 36px;
+            margin: var(--space-xs);
             border: 1px solid transparent;
-            border-radius: 0.35em;
+            border-radius: var(--radius-md);
 
             transition:
-                background 100ms,
-                border 100ms;
+                background var(--transition-fast),
+                border-color var(--transition-fast);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
 
             &:disabled {
                 pointer-events: none;
@@ -340,8 +344,8 @@
             @media (hover: hover) and (pointer: fine) {
 
                 &:not(:disabled):hover {
-                    border: 1px solid var(--border-color-1-hover);
-                    background: var(--border-color-1);
+                    border-color: var(--border-color-1-hover);
+                    background: var(--color-dark-level-2);
                 }
             }
         }
@@ -358,19 +362,22 @@
 
             div {
                 width: 5px;
-                background: var(--border-color-1);
-                transition: height 150ms;
+                background: var(--accent-foreground);
+                transition: height var(--transition-fast);
             }
 
             video {
                 position: absolute;
-                right: 1em;
+                right: var(--space-lg);
                 transform: translateY(-50%);
 
                 display: none;
 
                 height: 85px;
-                border-radius: 5px;
+                border: 1px solid var(--border-color-1);
+                border-radius: var(--radius-md);
+
+                box-shadow: var(--shadow-lg);
             }
 
             &:hover video {

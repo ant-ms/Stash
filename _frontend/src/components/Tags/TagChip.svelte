@@ -53,23 +53,43 @@
         cursor: pointer;
         user-select: none;
 
-        display: flex;
-        gap: 5px;
+        display: inline-flex;
+        gap: var(--space-xs);
         align-items: center;
 
-        margin: 0.15em;
-        margin-right: 0.25em;
-        padding: 0.3em 0.5em;
-        border: 1px solid var(--color-dark-level-1);
-        border-radius: 3px;
+        margin: var(--space-2xs);
+        padding: var(--space-2xs) var(--space-sm);
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-pill);
 
+        font-size: var(--text-xs);
+        font-weight: var(--weight-medium);
+        line-height: var(--leading-tight);
         text-transform: capitalize;
 
         background: var(--color-dark-level-2);
 
+        transition:
+            background var(--transition-fast),
+            border-color var(--transition-fast),
+            transform var(--duration-fast) var(--ease-spring);
+
+        &:active {
+            transform: scale(0.97);
+        }
+
         &.compact {
             cursor: default;
-            padding: 0.25em 0.4em;
+            padding: 2px var(--space-xs);
+            border-radius: var(--radius-sm);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+
+            &:hover {
+                border-color: var(--border-color-1-hover);
+                background: var(--color-dark-level-2-hover);
+            }
         }
     }
 </style>

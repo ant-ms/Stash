@@ -196,7 +196,7 @@
     <div
         class="controls"
         data-force-dark-mode
-        style="width: {videoElementWidth - 32}px"
+        style="width: min({videoElementWidth - 24}px, calc(100% - 24px))"
     >
         <Button
             transparentButton
@@ -230,14 +230,16 @@
                 thumbIsLifted = false
             }}
         >
-            <div
-                class="track-before"
-                style="width: {playbackPercentage}%"
-            ></div>
-            <div
-                class="track-after"
-                style="width: {100 - playbackPercentage}%"
-            ></div>
+            <div class="track">
+                <div
+                    class="track-before"
+                    style="width: {playbackPercentage}%"
+                ></div>
+                <div
+                    class="track-after"
+                    style="width: {100 - playbackPercentage}%"
+                ></div>
+            </div>
             <div class="thumb" style="left: {playbackPercentage}%"></div>
             {#if layout.current == "desktop" && !disableSeeking}
                 <video
@@ -252,7 +254,7 @@
                 </video>
             {/if}
         </div>
-        <div>
+        <div class="time-display">
             <span
                 >{formatDuration(currentTime)} / {formatDuration(
                     duration
@@ -286,27 +288,43 @@
         .controls {
             position: absolute;
             right: 0;
-            bottom: 0;
+            bottom: var(--space-md);
             left: 0;
-            transform: translate(-8px);
 
             display: flex;
-            gap: 1rem;
+            gap: var(--space-md);
             align-items: center;
-            justify-self: center;
 
-            padding: 1rem;
+            box-sizing: border-box;
+            margin: 0 auto;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+
+            background: rgba(14, 14, 18, 0.72);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-lg);
+
+            transition:
+                opacity var(--duration-normal) var(--ease-standard),
+                transform var(--duration-normal) var(--ease-standard);
 
             :global(main.mobile:not(.toolbar-hidden)) & {
-                padding-right: 0.5rem;
-                padding-bottom: 0;
-                padding-left: 0.5rem;
+                bottom: var(--space-xs);
+                padding: var(--space-xs) var(--space-sm);
+            }
+
+            .time-display {
+                flex-shrink: 0;
+
+                font-family: var(--font-mono);
+                font-size: var(--text-xs);
+                font-variant-numeric: tabular-nums;
+                color: rgba(255, 255, 255, 0.82);
+                white-space: nowrap;
             }
 
             .range {
-                $height: 12px;
-                $border-radius: 4px;
-
                 cursor: pointer;
 
                 position: relative;
@@ -315,41 +333,55 @@
                 flex-grow: 1;
                 align-items: center;
 
-                height: $height;
+                height: 20px;
 
-                // TODO: Transition/animation
+                .track {
+                    overflow: hidden;
+                    display: flex;
+
+                    width: 100%;
+                    height: 6px;
+                    border-radius: var(--radius-pill);
+
+                    transition: height var(--transition-fast);
+                }
 
                 .track-before {
-                    height: $height;
-                    border-top-left-radius: $border-radius;
-                    border-bottom-left-radius: $border-radius;
-                    background: rgba(255, 255, 255, 0.5);
+                    height: 100%;
+                    background: rgba(255, 255, 255, 0.88);
                 }
 
                 .track-after {
-                    height: $height;
-                    border-radius: 2px;
-                    border-top-right-radius: $border-radius;
-                    border-bottom-right-radius: $border-radius;
-
-                    background: rgba(50, 50, 50, 0.5);
+                    height: 100%;
+                    background: rgba(255, 255, 255, 0.22);
                 }
 
                 .thumb {
                     position: absolute;
                     top: 50%;
-                    transform: translate(-50%, -50%);
+                    transform: translate(-50%, -50%) scale(0.9);
 
-                    width: 8px;
-                    height: $height + 8px;
-                    border-radius: 4px;
+                    width: 14px;
+                    height: 14px;
+                    border-radius: var(--radius-pill);
 
-                    background: white;
+                    background: #fff;
+                    box-shadow: var(--shadow-sm);
 
-                    transition: height 200ms;
+                    transition:
+                        transform var(--transition-fast),
+                        box-shadow var(--transition-fast);
+                }
 
-                    &:hover {
-                        height: $height + 12px;
+                &:hover {
+
+                    .track {
+                        height: 9px;
+                    }
+
+                    .thumb {
+                        transform: translate(-50%, -50%) scale(1.1);
+                        box-shadow: var(--shadow-md);
                     }
                 }
 
@@ -364,11 +396,14 @@
 
                 & > video {
                     position: absolute;
-                    bottom: 40px;
+                    bottom: 34px;
                     transform: translate(-50%);
 
-                    width: 150px;
-                    border-radius: 5px;
+                    width: 160px;
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    border-radius: var(--radius-md);
+
+                    box-shadow: var(--shadow-lg);
                 }
             }
         }
@@ -378,8 +413,12 @@
         cursor: none;
 
         .controls {
+            pointer-events: none;
+            transform: translateY(4px);
             opacity: 0;
-            transition: opacity 0.5s;
+            transition:
+                opacity var(--duration-slow) var(--ease-standard),
+                transform var(--duration-slow) var(--ease-standard);
         }
     }
 </style>

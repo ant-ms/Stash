@@ -11,16 +11,19 @@
 </script>
 
 <main class:mobile={layout.current == "mobile"}>
-    <Button
-        icon="mdiBackspaceOutline"
-        onclick={() => {
-            selectedMediaIds.set([])
-            mediaController.selectedTags = []
-        }}
-    >
-        Clear
-    </Button>
-    <SidebarSection>
+    <div class="clear-action">
+        <Button
+            size="small"
+            icon="mdiBackspaceOutline"
+            onclick={() => {
+                selectedMediaIds.set([])
+                mediaController.selectedTags = []
+            }}
+        >
+            Clear selection
+        </Button>
+    </div>
+    <SidebarSection title="Tags">
         {#each Object.values(tagsController.tagMap)
             .filter(t => !t.parentId)
             .sort( (a, b) => (page.params.cluster == "Camp Buddy" ? b.tag.localeCompare(a.tag) : b.count + b.indirectCount - (a.count + a.indirectCount)) ) as tag}
@@ -33,13 +36,23 @@
     main {
         scrollbar-width: none;
         scroll-padding: 38px;
-        overflow: scroll;
-        max-height: calc(100vh - 69px);
+
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+
+        max-height: calc(100vh - 64px);
+        padding-bottom: var(--space-lg);
+
+        .clear-action {
+            padding: 0 var(--space-xs);
+        }
 
         &.mobile {
-            max-height: calc(100vh - 56px - 1rem);
-            padding-top: 0.5rem;
-            padding-bottom: 0.5rem;
+            max-height: calc(100vh - 56px - var(--space-lg));
+            padding-top: var(--space-sm);
+            padding-bottom: var(--space-sm);
         }
     }
 </style>

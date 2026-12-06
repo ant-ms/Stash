@@ -65,7 +65,7 @@
         <textarea bind:value={content} id="contentTextarea" cols="120" rows="30"
         ></textarea>
 
-        <div style="display: flex; justify-content: right">
+        <div class="submit-row">
             <Button card onclick={submitStory} icon="mdiSend">Create</Button>
         </div>
     </main>
@@ -75,11 +75,33 @@
     main {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 0.5em;
+        gap: var(--space-md);
+        padding: var(--space-xs);
 
         label {
             display: grid;
-            grid-template-columns: 100px 1fr;
+            grid-template-columns: 96px 1fr;
+            gap: var(--space-sm);
+            align-items: center;
+
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
+        }
+
+        input,
+        textarea {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
+        }
+
+        .submit-row {
+            display: flex;
+            justify-content: flex-end;
         }
     }
 </style>

@@ -5,73 +5,93 @@
     import varsSvelte from "$lib/vars.svelte"
 
     import Button from "./elements/Button.svelte"
-
-    let clientWidth: number
 </script>
 
 {#if varsSvelte.selectedMedias.length}
-    <main style="width: {clientWidth - 8}px">
-        <Button
-            card
-            icon="mdiGroup"
-            disabled={varsSvelte.selectedMedias.length <= 1}
-            onclick={() => {
-                fetch(`/api/group-together`, {
-                    method: "POST",
-                    // TODO: rework this completely
-                    body: JSON.stringify(
-                        varsSvelte.selectedMedias.map(media => media.id)
-                    )
-                }).then(() => invalidateAll())
-            }}>Group</Button
-        >
+    <main>
+        <div class="group">
+            <Button
+                card
+                icon="mdiGroup"
+                disabled={varsSvelte.selectedMedias.length <= 1}
+                onclick={() => {
+                    fetch(`/api/group-together`, {
+                        method: "POST",
+                        // TODO: rework this completely
+                        body: JSON.stringify(
+                            varsSvelte.selectedMedias.map(media => media.id)
+                        )
+                    }).then(() => invalidateAll())
+                }}>Group</Button
+            >
 
-        <Button
-            card
-            icon="mdiUngroup"
-            disabled={varsSvelte.selectedMedias.length > 1}
-        >
-            Ungroup
-        </Button>
+            <Button
+                card
+                icon="mdiUngroup"
+                disabled={varsSvelte.selectedMedias.length > 1}
+            >
+                Ungroup
+            </Button>
 
-        <Button
-            noMargin
-            onclick={() => {
-                varsSvelte.selectedMedias = []
-            }}
-            icon="mdiSelectionOff"
-        >
-            Clear Selection ({varsSvelte.selectedMedias.length})
-        </Button>
-        <div style="flex-grow: 1"></div>
-        <Button card icon="mdiPencil">Rename</Button>
-        <Button
-            card
-            icon="mdiTagPlus"
-            onclick={() => addTagToMedia(varsSvelte.selectedMedias)}
-            >Add Tag</Button
-        >
-        <Button
-            card
-            icon="mdiTagMinus"
-            onclick={() => removeTagFromMedia(varsSvelte.selectedMedias)}
-        >
-            Remove Tag
-        </Button>
+            <Button
+                noMargin
+                onclick={() => {
+                    varsSvelte.selectedMedias = []
+                }}
+                icon="mdiSelectionOff"
+            >
+                Clear Selection ({varsSvelte.selectedMedias.length})
+            </Button>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="group">
+            <Button card icon="mdiPencil">Rename</Button>
+            <Button
+                card
+                icon="mdiTagPlus"
+                onclick={() => addTagToMedia(varsSvelte.selectedMedias)}
+                >Add Tag</Button
+            >
+            <Button
+                card
+                icon="mdiTagMinus"
+                onclick={() => removeTagFromMedia(varsSvelte.selectedMedias)}
+            >
+                Remove Tag
+            </Button>
+        </div>
     </main>
-    <div style="height: 50px" bind:clientWidth></div>
 {/if}
 
-<style>
+<style lang="scss">
     main {
-        position: fixed;
+        position: sticky;
         z-index: 99;
-        /* width: calc(100% - 1rem); */
+        top: 0;
+
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        align-items: center;
 
-        padding: 4.25px;
-        border-bottom: 1px solid var(--color-dark-level-2);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--divider-color);
 
-        background: var(--color-dark-level-base);
+        background: var(--surface-glass);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-sm);
+
+        .group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            align-items: center;
+        }
+
+        .spacer {
+            flex-grow: 1;
+        }
     }
 </style>

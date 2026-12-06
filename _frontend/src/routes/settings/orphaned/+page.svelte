@@ -40,23 +40,27 @@
         {#snippet children({ entry })}
             <td>
                 <a href="{page.data.serverURL}/file/{entry}">{entry}</a>
-                {#each data.clusters as cluster}
+                <div class="orphan-actions">
+                    {#each data.clusters as cluster}
+                        <Button
+                            card
+                            size="small"
+                            noMargin
+                            onclick={() => {
+                                importOrphan(cluster.id, entry)
+                            }}
+                        >
+                            {cluster.name}
+                        </Button>
+                    {/each}
                     <Button
                         noMargin
+                        icon="mdiTrashCan"
                         onclick={() => {
-                            importOrphan(cluster.id, entry)
+                            deleteOrphan(entry)
                         }}
-                    >
-                        {cluster.name}
-                    </Button>
-                {/each}
-                <Button
-                    noMargin
-                    icon="mdiTrashCan"
-                    onclick={() => {
-                        deleteOrphan(entry)
-                    }}
-                />
+                    />
+                </div>
             </td>
         {/snippet}
     </Table>
@@ -65,11 +69,35 @@
 <style lang="scss">
     td {
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
         align-items: center;
-        justify-content: end;
+        justify-content: space-between;
 
         a {
+            overflow: hidden;
             flex-grow: 1;
+
+            min-width: 180px;
+
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text);
+            text-decoration: none;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            &:hover {
+                color: var(--accent-foreground);
+                text-decoration: underline;
+            }
+        }
+
+        .orphan-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            align-items: center;
         }
     }
 </style>

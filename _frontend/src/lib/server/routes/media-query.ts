@@ -5,6 +5,15 @@ import prisma from "$lib/server/prisma"
 
 import { sortingMethods } from "../../../types"
 import { protectEndpoint } from "../protect-endpoint"
+import {
+    assembleCountOfTagsFilter,
+    assembleDurationFilter,
+    assembleFavouritesOnlyFilter,
+    assembleMinResolutionFilter,
+    assembleOrientationFilter,
+    assembleSpecialFilterAttributeFilter,
+    generateTagsFilterParts
+} from "./media-query-filters"
 
 export const media_query_from_database = async (
     d: {
@@ -75,7 +84,7 @@ export const media_query_from_database = async (
             ${tagsFilterParts.whereClause}
             ${assembleFavouritesOnlyFilter(d.favouritesOnly)}
             ${assembleSpecialFilterAttributeFilter(d.specialFilterAttribute)}
-            ${assembleMinResultionFilter(d.minResolution)}
+            ${assembleMinResolutionFilter(d.minResolution)}
             ${assembleDurationFilter(d.durationMin, d.durationMax)}
             ${assembleOrientationFilter(d.orientation)}
         GROUP BY
@@ -85,98 +94,6 @@ export const media_query_from_database = async (
         LIMIT ${PAGE_SIZE}
         OFFSET ${d.offset}
     `)
-}
-
-const assembleMinResultionFilter = (minResolution: number | null) => {
-    if (!minResolution) return ""
-    return /*sql*/ `
-    AND (
-        "Media"."width" >= ${minResolution}
-        OR
-
-        "Media"."height" >= ${minResolution}
-    )
-  `
-}
-
-const generateTagsFilterParts = (
-    tags: number[],
-    traverse: boolean,
-    includeTaggedTags: boolean
-): { cte: string; whereClause: string } => {
-    if (tags.length === 0) return { cte: "", whereClause: "" }
-    const baseList = tags.join(",")
-
-    // 1) If traverse: build a recursive CTE to get all descendant tags
-    let cte = ""
-    let tagSource = `(${baseList})`
-    if (traverse) {
-        cte = `
-    WITH RECURSIVE tag_tree(id) AS (
-      SELECT id FROM "Tags" WHERE id IN (${baseList})
-      UNION ALL
-      SELECT c.id
-      FROM "Tags" c
-      JOIN tag_tree t ON c."parentId" = t.id
-    )`
-        tagSource = `(SELECT id FROM tag_tree)`
-    }
-
-    // 2) Build the pivot‐table predicates:
-    //    - B = tag.id in our set
-    //    - if includeTaggedTags: A = tag.id in our set
-    const predicates = [`"_MediaToTags"."B" IN ${tagSource}`]
-    if (includeTaggedTags) {
-        // Use subquery to find tags that are tagged with our target tags
-        predicates.push(`"_MediaToTags"."B" IN (
-            SELECT "_TagToTag"."A"
-            FROM "_TagToTag"
-            WHERE "_TagToTag"."B" IN (${baseList})
-        )`)
-    }
-    const pivotWhere = predicates.join(" OR ")
-
-    // 3) Return components separately
-    return {
-        cte: cte,
-        whereClause: /*sql*/ `
-    AND "Media"."id" IN (
-      SELECT "_MediaToTags"."A"
-      FROM "_MediaToTags"
-      WHERE ${pivotWhere}
-    )
-    `
-    }
-}
-
-// Keep this for backward compatibility
-const assembleTagsFilter = (
-    tags: number[],
-    traverse: boolean,
-    includeTaggedTags: boolean
-): string => {
-    const parts = generateTagsFilterParts(tags, traverse, includeTaggedTags)
-    return parts.cte + parts.whereClause
-}
-
-const assembleFavouritesOnlyFilter = (favouritesOnly: boolean) => {
-    if (!favouritesOnly) return ""
-    return /*sql*/ `
-      AND "Media"."favourited" = true
-    `
-}
-
-const assembleSpecialFilterAttributeFilter = (
-    specialFilterAttribute: string | null
-) => {
-    if (!specialFilterAttribute) return ""
-    if (specialFilterAttribute == "show_unknown")
-        return /*sql*/ `
-        AND "Media"."specialFilterAttribute" IS NULL
-      `
-    return /*sql*/ `
-      AND "Media"."specialFilterAttribute" = '${specialFilterAttribute}'
-    `
 }
 
 const assembleOrderBy = async (
@@ -202,42 +119,4 @@ const assembleOrderBy = async (
     return /*sql*/ `
       ORDER BY ${sortingMethods[method].orderBy}
     `
-}
-
-const assembleCountOfTagsFilter = (countOfTags: number) => {
-    if (countOfTags < 0) return ""
-    return /*sql*/ `
-        HAVING COUNT("Tags"."id") = ${countOfTags}
-    `
-}
-
-const assembleDurationFilter = (durationMin: number, durationMax: number) => {
-    if (durationMin === 0 && durationMax === 60) return ""
-    if (durationMin === 0 && durationMax === 0)
-        return /*sql*/ `
-        AND "Media"."type" LIKE 'image%'
-    `
-    if (durationMin === 0)
-        return /*sql*/ `
-        AND ("Media"."type" LIKE 'image%' OR ("Media"."type" LIKE 'video%' AND "Media"."duration" <= ${durationMax * 60}))
-    `
-    if (durationMax === 60)
-        return /*sql*/ `
-        AND "Media"."type" LIKE 'video%' AND "Media"."duration" >= ${durationMin * 60}
-    `
-    return /*sql*/ `
-        AND "Media"."type" LIKE 'video%' AND "Media"."duration" >= ${durationMin * 60} AND "Media"."duration" <= ${durationMax * 60}
-    `
-}
-
-const assembleOrientationFilter = (orientation: string) => {
-    if (orientation === "vertical")
-        return /*sql*/ `
-            AND "Media"."height" >= "Media"."width"
-        `
-    if (orientation === "horizontal")
-        return /*sql*/ `
-            AND "Media"."width" >= "Media"."height"
-        `
-    return ""
 }

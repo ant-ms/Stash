@@ -25,22 +25,22 @@
 
 <Table headers={["", "Name", "Size", "Bitrate"]} data={media}>
     {#snippet children({ entry })}
-        <td
-            style=" position: relative; display: block;width: 100px; height: 100px;"
-        >
-            <GridThumbnail
-                medium={entry}
-                disableIntersectionDetection
-                rigidAspectRatio
-            />
+        <td class="thumb-cell">
+            <div class="thumb-box">
+                <GridThumbnail
+                    medium={entry}
+                    disableIntersectionDetection
+                    rigidAspectRatio
+                />
+            </div>
         </td>
         <td class="name">
             {entry.name}
         </td>
-        <td>
+        <td class="metric">
             {formatBytes(entry.sizeBytes)}
         </td>
-        <td>
+        <td class="metric">
             {formatBytes(entry.sizeBytes / entry.duration)} / s
         </td>
     {/snippet}
@@ -48,12 +48,30 @@
 
 <style lang="scss">
     td {
-        padding: 0.5rem;
-        border-bottom: 1px solid var(--border-color-1);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--divider-color);
         vertical-align: middle;
 
+        &.thumb-cell {
+            width: 112px;
+        }
+
+        .thumb-box {
+            overflow: hidden;
+            width: 100px;
+            border-radius: var(--radius-sm);
+        }
+
         &.name {
-            font-weight: 500;
+            font-weight: var(--weight-medium);
+        }
+
+        &.metric {
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            font-variant-numeric: tabular-nums;
+            color: var(--color-text-muted);
+            white-space: nowrap;
         }
     }
 </style>

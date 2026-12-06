@@ -38,7 +38,7 @@
     </tbody>
 </table>
 
-<style>
+<style lang="scss">
     tr {
         position: relative;
 

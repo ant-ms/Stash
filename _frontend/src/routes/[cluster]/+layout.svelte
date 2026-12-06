@@ -20,13 +20,18 @@
 <style lang="scss">
     main {
         display: grid;
+
         width: 100vw;
         height: 100vh;
+        height: 100dvh;
+
+        background: var(--color-dark-level-base);
 
         &.mobile {
             grid-template-columns: 1fr;
             grid-template-rows: 1fr auto;
             height: 100vh;
+            height: 100dvh;
         }
     }
 </style>

@@ -21,22 +21,35 @@
 
 <style lang="scss">
     main {
-        display: flex;
-        gap: 1em;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--space-lg);
 
         section {
             display: flex;
             flex-direction: column;
-            gap: 0.25em;
+            gap: var(--space-xs);
 
-            padding: 0.75em;
-            border: 1px solid var(--border-color-1);
-            border-radius: 0.5em;
+            padding: var(--space-lg);
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--radius-lg);
 
-            background: var(--color-dark-level-base);
+            background: var(--color-dark-level-1);
+            box-shadow: var(--shadow-xs);
+
+            span {
+                font-size: var(--text-xs);
+                font-weight: var(--weight-semibold);
+                color: var(--color-text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
 
             b {
-                font-size: 2.5rem;
+                font-size: 2.25rem;
+                font-weight: var(--weight-semibold);
+                font-variant-numeric: tabular-nums;
+                line-height: var(--leading-tight);
             }
         }
     }

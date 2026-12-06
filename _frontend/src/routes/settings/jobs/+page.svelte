@@ -10,12 +10,12 @@
 
     let { data } = $props()
 
-    const colourPalletteStatus = {
-        created: "#eed18c",
-        running: "#6fb5e0",
-        completed: "grey",
-        failed: "red",
-        invalid: "red"
+    const statusBadgeClass = {
+        created: "status-created",
+        running: "status-running",
+        completed: "status-completed",
+        failed: "status-failed",
+        invalid: "status-invalid"
     } as const
 
     let jobDetails: null | (typeof data.jobs)[number] = $state(null)
@@ -49,28 +49,30 @@
         </Button>
     {/snippet}
 
-    <Table headers={["ID", "Name", "Status"]} data={data.jobs}>
-        {#snippet children({ entry })}
-            <td>{entry.id}</td>
-            <td>{entry.name}</td>
-            <td
-                style="
-        color: {colourPalletteStatus[
-                    entry.status as keyof typeof colourPalletteStatus
-                ]}
-        "
-            >
-                {entry.status}
-            </td>
-            <td class="floating">
-                <Button
-                    noMargin
-                    icon="mdiInformation"
-                    onclick={() => (jobDetails = entry)}
-                />
-            </td>
-        {/snippet}
-    </Table>
+    <div class="table-scroll">
+        <Table headers={["ID", "Name", "Status", ""]} data={data.jobs}>
+            {#snippet children({ entry })}
+                <td class="mono">{entry.id}</td>
+                <td>{entry.name}</td>
+                <td>
+                    <span
+                        class="status-badge {statusBadgeClass[
+                            entry.status as keyof typeof statusBadgeClass
+                        ] ?? ''}"
+                    >
+                        {entry.status}
+                    </span>
+                </td>
+                <td class="actions-cell">
+                    <Button
+                        noMargin
+                        icon="mdiInformation"
+                        onclick={() => (jobDetails = entry)}
+                    />
+                </td>
+            {/snippet}
+        </Table>
+    </div>
 </SettingsPageContent>
 
 {#if jobDetails}
@@ -107,14 +109,66 @@
 {/if}
 
 <style lang="scss">
-    .floating {
-        position: absolute;
-        top: 0;
-        right: 0;
-        padding-top: 2px;
+    .table-scroll {
+        overflow-x: auto;
+    }
+
+    .mono {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-text-muted);
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+
+        padding: var(--space-2xs) var(--space-sm);
+        border-radius: var(--radius-pill);
+
+        font-size: var(--text-xs);
+        font-weight: var(--weight-medium);
+        text-transform: capitalize;
+
+        &.status-created {
+            color: var(--color-warning);
+            background: var(--color-warning-bg);
+        }
+
+        &.status-running {
+            color: var(--accent-foreground);
+            background: var(--accent-soft);
+        }
+
+        &.status-completed {
+            color: var(--color-success);
+            background: var(--color-success-bg);
+        }
+
+        &.status-failed,
+        &.status-invalid {
+            color: var(--color-danger);
+            background: var(--color-danger-bg);
+        }
+    }
+
+    .actions-cell {
+        width: 1%;
+        text-align: right;
     }
 
     pre {
         overflow: auto;
+
+        margin: 0;
+        padding: var(--space-md);
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-md);
+
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
+
+        background: var(--color-dark-level-lower);
     }
 </style>

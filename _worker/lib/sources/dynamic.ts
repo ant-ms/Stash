@@ -61,13 +61,68 @@ const parseMapping = (configMapping: string): MappingConfig => {
   }
 };
 
+const MAX_429_RETRIES = 10;
+const DEFAULT_RETRY_DELAY_MS = 2000;
+const MAX_RETRY_DELAY_MS = 60000;
+
+const parseRetryAfterMs = (retryAfter: string | null): number | null => {
+  if (!retryAfter) return null;
+
+  const seconds = Number(retryAfter);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return Math.ceil(seconds * 1000);
+  }
+
+  const dateMs = Date.parse(retryAfter);
+  if (!Number.isNaN(dateMs)) {
+    return Math.max(0, dateMs - Date.now());
+  }
+
+  return null;
+};
+
+const fetchWithRateLimitRetry = async (
+  url: string,
+  init?: RequestInit
+): Promise<Response> => {
+  let attempt = 0;
+
+  while (true) {
+    const response = await fetch(url, init);
+    if (response.status !== 429 || attempt >= MAX_429_RETRIES) {
+      return response;
+    }
+
+    const headerDelay = parseRetryAfterMs(response.headers.get("retry-after"));
+    const backoffDelay = Math.min(
+      DEFAULT_RETRY_DELAY_MS * Math.pow(2, attempt),
+      MAX_RETRY_DELAY_MS
+    );
+    const waitMs = headerDelay !== null ? headerDelay : backoffDelay;
+
+    console.warn(
+      `[dynamic source] 429 Too Many Requests for ${url}; waiting ${waitMs}ms (attempt ${attempt + 1}/${MAX_429_RETRIES})`
+    );
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+    attempt++;
+  }
+};
+
 export const createSourceFetcher = (config: any) => ({
   fetchMedia: async (query: string, options: { isPool?: boolean; page?: number } = {}): Promise<SourceMedia[]> => {
     const mapping = parseMapping(config.mapping);
     const url = new URL(`${config.baseUrl}${config.searchEndpoint}`);
     
     if (config.queryParam) {
-      url.searchParams.append(config.queryParam, options.isPool ? `pool:${query}` : query);
+      const baseQuery = options.isPool ? `pool:${query}` : query;
+      const negativeTerms = Array.isArray(mapping.negativeTags)
+        ? mapping.negativeTags
+            .map((t) => String(t).trim())
+            .filter(Boolean)
+            .map((t) => (t.startsWith("-") ? t : `-${t}`))
+        : [];
+      const fullQuery = [baseQuery, ...negativeTerms].filter(Boolean).join(" ");
+      url.searchParams.append(config.queryParam, fullQuery);
     }
     
     if (mapping.pageParam) {
@@ -78,7 +133,7 @@ export const createSourceFetcher = (config: any) => ({
       url.searchParams.append(mapping.limitParam, String(mapping.limit));
     }
 
-    const response = await fetch(url.toString(), { headers: buildHeaders(config) });
+    const response = await fetchWithRateLimitRetry(url.toString(), { headers: buildHeaders(config) });
     if (!response.ok) throw new Error(`Fetch failed: ${response.status} ${response.statusText}`);
 
     const dataText = await response.text();
@@ -105,7 +160,7 @@ export const createSourceFetcher = (config: any) => ({
 
     const url = new URL(`${config.baseUrl}${mapping.poolNameEndpoint.replace("{id}", poolId)}`);
     try {
-      const response = await fetch(url.toString(), { headers: buildHeaders(config) });
+      const response = await fetchWithRateLimitRetry(url.toString(), { headers: buildHeaders(config) });
       if (!response.ok) return poolId;
       
       const data = await response.json();

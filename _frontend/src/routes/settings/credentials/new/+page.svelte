@@ -52,12 +52,26 @@
 <style lang="scss">
     main {
         display: grid;
-        gap: 0.5rem;
+        gap: var(--space-md);
+        min-width: min(340px, 80vw);
 
         label {
             display: grid;
             grid-template-columns: 100px 1fr;
+            gap: var(--space-sm);
             align-items: center;
+
+            span {
+                font-size: var(--text-sm);
+                font-weight: var(--weight-medium);
+                color: var(--color-text-muted);
+            }
+
+            input {
+                box-sizing: border-box;
+                width: 100%;
+                padding: var(--space-xs) var(--space-sm);
+            }
         }
     }
 </style>

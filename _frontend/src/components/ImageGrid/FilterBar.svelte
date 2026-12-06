@@ -6,6 +6,7 @@
     import { SUBJECT_TYPES } from "$lib/constants"
     import { layout } from "$lib/context"
     import { mediaController } from "$lib/controllers/MediaController.svelte"
+    import vars from "$lib/vars.svelte"
 
     import { sortingMethods } from "../../types"
 
@@ -33,6 +34,7 @@
             onchange={(min, max) => {
                 mediaController.filters.durationMin = min
                 mediaController.filters.durationMax = max
+                update()
             }}
         />
         <Select
@@ -129,6 +131,23 @@
 
     <div class="group toggles">
         <Button
+            icon={vars.layout.viewMode == "collections"
+                ? "mdiFolderMultipleImage"
+                : "mdiViewGridOutline"}
+            active={vars.layout.viewMode == "collections"}
+            onclick={() => {
+                vars.layout.viewMode =
+                    vars.layout.viewMode == "collections"
+                        ? "grid"
+                        : "collections"
+            }}
+            title={vars.layout.viewMode == "collections"
+                ? "Exit Collections view"
+                : "Collections view"}
+            card
+            noMargin
+        />
+        <Button
             icon={mediaController.filters.favouritesOnly
                 ? "mdiStar"
                 : "mdiStarOutline"}
@@ -181,21 +200,34 @@
 
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
+        gap: var(--space-md);
+        align-items: center;
+        justify-content: space-between;
 
-        margin-top: -1em;
-        margin-right: -1em;
-        margin-bottom: 1rem;
-        margin-left: -1em;
-        padding: 0.5rem;
-        border-bottom: 1px solid var(--border-color-base);
+        margin-top: calc(var(--space-lg) * -1);
+        margin-right: calc(var(--space-lg) * -1);
+        margin-bottom: var(--space-lg);
+        margin-left: calc(var(--space-lg) * -1);
+        padding: var(--space-sm) var(--space-lg);
+        border-bottom: 1px solid var(--divider-color);
 
-        background: var(--color-dark-level-1);
+        background: var(--surface-glass);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-xs);
+
+        transition:
+            background var(--transition-fast),
+            border-color var(--transition-fast);
 
         .group {
             display: flex;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
             align-items: center;
+        }
+
+        .group.toggles {
+            gap: var(--space-xs);
         }
 
         &.mobile {
@@ -203,24 +235,27 @@
             top: unset;
 
             flex-direction: column;
-            gap: 1.5rem; // Increased gap between groups
+            gap: var(--space-xl);
+            align-items: stretch;
 
-            margin-top: 0;
-            margin-right: 0;
-            margin-bottom: 0;
-            margin-left: 0;
+            margin: 0;
+            padding: var(--space-sm) 0;
             border: none;
             border-radius: 0;
 
             background: transparent;
+            backdrop-filter: none;
+            box-shadow: none;
 
             .group {
                 display: flex;
-                flex-direction: column; // Force groups to stack vertically
-                gap: 0.75rem;
+                flex-direction: column;
+                gap: var(--space-md);
                 align-items: stretch;
 
                 width: 100%;
+
+                /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
 
                 :global(main) {
                     width: 100% !important;
@@ -228,7 +263,7 @@
             }
 
             .group.toggles {
-                flex-direction: row; // Keep primary toggles together horizontally if they fit
+                flex-direction: row;
                 justify-content: space-around;
             }
         }

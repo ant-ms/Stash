@@ -2,6 +2,10 @@ import type { Cookies } from "@sveltejs/kit"
 
 import prisma from "../prisma"
 import { protectEndpoint } from "../protect-endpoint"
+import {
+    assembleDurationFilter,
+    assembleFavouritesOnlyFilter
+} from "./media-query-filters"
 
 export const tags_query_from_database = async (
     d: {
@@ -14,22 +18,9 @@ export const tags_query_from_database = async (
 ) => {
     await protectEndpoint(d.cluster || "", cookies)
 
-    const durationFilter = (() => {
-        if (d.durationMin === 0 && d.durationMax === 60) return ""
-        if (d.durationMin === 0 && d.durationMax === 0)
-            return /*sql*/ `AND "Media"."type" LIKE 'image%'`
-        if (d.durationMin === 0)
-            return /*sql*/ `AND ("Media"."type" LIKE 'image%' OR ("Media"."type" LIKE 'video%' AND "Media"."duration" <= ${d.durationMax * 60}))`
-        if (d.durationMax === 60)
-            return /*sql*/ `AND "Media"."type" LIKE 'video%' AND "Media"."duration" >= ${d.durationMin * 60}`
-        return /*sql*/ `AND "Media"."type" LIKE 'video%' AND "Media"."duration" >= ${d.durationMin * 60} AND "Media"."duration" <= ${d.durationMax * 60}`
-    })()
+    const durationFilter = assembleDurationFilter(d.durationMin, d.durationMax)
 
-    const favouriteFilter = d.favouritesOnly
-        ? /*sql*/ `
-        AND "Media"."favourited" = true
-    `
-        : ""
+    const favouriteFilter = assembleFavouritesOnlyFilter(d.favouritesOnly)
 
     return (await prisma.$queryRawUnsafe(/*sql*/ `
         WITH RECURSIVE
@@ -58,12 +49,14 @@ export const tags_query_from_database = async (
                     "Tags"
                 LEFT JOIN "_MediaToTags" ON "_MediaToTags"."B" = "Tags"."id"
                 LEFT JOIN "Media" ON "_MediaToTags"."A" = "Media"."id"
-                ${
-                    d.cluster
-                        ? `WHERE
-                    "Media"."clustersId" = (SELECT id FROM "Clusters" WHERE "Clusters"."name" = '${d.cluster}')`
-                        : ""
-                }
+                    AND "Media"."deleted" = false
+                    ${
+                        d.cluster
+                            ? `AND "Media"."clustersId" = (SELECT id FROM "Clusters" WHERE "Clusters"."name" = '${d.cluster}')`
+                            : ""
+                    }
+                    ${durationFilter}
+                    ${favouriteFilter}
                 GROUP BY
                     "Tags"."id"
             ),

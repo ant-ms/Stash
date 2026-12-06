@@ -69,13 +69,18 @@
 <style lang="scss">
     main {
         display: flex;
-        gap: 1rem;
-        margin: 0.5rem;
+        gap: var(--space-lg);
+        margin: var(--space-sm);
 
         .column {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: var(--space-lg);
+
+            img {
+                border-radius: var(--radius-md);
+                box-shadow: var(--shadow-sm);
+            }
         }
     }
 </style>

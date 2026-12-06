@@ -86,10 +86,11 @@
         </Button>
     {/snippet}
 
-    <Table
-        headers={["Id", "Icon", "Name", "Type", "Media Count", "Storage Usage"]}
-        data={data.clusters}
-    >
+    <div class="table-scroll">
+        <Table
+            headers={["Id", "Icon", "Name", "Type", "Media Count", "Storage Usage"]}
+            data={data.clusters}
+        >
         {#snippet children({ entry })}
             {@const mediaCountByClusterImages =
                 data.mediaCountByClusterImages.find(
@@ -173,22 +174,37 @@
             </td>
         {/snippet}
     </Table>
+    </div>
 </SettingsPageContent>
 
 <style lang="scss">
+    .table-scroll {
+        overflow-x: auto;
+    }
+
     td {
         position: relative;
 
         .floating {
             position: absolute;
-            top: 0;
-            right: 0;
+            top: 50%;
+            right: var(--space-xs);
+            transform: translateY(-50%);
+
+            opacity: 0;
+
+            transition: opacity var(--transition-fast);
         }
 
-        &:not(:hover) {
+        &:hover .floating,
+        &:focus-within .floating {
+            opacity: 1;
+        }
+
+        @media (hover: none) {
 
             .floating {
-                display: none;
+                opacity: 1;
             }
         }
     }

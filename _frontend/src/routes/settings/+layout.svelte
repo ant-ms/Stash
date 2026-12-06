@@ -10,18 +10,17 @@
 </script>
 
 <main class:mobile={layout.current == "mobile"}>
-    <!-- TODO: Mobile support -->
     <section class="sidebar">
         {#if layout.current != "mobile"}
             <div
-                style="display: flex;
-
--webkit-app-region: drag;"
+                class="sidebar-top"
                 style:justify-content={varsSvelte.layout.isElectron
-                    ? "right"
-                    : "left"}
+                    ? "flex-end"
+                    : "flex-start"}
             >
-                <Button icon="mdiArrowLeft" onclick={() => goto("/")} />
+                <Button icon="mdiArrowLeft" onclick={() => goto("/")}
+                    >Library</Button
+                >
             </div>
         {/if}
 
@@ -86,12 +85,14 @@
 
         <div class="divider"></div>
 
-        <Button icon="mdiChartBar" href="/settings/statistics"
-            >Statistics</Button
-        >
-        <Button icon="mdiInformationOutline" href="/settings/about"
-            >About</Button
-        >
+        <div class="sidebar-footer">
+            <Button icon="mdiChartBar" href="/settings/statistics"
+                >Statistics</Button
+            >
+            <Button icon="mdiInformationOutline" href="/settings/about"
+                >About</Button
+            >
+        </div>
     </section>
 
     <div class="content">
@@ -108,36 +109,86 @@
 <style lang="scss">
     main {
         display: grid;
-        grid-template-columns: 234px 1fr;
+        grid-template-columns: 248px 1fr;
         height: 100vh;
+        height: 100dvh;
 
         .sidebar {
-            overflow: hidden;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
 
-            padding: 5px 0;
-            border-right: 1px solid var(--border-color-base);
+            padding: var(--space-sm) 0;
+            border-right: 1px solid var(--divider-color);
 
-            background: var(--color-dark-level-1);
+            background: var(--color-dark-level-lower);
+
+            .sidebar-top {
+                display: flex;
+
+                margin-bottom: var(--space-sm);
+                padding: 0 var(--space-xs) var(--space-sm);
+                border-bottom: 1px solid var(--divider-color);
+
+                -webkit-app-region: drag;
+            }
 
             .divider {
                 flex-grow: 1;
+            }
+
+            .sidebar-footer {
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-2xs);
+
+                margin-top: var(--space-sm);
+                padding-top: var(--space-sm);
+                border-top: 1px solid var(--divider-color);
             }
         }
 
         .content {
             overflow: hidden;
             flex-grow: 1;
+            min-width: 0;
             background: var(--color-dark-level-base);
         }
 
-        .mobileBottomBar {
-            grid-column: span 2;
-        }
-
         &.mobile {
-            grid-template-columns: 60px 1fr;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr;
+
+            .sidebar {
+                overflow-x: auto;
+                overflow-y: hidden;
+                flex-direction: row;
+                gap: var(--space-xs);
+                align-items: center;
+
+                padding: var(--space-xs) var(--space-sm);
+                border-right: none;
+                border-bottom: 1px solid var(--divider-color);
+
+                :global(.sidebar-section),
+                .sidebar-footer {
+                    display: contents;
+                }
+
+                :global(.section-title),
+                .divider {
+                    display: none;
+                }
+
+                :global(a) {
+                    flex-shrink: 0;
+                    margin: 0 !important;
+                }
+            }
+
+            .content {
+                height: 100%;
+            }
         }
     }
 </style>

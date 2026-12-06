@@ -168,17 +168,20 @@
     }}
     once
     top={500}
-    style={`position: relative; border-radius: 3px; overflow: hidden`}
+    style="position: relative; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-xs);"
 >
     {#snippet children({ intersecting })}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div
             ondragstart={dragStartHandler}
             bind:this={element}
+            class="thumb-card"
             class:selectedExists={varsSvelte.selectedMedias.length != 0}
             class:selected={varsSvelte.selectedMedias.some(
                 m => m.id === medium.id
             )}
+            class:active={!disableActive &&
+                mediaController.visibleMedium?.id == medium.id}
             class:rigidAspectRatio
             onmousemove={processSeeking}
             ontouchmove={processSeeking}
@@ -210,6 +213,8 @@
                     bind:this={thumbElement}
                 />
 
+                <div class="hover-overlay" aria-hidden="true"></div>
+
                 {#if medium.type.startsWith("video") && showSeekPreview}
                     <video
                         src="{page.data
@@ -218,48 +223,36 @@
                         bind:this={seekVideo}
                         muted
                         preload="auto"
-                        style="
-                            position: absolute;
-                            z-index: 100;
-                            top: 0; left: 0;
-
-                            width: 100%;
-                            height: 100%;
-
-                            object-fit: cover;
-                        "
+                        class="seek-preview"
                     >
                         <track kind="captions" />
                     </video>
                 {/if}
 
                 {#if parent}
-                    <div style="position: absolute; top: 0.25em; left: 0.25em;">
-                        <Icon name="mdiFolderMultiple" size={0.8} />
+                    <div class="thumb-badge badge-parent">
+                        <Icon name="mdiFolderMultiple" size={0.75} />
                     </div>
                 {/if}
 
                 {#if medium.favourited}
-                    <div
-                        style="position: absolute; right: 0.25em; bottom: 0.25em;"
-                    >
-                        <Icon name="mdiStar" size={0.8} />
+                    <div class="thumb-badge badge-fav">
+                        <Icon name="mdiStar" size={0.75} />
                     </div>
                 {/if}
 
                 {#if varsSvelte.isInSubjectEditingMode}
-                    <div
-                        style="position: absolute; bottom: 0.25em; left: 0.25em;"
-                    >
+                    <div class="thumb-badge badge-subject">
                         {#if SUBJECT_TYPES.some(s => s.value == medium.specialFilterAttribute || medium.specialFilterAttributeGuess)}
                             <Icon
                                 nameAlt={SUBJECT_TYPES.find(
                                     s =>
                                         s.value == medium.specialFilterAttribute
                                 )?.icon}
+                                size={0.85}
                             />
                         {:else}
-                            <Icon name="mdiHelp" />
+                            <Icon name="mdiHelp" size={0.85} />
                         {/if}
                     </div>
                 {/if}
@@ -269,58 +262,145 @@
 </IntersectionObserver>
 
 <style lang="scss">
-    img {
-        cursor: pointer;
+    .thumb-card {
         user-select: none;
+        scroll-margin: var(--space-md);
 
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
+        position: relative;
 
-        width: 100%;
-        height: 100%;
+        overflow: hidden;
 
-        box-shadow:
-            rgba(0, 0, 0, 0.2) 0px 1px 3px 0px,
-            rgba(0, 0, 0, 0.12) 0px 1px 2px 0px;
+        border-radius: var(--radius-md);
 
         transition:
-            filter 200ms,
-            transform 200ms;
-
-        &.active {
-            transform: scale(1.04);
-        }
-    }
-
-    div:not(.selected) {
-        @media (hover: hover) and (pointer: fine) {
-
-            img:not(.disableZoom):hover {
-                transform: scale(1.04);
-                filter: brightness(0.85);
-            }
-        }
-    }
-
-    div {
-        user-select: none;
-        scroll-margin: 11px;
-        // height: calc(100% - 2px);
-        // position: relative;
-
-        filter: grayscale(0);
+            filter var(--transition-normal),
+            opacity var(--transition-normal),
+            box-shadow var(--transition-normal);
 
         -webkit-tap-highlight-color: transparent;
 
+        svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        img {
+            cursor: pointer;
+            user-select: none;
+
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            transition:
+                filter var(--transition-normal),
+                transform var(--transition-normal);
+
+            &.active {
+                transform: scale(1.03);
+            }
+        }
+
+        .hover-overlay {
+            pointer-events: none;
+
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+
+            opacity: 0;
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.42) 0%,
+                rgba(0, 0, 0, 0.08) 40%,
+                transparent 100%
+            );
+
+            transition: opacity var(--transition-fast);
+        }
+
+        .seek-preview {
+            position: absolute;
+            z-index: 10;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .thumb-badge {
+            pointer-events: none;
+
+            position: absolute;
+            z-index: 2;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: var(--space-2xs) var(--space-xs);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-pill);
+
+            color: #fff;
+
+            background: rgba(12, 12, 14, 0.65);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-xs);
+
+            &.badge-parent {
+                top: var(--space-xs);
+                left: var(--space-xs);
+            }
+
+            &.badge-fav {
+                right: var(--space-xs);
+                bottom: var(--space-xs);
+                color: var(--color-warning);
+            }
+
+            &.badge-subject {
+                bottom: var(--space-xs);
+                left: var(--space-xs);
+            }
+        }
+
+        &.active {
+            outline: 2px solid var(--accent-foreground);
+            outline-offset: -2px;
+        }
+
+        &:not(.selected) {
+            @media (hover: hover) and (pointer: fine) {
+
+                &:hover {
+
+                    .hover-overlay {
+                        opacity: 1;
+                    }
+
+                    img:not(.disableZoom) {
+                        transform: scale(1.04);
+                        filter: brightness(0.92);
+                    }
+                }
+            }
+        }
+
         &.selectedExists {
-            filter: grayscale(1);
+            opacity: 0.55;
+            filter: saturate(0.35);
         }
 
         &.selected {
+            opacity: 1;
             filter: none;
+            box-shadow: var(--shadow-md);
 
             img {
                 outline: 3px solid var(--accent);

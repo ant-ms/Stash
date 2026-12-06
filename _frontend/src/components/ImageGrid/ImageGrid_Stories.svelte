@@ -78,16 +78,18 @@
     <main class="stories-grid">
         {#await pageData.streamed.stories then stories}
             {#each stories as story}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <!-- svelte-ignore a11y_no_static_element_interactions -->
-                <div class="story" onclick={() => selectStory(story)}>
+                <button
+                    type="button"
+                    class="story"
+                    onclick={() => selectStory(story)}
+                >
                     <div class="title">
                         {story.title}
                     </div>
                     <div class="date">
                         {new Date(story.date).toISOString().slice(0, 10)}
                     </div>
-                </div>
+                </button>
             {/each}
         {/await}
     </main>
@@ -97,12 +99,13 @@
     @import url("https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap");
 
     .content {
-        max-width: 55em;
+        max-width: 48rem;
         margin: auto;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
 
-        font-family: Noto Serif;
         font-family: "Literata", serif;
-        font-size: 1rem;
+        font-size: var(--text-md);
+        line-height: 1.75;
         text-align: justify;
 
         .content-body {
@@ -113,7 +116,7 @@
         :global(h4),
         :global(h5),
         :global(h6) {
-            font-weight: 500;
+            font-weight: var(--weight-medium);
         }
 
         :global(p),
@@ -122,26 +125,33 @@
         :global(h4),
         :global(h5),
         :global(h6) {
-            padding: 0 0.65rem;
+            padding: 0 var(--space-md);
             border-right: 3px solid transparent;
             border-left: 3px solid transparent;
-            transition: border 350ms;
+            transition: border-color var(--transition-normal);
         }
 
         .header {
             display: flex;
             justify-content: center;
 
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--divider-color);
+
             h1 {
-                margin-top: 0;
+                margin: 0;
+
                 font-size: 2.25rem;
                 font-weight: 800;
+                line-height: var(--leading-tight);
+                text-align: center;
             }
         }
 
         :global(h2) {
             font-size: 1.75rem;
-            font-weight: 600;
+            font-weight: var(--weight-semibold);
 
             &:first-child {
                 margin-top: 0;
@@ -149,52 +159,88 @@
         }
 
         :global(p) {
-            font-weight: 400;
-            letter-spacing: 0.3px;
+            font-weight: var(--weight-regular);
+            letter-spacing: 0.2px;
 
             &:hover {
-                border-left: 3px solid #ccc;
+                border-left-color: var(--accent-foreground);
             }
         }
 
         :global(hr) {
-            margin: 1.5em 0;
+            margin: var(--space-xl) 0;
+            border: none;
+            border-top: 1px solid var(--divider-color);
         }
     }
 
     main.stories-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-        gap: 0.5em;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: var(--space-md);
 
         .story {
+            all: unset;
+
             cursor: pointer;
 
-            padding: 0.5em;
-            border: 1px solid var(--border-color-1-hover);
-            border-radius: 0.35em;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: var(--space-md);
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--radius-lg);
 
             background: var(--color-dark-level-1);
+            box-shadow: var(--shadow-xs);
 
-            &:hover {
-                border: 1px solid var(--border-color-1);
-                background: var(--color-dark-level-2);
-            }
+            transition:
+                background var(--transition-fast),
+                border-color var(--transition-fast),
+                transform var(--transition-normal),
+                box-shadow var(--transition-normal);
 
             .title {
-                height: 120px;
-                padding: 0.5em;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 4;
+                line-clamp: 4;
+
+                height: 112px;
+                padding: var(--space-xs);
+
+                font-size: var(--text-base);
+                font-weight: var(--weight-medium);
+                line-height: var(--leading-normal);
             }
 
             .date {
                 display: flex;
                 justify-content: center;
 
-                margin: 0.25em;
+                margin-top: var(--space-sm);
+                padding-top: var(--space-xs);
+                border-top: 1px solid var(--divider-color);
 
-                font-size: 14px;
+                font-family: var(--font-mono);
+                font-size: var(--text-xs);
+                color: var(--color-text-muted);
+            }
 
-                opacity: 0.8;
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+
+                &:hover {
+                    transform: translateY(-2px);
+                    border-color: var(--border-color-1-hover);
+                    background: var(--color-dark-level-1-hover);
+                    box-shadow: var(--shadow-md);
+                }
             }
         }
     }

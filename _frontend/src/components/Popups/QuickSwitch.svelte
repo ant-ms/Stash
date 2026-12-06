@@ -107,39 +107,61 @@
 <style lang="scss">
     main {
         display: grid;
-        gap: 1rem;
+        gap: var(--space-md);
+        min-width: min(520px, 85vw);
 
         input {
-            margin: -0.5rem;
+            margin: calc(var(--space-sm) * -1);
             margin-bottom: 0;
-            padding: 0.5rem;
+            padding: var(--space-md) var(--space-lg);
             border: none;
-            border-bottom: 1px solid var(--border-color-1);
+            border-bottom: 1px solid var(--divider-color);
+            border-radius: 0;
 
-            font-size: 1rem;
+            font-size: var(--text-md);
+
+            background: transparent;
+
+            &:focus-visible {
+                box-shadow: none;
+            }
         }
 
         .search-result-section {
             display: grid;
-            gap: 0.5rem;
+            gap: var(--space-xs);
 
             .result-row {
+                cursor: pointer;
+
                 display: flex;
-                gap: 0.5rem;
-                padding: 0.25rem;
-                border-radius: 0.25rem;
+                gap: var(--space-sm);
+                align-items: center;
+
+                padding: var(--space-sm) var(--space-md);
+                border: 1px solid transparent;
+                border-radius: var(--radius-md);
+
+                transition:
+                    background var(--transition-fast),
+                    border-color var(--transition-fast);
 
                 .icon {
                     display: flex;
+                    flex-shrink: 0;
                     align-items: center;
                     justify-content: center;
-                    border-radius: 0.5rem;
+
+                    width: 24px;
+                    height: 24px;
+                    border-radius: var(--radius-sm);
                 }
 
                 .label {
                     display: flex;
                     flex-grow: 1;
                     align-items: center;
+                    font-weight: var(--weight-medium);
                 }
 
                 .action {
@@ -147,17 +169,26 @@
                     align-items: center;
                     justify-content: center;
 
-                    padding: 0.25rem 0.5rem;
-                    border-radius: 0.5rem;
+                    padding: var(--space-2xs) var(--space-sm);
+                    border: 1px solid var(--border-color-base);
+                    border-radius: var(--radius-sm);
 
-                    font-size: 14px;
+                    font-size: var(--text-xs);
+                    color: var(--color-text-muted);
 
-                    background-color: var(--color-dark-level-3);
+                    background-color: var(--color-dark-level-2);
                 }
 
                 &.selected {
+                    border-color: var(--border-color-1-hover);
                     background-color: var(--color-dark-level-2);
-                    outline: 1px solid var(--border-color-1);
+                }
+
+                @media (hover: hover) and (pointer: fine) {
+
+                    &:hover {
+                        background-color: var(--color-dark-level-1-hover);
+                    }
                 }
             }
         }
@@ -165,29 +196,33 @@
         .currently-selected-section {
             display: flex;
             justify-content: space-between;
-            padding: 0.25rem;
+            padding: var(--space-xs);
             padding-top: 0;
 
             .badge {
                 display: flex;
                 align-items: center;
 
-                padding: 0.25rem 0.5rem;
+                padding: var(--space-xs) var(--space-sm);
                 border: 1px solid var(--border-color-1);
-                border-radius: 0.5rem;
+                border-radius: var(--radius-md);
 
                 background-color: var(--color-dark-level-2);
 
                 span {
-                    margin-left: 0.5rem;
+                    margin-left: var(--space-sm);
                 }
             }
         }
 
         &.mobile {
+            min-width: unset;
 
             input {
+                margin: 0;
                 border: 1px solid var(--border-color-1);
+                border-radius: var(--radius-md);
+                background: var(--color-dark-level-1);
             }
         }
     }

@@ -49,6 +49,7 @@
 
 <!-- TODO: Maybe we can get rid of the href? -->
 <a
+    role={href ? undefined : "button"}
     class:loading
     {download}
     {href}
@@ -92,7 +93,7 @@
     </div>
 
     {#if count}
-        <div class="section" style="filter: opacity(0.6)">
+        <div class="section count">
             <span>{count}</span>
         </div>
     {/if}
@@ -108,11 +109,9 @@
 {/if} -->
 
 <style lang="scss">
-    @use "sass:color";
-
     a {
         --outline-size: 1px;
-        --border-radius: 0.35em;
+        --border-radius: var(--radius-sm);
 
         cursor: pointer;
         user-select: none;
@@ -122,40 +121,67 @@
         align-items: center;
         justify-content: space-between;
 
-        padding: 0.5em 0.75em;
+        padding: 0.45em 0.75em;
         border-radius: var(--border-radius);
 
+        font-size: var(--text-sm);
+        font-weight: var(--weight-medium);
+        color: var(--color-text);
         text-decoration: none;
 
         outline: 1px solid transparent;
 
         transition:
-            outline 100ms,
-            background 100ms,
-            transform 200ms;
+            outline-color var(--transition-fast),
+            background var(--transition-fast),
+            color var(--transition-fast),
+            box-shadow var(--transition-fast),
+            transform var(--duration-fast) var(--ease-spring);
 
         -webkit-app-region: no-drag;
         -webkit-tap-highlight-color: transparent;
 
         &:not(.noMargin) {
-            margin: 0.15em 0.5em;
+            margin: var(--space-2xs) var(--space-sm);
+        }
+
+        &:focus-visible {
+            box-shadow: var(--focus-ring);
+        }
+
+        &:active:not(.disabled):not(.transparentButton) {
+            transform: scale(0.98);
+        }
+
+        &.small {
+            padding: 0.3em 0.55em;
+            font-size: var(--text-xs);
+        }
+
+        &.large {
+            padding: 0.65em 1em;
+            border-radius: var(--radius-md);
+            font-size: var(--text-md);
         }
 
         &.card {
-            margin: 0.25em;
+            margin: var(--space-xs);
+
             background: var(--color-dark-level-2);
+            box-shadow: var(--shadow-xs);
             outline: 1px solid var(--border-color-1);
             outline-offset: calc(var(--outline-size) * -1);
 
             &:hover {
                 background: var(--color-dark-level-2-hover) !important;
+                box-shadow: var(--shadow-sm);
                 outline: 1px solid var(--border-color-1-hover) !important;
             }
         }
 
         &.disabled {
             pointer-events: none;
-            opacity: 75%;
+            opacity: 0.55;
         }
 
         &.loading {
@@ -174,7 +200,9 @@
             align-items: center;
             justify-content: center;
 
-            background: rgba(0, 0, 0, 0.25);
+            border-radius: inherit;
+
+            background: var(--surface-overlay);
         }
 
         &.loading::before {
@@ -182,29 +210,33 @@
 
             position: absolute;
             z-index: 2;
-            top: calc(50% - 2px);
+            top: 50%;
             left: 50%;
 
             width: 1em;
             height: 1em;
             margin: -0.5em 0 0 -0.5em;
-            border: 3px solid transparent;
-            border-top-color: white;
-            border-radius: 50%;
+            border: 2.5px solid transparent;
+            border-top-color: currentcolor;
+            border-radius: var(--radius-pill);
 
             animation: spin 0.7s linear infinite;
         }
 
         &.highlighted {
-            background: var(--color-dark-level-3);
-            outline: 1px solid var(--border-color-1);
+            color: var(--accent-contrast);
+
+            background: var(--accent);
+            box-shadow: var(--shadow-xs);
+            outline: 1px solid var(--accent);
             outline-offset: calc(var(--outline-size) * -1);
 
             @media (hover: hover) and (pointer: fine) {
 
                 &:hover {
-                    background: var(--color-dark-level-2-hover);
-                    outline: 1px solid var(--border-color-1-hover);
+                    background: var(--accent-hover) !important;
+                    box-shadow: var(--shadow-sm);
+                    outline: 1px solid var(--accent-hover) !important;
                     outline-offset: calc(var(--outline-size) * -1);
                 }
             }
@@ -218,11 +250,22 @@
             span {
                 overflow: hidden;
 
-                margin-left: 0.35em;
+                margin-left: var(--space-xs);
 
-                font-weight: 300;
+                font-weight: inherit;
+                color: inherit;
                 text-overflow: ellipsis;
                 white-space: nowrap;
+            }
+
+            &.count {
+                margin-left: var(--space-sm);
+                font-size: var(--text-xs);
+                color: var(--color-text-muted);
+
+                span {
+                    margin-left: 0;
+                }
             }
         }
 
@@ -245,6 +288,8 @@
 
         &.active,
         &.active:hover {
+            color: var(--accent-foreground);
+
             background: var(--accent-background);
             outline: var(--outline-size) solid var(--accent);
             outline-offset: calc(var(--outline-size) * -1);
@@ -265,7 +310,7 @@
                 }
 
                 &.transparentButton {
-                    transform: scale(1.1);
+                    transform: scale(1.08);
                 }
             }
         }

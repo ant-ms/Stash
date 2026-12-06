@@ -130,39 +130,43 @@
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 0.5em;
+        gap: var(--space-sm);
 
-        padding: 1em;
-        border: 1px solid transparent;
-        border-radius: 0.5em;
+        padding: var(--space-md);
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-lg);
 
-        transition: all 200ms;
+        background: var(--color-dark-level-1);
+        box-shadow: var(--shadow-xs);
+
+        transition:
+            background var(--transition-fast),
+            border-color var(--transition-fast),
+            box-shadow var(--transition-normal),
+            transform var(--transition-normal);
 
         &.sub {
-            margin-left: 3em;
+            margin-left: var(--space-xl);
+            border-left: 2px solid var(--accent-soft);
         }
 
         &.active {
-            border: 1px solid var(--border-color-1-hover);
-            background: var(--color-dark-level-1-hover);
-            box-shadow:
-                rgba(0, 0, 0, 0.2) 0px 1px 3px 0px,
-                rgba(0, 0, 0, 0.12) 0px 1px 2px 0px;
+            border-color: var(--accent-foreground);
+            background: var(--accent-soft);
+            box-shadow: var(--shadow-sm);
         }
 
         &.selected {
-            border: 1px solid var(--border-color-2-hover);
-            background: var(--color-dark-level-2-hover);
-            box-shadow:
-                rgba(68, 68, 68, 0.2) 0px 1px 3px 0px,
-                rgba(68, 68, 68, 0.12) 0px 1px 2px 0px;
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: var(--shadow-md);
         }
 
         .details {
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: 35px;
+            min-height: 36px;
 
             b {
                 overflow: hidden;
@@ -171,15 +175,18 @@
                 -webkit-line-clamp: 2;
                 line-clamp: 2;
 
-                font-weight: bold;
+                font-size: var(--text-base);
+                font-weight: var(--weight-semibold);
+                line-height: var(--leading-tight);
                 text-overflow: ellipsis;
             }
         }
 
         .tags {
-            overflow: scroll;
+            overflow-x: auto;
             display: flex;
-            margin: -2.25px;
+            gap: var(--space-2xs);
+            margin: -2px;
         }
 
         .thumb {
@@ -189,11 +196,9 @@
         @media (hover: hover) and (pointer: fine) {
 
             &:hover {
-                border: 1px solid var(--border-color-1-hover);
+                border-color: var(--border-color-1-hover);
                 background: var(--color-dark-level-1-hover);
-                box-shadow:
-                    rgba(0, 0, 0, 0.2) 0px 1px 3px 0px,
-                    rgba(0, 0, 0, 0.12) 0px 1px 2px 0px;
+                box-shadow: var(--shadow-md);
             }
         }
     }

@@ -14,7 +14,8 @@
     import MediaViewer_replaceVideoThumbnail from "$lib/client/MediaViewer_replaceVideoThumbnail.svelte"
     import { layout } from "$lib/context"
     import { mediaController } from "$lib/controllers/MediaController.svelte"
-    import { controller } from "$lib/stores.svelte"
+    import tagsController from "$lib/controllers/TagsController.svelte"
+    import { controller, selectedMediaIds } from "$lib/stores.svelte"
     import vars from "$lib/vars.svelte"
     import Dropdown from "$reusables/Dropdown.svelte"
 
@@ -84,14 +85,29 @@
     <main class:fullscreen={vars.layout.isFullscreen}>
         <section>
             {#if layout.current != "mobile"}
-                <button onclick={() => (mediaController.visibleMedium = null)}>
-                    <Icon name="mdiClose" size={0.8} />
+                <button
+                    type="button"
+                    class="icon-action"
+                    aria-label="Close media viewer"
+                    title="Close (Esc)"
+                    onclick={() => (mediaController.visibleMedium = null)}
+                >
+                    <Icon name="mdiClose" size={0.85} />
                 </button>
             {/if}
         </section>
 
-        <div>
+        <div class="toolbar-center">
             <button
+                type="button"
+                class="icon-action"
+                class:favourited={mediaController.visibleMedium.favourited}
+                aria-label={mediaController.visibleMedium.favourited
+                    ? "Remove from favourites"
+                    : "Add to favourites"}
+                title={mediaController.visibleMedium.favourited
+                    ? "Remove from favourites"
+                    : "Add to favourites"}
                 onclick={() => {
                     // TODO: Rmove duplication
                     fetch(
@@ -115,9 +131,9 @@
                 }}
             >
                 {#if mediaController.visibleMedium.favourited}
-                    <Icon name="mdiStar" size={0.8} />
+                    <Icon name="mdiStar" size={0.85} />
                 {:else}
-                    <Icon name="mdiStarOutline" size={0.8} />
+                    <Icon name="mdiStarOutline" size={0.85} />
                 {/if}
             </button>
             <!-- TODO: Move these definitions into the DB -->
@@ -125,6 +141,33 @@
             {#each mediaController.visibleMedium.tags || [] as tag (tag)}
                 <TagChip
                     {tag}
+                    onclick={e => {
+                        const matchingTag = tagsController.tagMap[tag]
+                        if (!matchingTag) return
+                        selectedMediaIds.set([])
+                        if (e.altKey) {
+                            if (
+                                mediaController.selectedTags.some(
+                                    t => t.id == matchingTag.id
+                                )
+                            ) {
+                                mediaController.selectedTags =
+                                    mediaController.selectedTags.filter(
+                                        t => t.id != matchingTag.id
+                                    )
+                            } else {
+                                mediaController.selectedTags = [
+                                    ...mediaController.selectedTags,
+                                    matchingTag
+                                ]
+                            }
+                        } else {
+                            mediaController.selectedTags = [matchingTag]
+                        }
+                        if (vars.layout.isFullscreen) {
+                            vars.layout.isFullscreen = false
+                        }
+                    }}
                     oncontextmenu={() => {
                         if (!mediaController.visibleMedium)
                             throw "Expected mediaController.visibleMedium to be defined"
@@ -146,6 +189,12 @@
         <section>
             {#if !hideControls && layout.current != "mobile"}
                 <button
+                    type="button"
+                    class="icon-action"
+                    aria-label={vars.layout.isFullscreen
+                        ? "Exit fullscreen"
+                        : "Enter fullscreen"}
+                    title="Fullscreen (F)"
                     onclick={() => {
                         vars.layout.isFullscreen = !vars.layout.isFullscreen
                         if (vars.layout.isFullscreen) {
@@ -155,135 +204,195 @@
                         }
                     }}
                 >
-                    <Icon name="mdiFullscreen" size={0.8} />
+                    <Icon
+                        name={vars.layout.isFullscreen
+                            ? "mdiFullscreenExit"
+                            : "mdiFullscreen"}
+                        size={0.85}
+                    />
                 </button>
             {/if}
 
             <button
+                type="button"
+                class="icon-action"
+                aria-label="More media actions"
+                title="More actions"
                 onclick={() => {
                     dropdownVisible = !dropdownVisible
                 }}
             >
-                <Icon name="mdiDotsVertical" size={0.8} />
+                <Icon name="mdiDotsVertical" size={0.85} />
             </button>
         </section>
     </main>
 {/if}
 
-<Dropdown visible={dropdownVisible} top={44} right={8}>
-    <Button
-        icon="mdiInformationOutline"
-        onclick={() => {
-            $controller.setPopup("Media Details")
-            dropdownVisible = false
-        }}
-    >
-        Show Details
-    </Button>
-
-    <Button
-        icon="mdiFileReplace"
-        onclick={() => {
-            replaceWithLocalMedia()
-            dropdownVisible = false
-        }}
-    >
-        Replace file content
-    </Button>
-
-    {#if mediaController.visibleMedium?.type.startsWith("video")}
+<Dropdown visible={dropdownVisible} top={48} right={8}>
+    <div class="toolbar-menu">
         <Button
-            icon="mdiFileReplaceOutline"
+            noMargin
+            icon="mdiInformationOutline"
             onclick={() => {
-                replaceThumbnail()
+                $controller.setPopup("Media Details")
                 dropdownVisible = false
             }}
         >
-            Replace file thumbnail
+            Show Details
         </Button>
-    {/if}
 
-    <Button
-        icon="mdiDownload"
-        href="/api/media/{mediaController.visibleMedium?.id}/download"
-        download
-    >
-        Download
-    </Button>
+        <Button
+            noMargin
+            icon="mdiFileReplace"
+            onclick={() => {
+                replaceWithLocalMedia()
+                dropdownVisible = false
+            }}
+        >
+            Replace file content
+        </Button>
 
-    <Button
-        icon="mdiOpenInNew"
-        onclick={() => {
-            window.open(
-                `${page.data.serverURL}/file/${mediaController.visibleMedium?.id}`,
-                "_blank"
-            )
-            dropdownVisible = false
-        }}
-    >
-        Open in new tab
-    </Button>
+        {#if mediaController.visibleMedium?.type.startsWith("video")}
+            <Button
+                noMargin
+                icon="mdiFileReplaceOutline"
+                onclick={() => {
+                    replaceThumbnail()
+                    dropdownVisible = false
+                }}
+            >
+                Replace file thumbnail
+            </Button>
+        {/if}
 
-    <Button
-        icon="mdiTrashCan"
-        onclick={async () => {
-            await query("markMediaAsDeleted", {
-                mediaId: mediaController.visibleMedium?.id as string
-            })
-            mediaController.setMedia(
-                mediaController.media.filter(
-                    m => m.id != mediaController.visibleMedium?.id
+        <Button
+            noMargin
+            icon="mdiDownload"
+            href="/api/media/{mediaController.visibleMedium?.id}/download"
+            download
+        >
+            Download
+        </Button>
+
+        <Button
+            noMargin
+            icon="mdiOpenInNew"
+            onclick={() => {
+                window.open(
+                    `${page.data.serverURL}/file/${mediaController.visibleMedium?.id}`,
+                    "_blank"
                 )
-            )
-            mediaController.visibleMedium = null
-            dropdownVisible = false
-        }}
-    >
-        Delete media
-    </Button>
+                dropdownVisible = false
+            }}
+        >
+            Open in new tab
+        </Button>
+
+        <Button
+            noMargin
+            icon="mdiTrashCan"
+            onclick={async () => {
+                await query("markMediaAsDeleted", {
+                    mediaId: mediaController.visibleMedium?.id as string
+                })
+                mediaController.setMedia(
+                    mediaController.media.filter(
+                        m => m.id != mediaController.visibleMedium?.id
+                    )
+                )
+                mediaController.visibleMedium = null
+                dropdownVisible = false
+            }}
+        >
+            Delete media
+        </Button>
+    </div>
 </Dropdown>
 
 <style lang="scss">
     main {
         display: flex;
+        gap: var(--space-sm);
         align-items: center;
         justify-content: space-between;
 
-        min-width: calc(100% - 4em);
-        height: 33px;
-        padding: 0.35em;
-        border-bottom: 1px solid var(--border-color-base);
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: var(--space-xs) var(--space-sm);
+        border-bottom: 1px solid var(--divider-color);
 
         background: var(--color-dark-level-1);
 
         // TODO: Still make click interractions possible even with dragging
         // -webkit-app-region: drag;
 
-        div {
+        .toolbar-center {
+            overflow-x: auto;
             display: flex;
+            flex: 1;
+            gap: var(--space-xs);
+            align-items: center;
         }
 
         section {
             display: flex;
+            flex-shrink: 0;
+            gap: var(--space-2xs);
             align-items: center;
+        }
 
-            button {
-                outline: none;
+        .icon-action {
+            display: inline-flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+
+            transition:
+                background var(--transition-fast),
+                border-color var(--transition-fast),
+                color var(--transition-fast);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
+
+            &.favourited {
+                color: var(--color-warning);
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+
+                &:hover {
+                    border-color: var(--border-color-1);
+                    background: var(--color-dark-level-2);
+                }
             }
         }
 
         &.fullscreen {
             position: absolute;
             z-index: 5;
-            top: 0;
-            right: 0;
+            top: var(--space-md);
+            right: var(--space-md);
 
-            justify-content: right;
+            justify-content: flex-end;
 
-            border-bottom: none;
+            width: auto;
+            min-height: unset;
+            padding: var(--space-2xs);
+            border: 1px solid var(--border-color-1);
+            border-radius: var(--radius-pill);
 
-            background: none;
-            box-shadow: none;
+            background: var(--surface-glass);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-md);
 
             div,
             section {
@@ -297,6 +406,19 @@
                     display: none;
                 }
             }
+
+            .icon-action {
+                border-radius: var(--radius-pill);
+            }
         }
+    }
+
+    .toolbar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xs);
+
+        min-width: 200px;
+        padding: var(--space-xs);
     }
 </style>

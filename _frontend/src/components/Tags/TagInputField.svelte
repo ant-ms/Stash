@@ -90,6 +90,7 @@
             {#each results as result, i}
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
                 <div
+                    class="result-item"
                     class:active={i == selectionIndex}
                     onmousedown={e => {
                         e.preventDefault() // Prevent input from losing focus immediately
@@ -100,8 +101,8 @@
                     {#if result.icon}
                         <Icon name={result.icon} />
                     {/if}
-                    <span>{result.tag}</span>
-                    <span>{result.count}</span>
+                    <span class="tag-name">{result.tag}</span>
+                    <span class="tag-count">{result.count}</span>
                 </div>
             {/each}
         </div>
@@ -109,15 +110,22 @@
 </main>
 
 <style lang="scss">
-    $width: 13em;
+    $width: 14em;
 
     main {
         position: relative;
 
         input {
+            box-sizing: border-box;
             width: var(--height);
             height: var(--height);
-            transition: width 200ms;
+            border-radius: var(--radius-sm);
+
+            transition:
+                width var(--transition-normal),
+                border-color var(--transition-fast),
+                background var(--transition-fast),
+                box-shadow var(--transition-fast);
 
             &:focus,
             &.alwaysExpanded {
@@ -128,37 +136,59 @@
         .results {
             position: absolute;
             z-index: 10;
-            top: calc(var(--height) + 8px);
+            top: calc(var(--height) + var(--space-xs));
             left: 0;
 
-            display: grid;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2xs);
 
+            min-width: max($width, 100%);
+            max-height: 280px;
+            padding: var(--space-xs);
             border: 1px solid var(--border-color-1);
+            border-radius: var(--radius-md);
 
-            background: var(--color-dark-level-1);
+            background: var(--color-dark-level-base);
+            box-shadow: var(--shadow-md);
 
-            div {
+            .result-item {
+                cursor: pointer;
+
                 overflow: hidden;
                 display: flex;
-                display: block;
-                gap: 1rem;
-                align-content: center;
+                gap: var(--space-sm);
+                align-items: center;
 
-                padding: 0.5em;
+                padding: var(--space-xs) var(--space-sm);
+                border-radius: var(--radius-sm);
 
-                text-overflow: ellipsis;
+                font-size: var(--text-sm);
                 text-transform: capitalize;
                 white-space: nowrap;
 
-                transition: background 150ms;
+                transition: background var(--transition-fast);
 
-                &.active {
-                    background: #303030;
+                &:hover {
+                    background: var(--color-dark-level-1-hover);
                 }
 
-                span:last-child {
-                    font-size: 14px;
-                    opacity: 0.7;
+                &.active {
+                    color: var(--accent-foreground);
+                    background: var(--accent-background);
+                }
+
+                .tag-name {
+                    overflow: hidden;
+                    flex-grow: 1;
+                    text-overflow: ellipsis;
+                }
+
+                .tag-count {
+                    font-size: var(--text-xs);
+                    font-variant-numeric: tabular-nums;
+                    color: var(--color-text-muted);
                 }
             }
         }

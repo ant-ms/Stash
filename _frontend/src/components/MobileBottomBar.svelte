@@ -109,6 +109,10 @@
 <main>
     <!-- Left Panel (Tags) -->
     <div class="side-panel left" class:open={leftPanelOpen}>
+        <div class="panel-header">
+            <Icon name="mdiTag" size={0.85} />
+            <span>Tags</span>
+        </div>
         <div class="panel-content">
             {#each Object.values(TagsController.tagMap)
                 .filter(t => !t.parentId)
@@ -120,6 +124,10 @@
 
     <!-- Right Panel (Filters) -->
     <div class="side-panel right" class:open={rightPanelOpen}>
+        <div class="panel-header">
+            <Icon name="mdiFilter" size={0.85} />
+            <span>Filters</span>
+        </div>
         <div class="panel-content filters">
             <FilterBar />
         </div>
@@ -152,7 +160,7 @@
                 class:active={leftPanelOpen}
                 onclick={() => (leftPanelOpen = !leftPanelOpen)}
             >
-                <Icon name="mdiTag" size={0.8} />
+                <Icon name="mdiTag" size={0.85} />
             </div>
 
             {#if page.url.pathname.includes("settings")}
@@ -161,7 +169,7 @@
                     card
                     icon="mdiArrowLeft"
                     onclick={() => history.back()}
-                    styleOverride="padding: 0.75rem; --outline-size: 3px; --border-radius: 13px"
+                    styleOverride="padding: 0.7rem; --outline-size: 1px; --border-radius: var(--radius-lg)"
                 />
             {:else}
                 <Select
@@ -186,7 +194,7 @@
                         varsSvelte.layout.castVisible =
                             !varsSvelte.layout.castVisible
                     }}
-                    styleOverride="padding: 0.75rem; --outline-size: 3px; --border-radius: 13px"
+                    styleOverride="padding: 0.7rem; --outline-size: 1px; --border-radius: var(--radius-lg)"
                 />
 
                 <Button
@@ -195,7 +203,7 @@
                     card
                     icon="mdiCog"
                     href="/settings/general"
-                    styleOverride="padding: 0.75rem; --outline-size: 3px; --border-radius: 13px"
+                    styleOverride="padding: 0.7rem; --outline-size: 1px; --border-radius: var(--radius-lg)"
                 />
             </div>
 
@@ -207,7 +215,7 @@
             >
                 <Icon
                     name={rightPanelOpen ? "mdiFilter" : "mdiFilterOutline"}
-                    size={0.8}
+                    size={0.85}
                 />
             </div>
         </div>
@@ -225,70 +233,74 @@
         position: fixed;
         z-index: 110;
         right: 0;
-        bottom: 1rem;
+        bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
         left: 0;
 
         display: flex;
         align-items: center;
         justify-content: center;
 
-        padding: 0 1rem;
+        padding: 0 var(--space-lg);
 
         -webkit-tap-highlight-color: transparent;
     }
 
     .navbar-pill {
         display: flex;
-        gap: 0.25rem;
+        gap: var(--space-xs);
         align-items: center;
 
         width: 100%;
-        max-width: 450px;
+        max-width: 460px;
         height: 60px;
-        padding: 0 0.25rem;
+        padding: 0 var(--space-sm);
         border: 1px solid var(--border-color-1);
-        border-radius: 16px;
+        border-radius: var(--radius-xl);
 
-        background-color: var(--color-dark-level-1);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        background-color: var(--surface-glass);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow-lg);
 
         .indicator {
+            cursor: pointer;
+
             display: flex;
-            gap: 2px;
+            gap: var(--space-2xs);
             align-items: center;
+            justify-content: center;
 
-            height: 100%;
-            padding: 0 0.5rem;
+            height: 44px;
+            padding: 0 var(--space-sm);
+            border-radius: var(--radius-lg);
 
-            color: var(--color-text);
-
-            opacity: 0.6;
+            color: var(--color-text-muted);
 
             transition:
-                opacity 0.2s,
-                transform 0.2s;
+                color var(--transition-fast),
+                background var(--transition-fast),
+                transform var(--duration-fast) var(--ease-spring);
 
             &.active {
-                color: var(--accent);
-                opacity: 1;
+                color: var(--accent-foreground);
+                background: var(--accent-soft);
             }
 
             &:active {
-                transform: scale(0.9);
+                transform: scale(0.92);
             }
         }
 
         :global(> main) {
             box-sizing: border-box;
             height: auto !important;
-            margin: 0.25em;
-            padding: 0.75rem !important;
-            border-radius: 13px !important;
+            margin: var(--space-xs);
+            padding: var(--space-md) !important;
+            border-radius: var(--radius-lg) !important;
         }
 
         .right-actions {
             display: flex;
-            gap: 0.1rem;
+            gap: var(--space-xs);
             align-items: center;
         }
 
@@ -301,25 +313,40 @@
     .side-panel {
         position: fixed;
         z-index: 102;
-        bottom: calc(60px + 2rem);
+        bottom: calc(60px + var(--space-2xl) + env(safe-area-inset-bottom, 0px));
 
+        overflow: hidden;
         display: flex;
         flex-direction: column;
 
         width: 85vw;
         max-width: 400px;
-        max-height: calc(100vh - 60px - 3rem);
+        max-height: calc(100vh - 60px - 4rem);
         border: 1px solid var(--border-color-1);
-        border-radius: 16px;
+        border-radius: var(--radius-xl);
 
-        background-color: var(--color-dark-level-1);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        background-color: var(--surface-glass);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow-lg);
 
-        transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+        transition: transform var(--duration-slow) var(--ease-standard);
+
+        .panel-header {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--divider-color);
+
+            font-size: var(--text-sm);
+            font-weight: var(--weight-semibold);
+            color: var(--color-text);
+        }
 
         &.left {
-            left: 1rem;
-            transform: translateX(calc(-100% - 2rem));
+            left: var(--space-lg);
+            transform: translateX(calc(-100% - var(--space-2xl)));
 
             &.open {
                 transform: translateX(0);
@@ -327,8 +354,8 @@
         }
 
         &.right {
-            right: 1rem;
-            transform: translateX(calc(100% + 2rem));
+            right: var(--space-lg);
+            transform: translateX(calc(100% + var(--space-2xl)));
 
             &.open {
                 transform: translateX(0);
@@ -339,10 +366,10 @@
             overflow-y: auto;
             overscroll-behavior-y: contain;
             flex-grow: 1;
-            padding: 0.5rem;
+            padding: var(--space-sm);
 
             &.filters {
-                padding: 1rem;
+                padding: var(--space-lg);
             }
         }
     }
@@ -350,12 +377,9 @@
     .overlay {
         position: fixed;
         z-index: 101;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
+        inset: 0;
 
-        background-color: rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(4px);
+        background-color: var(--surface-overlay);
+        backdrop-filter: blur(6px);
     }
 </style>

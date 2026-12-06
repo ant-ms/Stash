@@ -36,9 +36,9 @@
 <Popup title="Media Details" onclose={() => $controller.setPopup(null)}>
     {#if mediaController.visibleMedium}
         <main>
-            <div>
+            <div class="title-row">
                 <Icon name="mdiFormTextbox" />
-                <span>{mediaController.visibleMedium.name}</span>
+                <span class="filename">{mediaController.visibleMedium.name}</span>
                 {#if mediaController.visibleMedium.type.startsWith("video")}
                     <Button
                         icon="mdiCreation"
@@ -88,9 +88,9 @@
             </div>
 
             <section>
-                <div>
+                <div class="section-header">
                     <b>Metadata</b>
-                    <div>
+                    <div class="section-actions">
                         <Button
                             icon="mdiCameraFlip"
                             noMargin
@@ -140,29 +140,29 @@
                     </div>
                 </div>
 
-                <div>
+                <div class="meta-row">
                     <Icon name="mdiIdentifier" />
-                    <span>{mediaController.visibleMedium.id}</span>
+                    <span class="mono">{mediaController.visibleMedium.id}</span>
                 </div>
 
-                <div>
+                <div class="meta-row">
                     <Icon name="mdiBarcode" />
                     <span>
                         {mediaController.visibleMedium.type}
                     </span>
                 </div>
 
-                <div>
+                <div class="meta-row">
                     <Icon name="mdiMoveResize" />
-                    <span>
+                    <span class="mono">
                         {mediaController.visibleMedium.width}x{mediaController
                             .visibleMedium.height}
                     </span>
                 </div>
 
-                <div>
+                <div class="meta-row">
                     <Icon name="mdiCalendar" />
-                    <span>
+                    <span class="mono">
                         {toIsoString(
                             new Date(mediaController.visibleMedium.date)
                         )}
@@ -171,7 +171,7 @@
             </section>
 
             <section>
-                <div>
+                <div class="section-header">
                     <b>Special Filter Attribute</b>
                 </div>
 
@@ -179,7 +179,7 @@
             </section>
 
             <section>
-                <div>
+                <div class="section-header">
                     <b>Tags</b>
                     <div>
                         <TagInputField
@@ -197,13 +197,20 @@
                     </div>
                 </div>
 
-                <div style="height: 40px">
+                <div class="tag-row">
                     <Icon name="mdiTag" />
-                    <div style="display: flex; gap: 0">
+                    <div class="tag-chips">
                         {#each mediaController.visibleMedium.tags || [] as tag (tag)}
                             <TagChip
                                 {tag}
                                 show="both"
+                                onclick={() => {
+                                    const matchingTag =
+                                        TagsControllerSvelte.tagMap[tag]
+                                    if (!matchingTag) return
+                                    mediaController.selectedTags = [matchingTag]
+                                    $controller.setPopup(null)
+                                }}
                                 oncontextmenu={() => {
                                     if (!mediaController.visibleMedium)
                                         throw "Expected mediaController.visibleMedium to be defined"
@@ -217,29 +224,33 @@
                     </div>
                 </div>
 
-                <div style="height: 40px">
+                <div class="tag-row">
                     <Icon name="mdiTagHidden" />
-                    {#each mediaController.visibleMedium.tagsGuess || [] as tagGuess: string}
-                        {@const tag = Object.values(
-                            TagsControllerSvelte.tagMap
-                        ).find(
-                            t => t.tag.toLowerCase() == tagGuess.toLowerCase()
-                        )}
-                        {#if tag && !mediaController.visibleMedium.tags.includes(tag.id)}
-                            <TagChip
-                                tag={tag.id}
-                                show="both"
-                                onclick={() => {
-                                    if (!mediaController.visibleMedium)
-                                        throw "Expected mediaController.visibleMedium to be defined"
-                                    addTagToMedia(
-                                        [mediaController.visibleMedium],
-                                        tag.id
-                                    )
-                                }}
-                            />
-                        {/if}
-                    {/each}
+                    <div class="tag-chips">
+                        {#each mediaController.visibleMedium.tagsGuess || [] as tagGuess: string}
+                            {@const tag = Object.values(
+                                TagsControllerSvelte.tagMap
+                            ).find(
+                                t =>
+                                    t.tag.toLowerCase() ==
+                                    tagGuess.toLowerCase()
+                            )}
+                            {#if tag && !mediaController.visibleMedium.tags.includes(tag.id)}
+                                <TagChip
+                                    tag={tag.id}
+                                    show="both"
+                                    onclick={() => {
+                                        if (!mediaController.visibleMedium)
+                                            throw "Expected mediaController.visibleMedium to be defined"
+                                        addTagToMedia(
+                                            [mediaController.visibleMedium],
+                                            tag.id
+                                        )
+                                    }}
+                                />
+                            {/if}
+                        {/each}
+                    </div>
                 </div>
             </section>
         </main>
@@ -249,34 +260,91 @@
 <style lang="scss">
     main {
         display: grid;
-        gap: 0.75em;
-        padding: 1em;
+        gap: var(--space-md);
+        min-width: min(460px, 85vw);
+        padding: var(--space-sm);
 
-        div {
+        .title-row {
             display: flex;
-            gap: 0.5em;
+            gap: var(--space-sm);
+            align-items: center;
+
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--radius-md);
+
+            background: var(--color-dark-level-1);
+
+            .filename {
+                flex-grow: 1;
+                font-weight: var(--weight-medium);
+                overflow-wrap: anywhere;
+            }
+        }
+
+        .meta-row {
+            display: flex;
+            gap: var(--space-sm);
             align-items: center;
 
             span {
                 flex-grow: 1;
+                font-size: var(--text-sm);
+            }
+
+            .mono {
+                font-family: var(--font-mono);
+                font-variant-numeric: tabular-nums;
+                color: var(--color-text-muted);
             }
         }
 
         section {
             display: grid;
-            gap: 0.75em;
+            gap: var(--space-sm);
 
-            div:first-child {
+            padding: var(--space-md);
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--radius-md);
+
+            background: var(--color-dark-level-1);
+
+            .section-header {
+                display: flex;
+                gap: var(--space-sm);
+                align-items: center;
                 justify-content: space-between;
-                margin-right: 0;
-                margin-bottom: -10px;
+
+                padding-bottom: var(--space-xs);
+                border-bottom: 1px solid var(--divider-color);
 
                 b {
-                    margin-top: 8px;
-                    margin-bottom: 8px;
-                    font-size: 1.1em;
-                    font-weight: 500;
+                    font-size: var(--text-xs);
+                    font-weight: var(--weight-semibold);
+                    color: var(--color-text-muted);
+                    text-transform: uppercase;
+                    letter-spacing: 0.04em;
                 }
+
+                .section-actions {
+                    display: flex;
+                    gap: var(--space-2xs);
+                    align-items: center;
+                }
+            }
+        }
+
+        .tag-row {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: flex-start;
+            min-height: 36px;
+
+            .tag-chips {
+                display: flex;
+                flex: 1;
+                flex-wrap: wrap;
+                gap: var(--space-2xs);
             }
         }
     }

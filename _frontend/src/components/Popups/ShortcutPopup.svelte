@@ -53,22 +53,41 @@
 <style lang="scss">
     main {
         display: grid;
-        gap: 0.25em;
+        gap: var(--space-xs);
+        min-width: min(360px, 82vw);
+        padding: var(--space-xs);
 
         b {
-            font-weight: 700;
+            font-size: var(--text-xs);
+            font-weight: var(--weight-semibold);
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
 
             &:not(:first-child) {
-                margin-top: 1em;
+                margin-top: var(--space-md);
+                padding-top: var(--space-sm);
+                border-top: 1px solid var(--divider-color);
             }
         }
 
         div {
             display: flex;
+            gap: var(--space-xs);
             align-items: center;
+
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+
+            transition: background var(--transition-fast);
+
+            &:hover {
+                background: var(--color-dark-level-1);
+            }
 
             span {
                 flex-grow: 1;
+                font-size: var(--text-sm);
             }
         }
     }

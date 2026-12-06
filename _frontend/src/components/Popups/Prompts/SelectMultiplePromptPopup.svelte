@@ -32,23 +32,63 @@
     </section>
 </PromptFramework>
 
-<style>
+<style lang="scss">
+    span {
+        display: block;
+
+        margin-bottom: var(--space-sm);
+
+        font-size: var(--text-sm);
+        font-weight: var(--weight-medium);
+        color: var(--color-text-muted);
+    }
+
     section {
         overflow-y: auto;
         display: grid;
-        gap: 0.5em;
+        gap: var(--space-xs);
 
-        height: 500px;
-        padding-top: 0.5em;
+        min-width: 300px;
+        max-height: 500px;
+        padding-top: var(--space-xs);
     }
 
     label {
+        cursor: pointer;
+
         display: flex;
-        gap: 0.5em;
+        gap: var(--space-sm);
         align-items: center;
+
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-sm);
+
+        transition: background var(--transition-fast);
+
+        &:hover {
+            background: var(--color-dark-level-1-hover);
+        }
     }
 
-    input:checked {
-        background-color: #e0e0e0 !important;
+    input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        border: 1px solid var(--border-color-1);
+        border-radius: var(--radius-xs);
+
+        background: var(--color-dark-level-1);
+
+        transition:
+            background var(--transition-fast),
+            border-color var(--transition-fast);
+
+        &:checked {
+            border-color: var(--accent-foreground);
+            background-color: var(--accent);
+        }
+
+        &:focus-visible {
+            box-shadow: var(--focus-ring);
+        }
     }
 </style>

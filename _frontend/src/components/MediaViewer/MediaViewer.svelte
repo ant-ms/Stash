@@ -213,11 +213,13 @@
         background: var(--color-dark-level-lower);
 
         &:not(&.fullscreen) {
-            border-left: 1px solid var(--border-color-base);
+            border-left: 1px solid var(--divider-color);
+            box-shadow: var(--shadow-md);
         }
 
         #media {
             position: relative;
+            overflow: hidden;
             background: var(--color-lowest);
 
             .swipe-preview {

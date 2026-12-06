@@ -91,29 +91,38 @@
 <style lang="scss">
     main {
         display: grid;
+        gap: var(--space-xs);
         max-width: 100%;
 
         input {
-            margin-bottom: 1em;
-            padding: 0.5em;
+            margin-bottom: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
         }
 
         div {
             display: flex;
+            gap: var(--space-sm);
+            align-items: center;
             justify-content: space-between;
 
-            margin: 0 0.15em;
-            padding: 0.4em;
+            padding: var(--space-sm) var(--space-md);
             border: 1px solid transparent;
-            border-radius: 0.35em;
+            border-radius: var(--radius-sm);
 
             background: transparent;
 
-            transition: background 150ms;
+            transition:
+                background var(--transition-fast),
+                border-color var(--transition-fast);
 
             &.active {
-                border: 1px solid var(--border-color-1-hover);
-                background: var(--border-color-1);
+                border-color: var(--border-color-1-hover);
+                background: var(--color-dark-level-2);
             }
         }
     }

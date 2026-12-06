@@ -1,147 +1,274 @@
 @use "sass:color";
 
-$hue: 13;
-$saturation: 16%;
-$accent: hsl($hue, $saturation + 10%, 30%);
+$hue: 14;
+$saturation: 14%;
+$accent: hsl($hue, 52%, 44%);
+$accent-hover: hsl($hue, 56%, 50%);
+
+:root {
+    /* Spacing */
+    --space-2xs: 2px;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+
+    /* Radius */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-pill: 9999px;
+
+    /* Typography */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+    --text-xs: 0.75rem;
+    --text-sm: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-md: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+
+    /* Motion */
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-fast: var(--duration-fast) var(--ease-standard);
+    --transition-normal: var(--duration-normal) var(--ease-standard);
+}
 
 body,
 [data-force-dark-mode] {
-    --color-lowest: #000;
-    --color-dark-level-lower: hsl(#{$hue}, #{$saturation}, 7%);
-    --color-dark-level-base: hsl(#{$hue}, #{$saturation}, 8.5%);
+    /* Surfaces */
+    --color-lowest: hsl(#{$hue}, #{$saturation}, 4%);
+    --color-dark-level-lower: hsl(#{$hue}, #{$saturation}, 6.5%);
+    --color-dark-level-base: hsl(#{$hue}, #{$saturation}, 9%);
     --color-dark-level-1: hsl(#{$hue}, #{$saturation}, 12%);
-    --color-dark-level-1-hover: hsl(#{$hue}, #{$saturation}, 14%);
-    --color-dark-level-2: hsl(#{$hue}, #{$saturation}, 14.5%);
-    --color-dark-level-2-hover: hsl(#{$hue}, #{$saturation}, 16.5%);
-    --color-dark-level-3: hsl(#{$hue}, #{$saturation}, 33%);
+    --color-dark-level-1-hover: hsl(#{$hue}, #{$saturation}, 14.5%);
+    --color-dark-level-2: hsl(#{$hue}, #{$saturation}, 16%);
+    --color-dark-level-2-hover: hsl(#{$hue}, #{$saturation}, 19%);
+    --color-dark-level-3: hsl(#{$hue}, #{$saturation}, 28%);
 
-    --color-text: hsl(0, 0%, 100%);
+    /* Text */
+    --color-text: hsl(20, 15%, 96%);
+    --color-text-muted: hsl(20, 10%, 70%);
+    --color-text-subtle: hsl(20, 8%, 48%);
 
-    --border-color-lower: hsl(0, 0%, 13%);
-    --border-color-base: hsl(0, 0%, 16%);
-    --border-color-1: hsl(0, 0%, 22%);
-    --border-color-1-hover: hsl(0, 0%, 24%);
-    --border-color-2: hsl(0, 0%, 27%);
-    --border-color-2-hover: hsl(0, 0%, 29%);
+    /* Borders & Dividers */
+    --border-color-lower: hsl(#{$hue}, 10%, 13%);
+    --border-color-base: hsl(#{$hue}, 10%, 17%);
+    --border-color-1: hsl(#{$hue}, 10%, 22%);
+    --border-color-1-hover: hsl(#{$hue}, 10%, 27%);
+    --border-color-2: hsl(#{$hue}, 10%, 30%);
+    --border-color-2-hover: hsl(#{$hue}, 10%, 36%);
+    --divider-color: rgba(255, 255, 255, 0.09);
 
-    --accent-foreground: #{color.mix(hsl($hue, $saturation, 80%), $accent, 50%)};
+    /* Accent */
+    --accent-foreground: #{color.mix(hsl($hue, $saturation, 86%), $accent, 55%)};
     --accent: #{$accent};
-    --accent-background: #{color.mix(hsl($hue, $saturation, 12%), $accent, 50%)};
+    --accent-hover: #{$accent-hover};
+    --accent-background: #{color.mix(hsl($hue, $saturation, 13%), $accent, 40%)};
+    --accent-soft: hsl(#{$hue} 52% 44% / 0.16);
+    --accent-contrast: #fff;
+
+    /* Semantic Status */
+    --color-success: hsl(142, 56%, 48%);
+    --color-success-bg: hsl(142 56% 48% / 0.16);
+    --color-warning: hsl(38, 86%, 56%);
+    --color-warning-bg: hsl(38 86% 56% / 0.16);
+    --color-danger: hsl(0, 72%, 58%);
+    --color-danger-bg: hsl(0 72% 58% / 0.16);
+
+    /* Overlays & Elevation */
+    --surface-overlay: rgba(0, 0, 0, 0.55);
+    --surface-glass: color-mix(
+        in srgb,
+        var(--color-dark-level-base) 82%,
+        transparent
+    );
     --dropdown-shadow-color: 0deg 0% 0%;
+    --shadow-xs: 0 1px 2px hsl(var(--dropdown-shadow-color) / 0.25);
+    --shadow-sm: 0 2px 6px -1px hsl(var(--dropdown-shadow-color) / 0.32),
+        0 1px 2px hsl(var(--dropdown-shadow-color) / 0.2);
+    --shadow-md: 0 8px 24px -4px hsl(var(--dropdown-shadow-color) / 0.45),
+        0 2px 6px hsl(var(--dropdown-shadow-color) / 0.25);
+    --shadow-lg: 0 20px 48px -8px hsl(var(--dropdown-shadow-color) / 0.6),
+        0 4px 12px hsl(var(--dropdown-shadow-color) / 0.3);
+    --focus-ring: 0 0 0 2px color-mix(in srgb, var(--accent) 48%, transparent);
+
+    color: var(--color-text);
 }
 
-body.light {
-    /* --color-lowest: #fff;
-    --color-dark-level-lower: hsl(0, 0%, 95%);
-    --color-dark-level-base: hsl(0, 0%, 100%);
-    --color-dark-level-1: hsl(0, 0%, 95%);
-    --color-dark-level-1-hover: hsl(0, 0%, 90%);
-    --color-dark-level-2: hsl(0, 0%, 87.5%);
-    --color-dark-level-2-hover: hsl(0, 0%, 85.5%);
-    --color-dark-level-3: hsl(0, 0%, 69%);
+body.light,
+body.sepia {
+    /* "Gruvbox Hard" Warm Light / Sepia Theme */
+    --color-lowest: hsl(48, 80%, 94%);
+    --color-dark-level-lower: hsl(48, 78%, 90%);
+    --color-dark-level-base: hsl(50, 72%, 93%);
+    --color-dark-level-1: hsl(43, 56%, 84%);
+    --color-dark-level-1-hover: hsl(41, 44%, 78%);
+    --color-dark-level-2: hsl(40, 38%, 76%);
+    --color-dark-level-2-hover: hsl(39, 30%, 70%);
+    --color-dark-level-3: hsl(35, 22%, 62%);
 
-    --color-text: hsl(0, 0%, 15%);
+    --color-text: hsl(24, 16%, 14%);
+    --color-text-muted: hsl(24, 12%, 34%);
+    --color-text-subtle: hsl(24, 10%, 50%);
 
-    --border-color-lower: hsl(0, 0%, 89%);
-    --border-color-base: hsl(0, 0%, 86%);
-    --border-color-1: hsl(0, 0%, 80%);
-    --border-color-1-hover: hsl(0, 0%, 78%);
-    --border-color-2: hsl(0, 0%, 71%);
-    --border-color-2-hover: hsl(0, 0%, 70%); */
-
-    /* New: "Gruvbox Hard" Light Theme */
-    --color-lowest: hsl(53, 74%, 91%);
-    --color-dark-level-lower: hsl(48, 87%, 88%);
-    --color-dark-level-base: hsl(53, 74%, 91%);
-    --color-dark-level-1: hsl(43, 59%, 81%);
-    --color-dark-level-1-hover: hsl(40, 38%, 73%);
-    --color-dark-level-2: hsl(40, 38%, 73%);
-    --color-dark-level-2-hover: hsl(39, 24%, 66%);
-    --color-dark-level-3: hsl(35, 17%, 59%);
-
-    --color-text: hsl(0, 0%, 16%);
-
-    --border-color-lower: hsl(43, 59%, 81%);
-    --border-color-base: hsl(40, 38%, 73%);
-    --border-color-1: hsl(39, 24%, 66%);
-    --border-color-1-hover: hsl(35, 17%, 59%);
-    --border-color-2: hsl(35, 17%, 59%);
-    --border-color-2-hover: hsl(30, 12%, 51%);
-    --dropdown-shadow-color: 43deg 59% 40%;
+    --border-color-lower: hsl(43, 44%, 79%);
+    --border-color-base: hsl(40, 34%, 72%);
+    --border-color-1: hsl(39, 26%, 65%);
+    --border-color-1-hover: hsl(35, 20%, 57%);
+    --border-color-2: hsl(35, 18%, 55%);
+    --border-color-2-hover: hsl(30, 14%, 47%);
+    --divider-color: rgba(36, 26, 14, 0.12);
 
     --accent-foreground: #{color.mix(
-            hsl($hue, 100% - $saturation, 12%),
+            hsl($hue, 100% - $saturation, 16%),
             $accent,
             50%
         )};
     --accent: #{$accent};
+    --accent-hover: #{$accent-hover};
     --accent-background: #{color.mix(
-            hsl($hue, 100% - $saturation, 80%),
+            hsl($hue, 100% - $saturation, 83%),
             $accent,
-            50%
+            38%
         )};
+    --accent-soft: hsl(#{$hue} 52% 44% / 0.14);
+    --accent-contrast: #fff;
+
+    --color-success: hsl(142, 52%, 34%);
+    --color-success-bg: hsl(142 52% 34% / 0.14);
+    --color-warning: hsl(34, 82%, 40%);
+    --color-warning-bg: hsl(34 82% 40% / 0.14);
+    --color-danger: hsl(0, 68%, 46%);
+    --color-danger-bg: hsl(0 68% 46% / 0.14);
+
+    --surface-overlay: rgba(28, 22, 14, 0.42);
+    --surface-glass: color-mix(
+        in srgb,
+        var(--color-dark-level-base) 86%,
+        transparent
+    );
+    --dropdown-shadow-color: 40deg 40% 24%;
+    --shadow-xs: 0 1px 2px hsl(var(--dropdown-shadow-color) / 0.12);
+    --shadow-sm: 0 2px 6px -1px hsl(var(--dropdown-shadow-color) / 0.16),
+        0 1px 2px hsl(var(--dropdown-shadow-color) / 0.1);
+    --shadow-md: 0 8px 24px -4px hsl(var(--dropdown-shadow-color) / 0.22),
+        0 2px 6px hsl(var(--dropdown-shadow-color) / 0.14);
+    --shadow-lg: 0 20px 48px -8px hsl(var(--dropdown-shadow-color) / 0.3),
+        0 4px 12px hsl(var(--dropdown-shadow-color) / 0.18);
+    --focus-ring: 0 0 0 2px color-mix(in srgb, var(--accent) 42%, transparent);
 }
 
-body.amoled {
+body.amoled,
+body.black {
     --color-lowest: #000;
     --color-dark-level-lower: #000;
     --color-dark-level-base: #000;
-    --color-dark-level-1: #000;
-    --color-dark-level-1-hover: hsl(0, 0%, 2%);
-    --color-dark-level-2: hsl(0, 0%, 10%);
-    --color-dark-level-2-hover: hsl(0, 0%, 12%);
-    --color-dark-level-3: hsl(0, 0%, 15%);
+    --color-dark-level-1: #040404;
+    --color-dark-level-1-hover: hsl(0, 0%, 5%);
+    --color-dark-level-2: hsl(0, 0%, 9%);
+    --color-dark-level-2-hover: hsl(0, 0%, 13%);
+    --color-dark-level-3: hsl(0, 0%, 18%);
 
-    --color-text: hsl(0, 0%, 93%);
+    --color-text: hsl(0, 0%, 95%);
+    --color-text-muted: hsl(0, 0%, 66%);
+    --color-text-subtle: hsl(0, 0%, 44%);
 
-    --border-color-base: hsl(0, 0%, 7%);
-    --border-color-1: hsl(0, 0%, 10%);
-    --border-color-1-hover: hsl(0, 0%, 12%);
-    --border-color-2: hsl(0, 0%, 14%);
-    --border-color-2-hover: hsl(0, 0%, 16%);
+    --border-color-lower: hsl(0, 0%, 8%);
+    --border-color-base: hsl(0, 0%, 12%);
+    --border-color-1: hsl(0, 0%, 16%);
+    --border-color-1-hover: hsl(0, 0%, 22%);
+    --border-color-2: hsl(0, 0%, 24%);
+    --border-color-2-hover: hsl(0, 0%, 30%);
+    --divider-color: rgba(255, 255, 255, 0.1);
+
+    --surface-overlay: rgba(0, 0, 0, 0.72);
+    --surface-glass: rgba(0, 0, 0, 0.85);
+    --dropdown-shadow-color: 0deg 0% 0%;
 }
 
-html,
-textarea {
-    font-family: Inter;
-}
-
-html,
 * {
-    color: var(--color-text);
-    font-weight: 300;
     scrollbar-width: none;
 }
 
+html,
+textarea,
+input,
+button,
+select {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+}
+
+html {
+    font-weight: var(--weight-regular);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-    margin: 0;
-    height: 100vh;
     width: 100vw;
-    font-size: 15px;
+    height: 100vh;
+    margin: 0;
+
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+
     background: var(--color-dark-level-1);
 }
 
 input,
 textarea {
-    background: hsl(0, 0%, 26%);
-    border: none;
-    border-radius: 3px;
-    padding: 0.35em;
-
-    transition: background 150ms;
-    background: var(--color-dark-level-1);
+    padding: var(--space-xs) var(--space-sm);
     border: 1px solid var(--border-color-1);
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    color: var(--color-text);
+
+    background: var(--color-dark-level-lower);
+    outline: none !important;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
     appearance: none;
 
-    outline: none !important;
+    &::placeholder {
+        color: var(--color-text-subtle);
+    }
+
+    &:focus-visible {
+        border-color: var(--accent);
+        background: var(--color-dark-level-base);
+        box-shadow: var(--focus-ring);
+    }
 }
 
 button,
 select {
-    font-weight: 200;
-    text-decoration: none;
-    outline: none;
+    --outline-size: 1px;
 
     cursor: pointer;
 
@@ -149,72 +276,111 @@ select {
     align-items: center;
     justify-content: space-between;
 
-    padding: 0.3em 0.5em;
+    padding: var(--space-xs) var(--space-sm);
     border: none;
-    border-radius: 0.35em;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    text-decoration: none;
 
     background: transparent;
+    outline: none;
+
     transition:
-        background 100ms,
-        border 100ms;
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        outline-color var(--transition-fast),
+        box-shadow var(--transition-fast);
 
     &.card {
+        border-radius: var(--radius-sm);
         background: var(--color-dark-level-1);
         outline: 1px solid var(--border-color-1);
         outline-offset: calc(var(--outline-size) * -1);
-        border-radius: 3px;
+        box-shadow: var(--shadow-xs);
+    }
+
+    &:focus-visible {
+        box-shadow: var(--focus-ring);
     }
 
     @media (hover: hover) and (pointer: fine) {
+
         &:hover {
-            background: var(--border-color-1);
+            background: var(--color-dark-level-2);
             outline: 1px solid var(--border-color-1-hover);
             outline-offset: calc(var(--outline-size) * -1);
         }
     }
 
     &.active {
-        background: var(--border-color-1-hover);
-        outline: 1px solid hsl(0, 0%, 33%);
+        background: var(--accent-background);
+        outline: 1px solid var(--accent);
         outline-offset: calc(var(--outline-size) * -1);
     }
 }
 
 .dropdown-shadow {
-    --shadow-color: 0deg 0% 0%;
-    box-shadow: 0 0.2rem 0.5rem 0 hsl(var(--shadow-color) / 0.4);
-    transition: box-shadow 300ms;
+    --shadow-color: var(--dropdown-shadow-color);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--duration-slow) var(--ease-standard);
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
 
     th,
     td {
-        padding: 10px;
+        padding: var(--space-sm) var(--space-md);
+        font-size: var(--text-sm);
+    }
+
+    thead th {
+        font-size: var(--text-xs);
+        font-weight: var(--weight-semibold);
+        color: var(--color-text-muted);
+        text-align: left;
+        letter-spacing: 0.02em;
+
+        background: var(--color-dark-level-1);
+        border-bottom: 1px solid var(--border-color-base);
     }
 
     tr {
         background: var(--color-dark-level-base);
-        transition: background 200ms;
+        transition: background var(--transition-fast);
+
         &:hover {
-            background: var(--color-dark-level-lower);
+            background: var(--color-dark-level-1);
         }
     }
 
     &:not(.borderless) {
-        border-top: 1px solid var(--border-color-base);
-        border-right: 1px solid var(--border-color-base);
+        overflow: hidden;
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-md);
 
         th,
         td {
-            border-bottom: 1px solid var(--border-color-base);
-            border-left: 1px solid var(--border-color-base);
+            border-right: 1px solid var(--divider-color);
+            border-bottom: 1px solid var(--divider-color);
+
+            &:last-child {
+                border-right: none;
+            }
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
         }
     }
 }
 
 [data-selected] {
     outline: 2px solid var(--accent) !important;
+    outline-offset: -2px;
 }

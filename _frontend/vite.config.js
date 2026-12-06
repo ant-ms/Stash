@@ -60,6 +60,10 @@ const config = {
 
     server: {
         cors: false
+    },
+
+    optimizeDeps: {
+        exclude: ["svelte-markdown", "runed"]
     }
 }
 

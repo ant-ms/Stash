@@ -67,12 +67,17 @@ const actions = async () => {
             icon:
                 varsSvelte.layout.viewMode == "table"
                     ? "mdiViewGrid"
-                    : "mdiTable",
+                    : varsSvelte.layout.viewMode == "collections"
+                      ? "mdiFolderMultipleImage"
+                      : "mdiTable",
             label: "/View Mode",
             action: varsSvelte.layout.viewMode,
             onEnter: () => {
-                varsSvelte.layout.viewMode =
-                    varsSvelte.layout.viewMode == "grid" ? "table" : "grid"
+                const modes = ["grid", "table", "collections"] as const
+                const nextIdx =
+                    (modes.indexOf(varsSvelte.layout.viewMode) + 1) %
+                    modes.length
+                varsSvelte.layout.viewMode = modes[nextIdx]
                 get(controller).setPopup(null)
             }
         },
@@ -194,6 +199,13 @@ const gatherAllFilters = async () =>
                 mediaController.selectedTags = []
                 mediaController.filters.favouritesOnly = false
                 mediaController.filters.activeSortingMethod = 0
+                mediaController.filters.durationMin = 0
+                mediaController.filters.durationMax = 60
+                mediaController.filters.minResolution = null
+                mediaController.filters.specialFilterAttribute = null
+                mediaController.filters.countOfTags = -1
+                mediaController.filters.orientation = "both"
+                refreshFilters()
                 get(controller).setPopup(null)
             }
         },
@@ -278,25 +290,48 @@ const gatherAllFilters = async () =>
             "mdiCropLandscape",
             "format"
         ),
-        createBasicFilterAction("durationMin", 0, "mdiImage", "duration"),
-        createBasicFilterAction(
-            "durationMax",
-            0,
-            "mdiImage",
-            "duration/images"
-        ),
-        createBasicFilterAction(
-            "durationMin",
-            1,
-            "mdiVideo",
-            "duration/videos"
-        ),
-        createBasicFilterAction(
-            "durationMax",
-            60,
-            "mdiAllInclusive",
-            "duration/all"
-        ),
+        {
+            icon: "mdiImage",
+            label: "@duration/images",
+            action:
+                mediaController.filters.durationMin == 0 &&
+                mediaController.filters.durationMax == 0
+                    ? "ON"
+                    : "",
+            onEnter: () => {
+                mediaController.filters.durationMin = 0
+                mediaController.filters.durationMax = 0
+                refreshFilters()
+            }
+        },
+        {
+            icon: "mdiVideo",
+            label: "@duration/videos",
+            action:
+                mediaController.filters.durationMin == 1 &&
+                mediaController.filters.durationMax == 60
+                    ? "ON"
+                    : "",
+            onEnter: () => {
+                mediaController.filters.durationMin = 1
+                mediaController.filters.durationMax = 60
+                refreshFilters()
+            }
+        },
+        {
+            icon: "mdiAllInclusive",
+            label: "@duration/all",
+            action:
+                mediaController.filters.durationMin == 0 &&
+                mediaController.filters.durationMax == 60
+                    ? "ON"
+                    : "",
+            onEnter: () => {
+                mediaController.filters.durationMin = 0
+                mediaController.filters.durationMax = 60
+                refreshFilters()
+            }
+        },
         {
             icon: "mdiPound",
             label: "@minResolution",

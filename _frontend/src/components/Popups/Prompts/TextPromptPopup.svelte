@@ -43,7 +43,23 @@
 <style lang="scss">
     label {
         display: grid;
-        gap: 0.5em;
+        gap: var(--space-sm);
         min-width: 300px;
+
+        span {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
+        }
+
+        textarea {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            line-height: var(--leading-normal);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
+        }
     }
 </style>

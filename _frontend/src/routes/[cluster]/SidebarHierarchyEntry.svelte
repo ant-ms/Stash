@@ -50,8 +50,7 @@
 
 <main id="tag-{tagId}">
     <Button
-        styleOverride="margin-left: {0.75 +
-            indent}em; text-transform: capitalize"
+        styleOverride="margin-left: calc(var(--space-sm) + {indent * 0.9}rem); text-transform: capitalize"
         count={tagsController.tagMap[tagId].count}
         title="Total: {tagsController.tagMap[tagId].count +
             tagsController.tagMap[tagId]
@@ -151,7 +150,7 @@
             {tagsController.tagMap[tagId].hidden ? "Unhide" : "Hide"}
         </Button>
         <Button href="/settings/tags#{tagId}" noMargin icon="mdiCog">
-            Edit in Setings
+            Edit in Settings
         </Button>
     </Dropdown>
 </main>
@@ -183,7 +182,8 @@
 
     {#if hiddenChildren.length > 0}
         <Button
-            styleOverride="margin-left: {0.75 + indent + 1}em;"
+            size="small"
+            styleOverride="margin-left: calc(var(--space-sm) + {(indent + 1) * 0.9}rem); color: var(--color-text-muted);"
             icon={showMore ? "mdiChevronUp" : "mdiDotsHorizontal"}
             onclick={() => (showMore = !showMore)}
         >

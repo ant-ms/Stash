@@ -11,7 +11,7 @@ test.describe("Orphaned files", () => {
     let testFilename: string;
 
     test.beforeAll(async () => {
-        testFilename = `orphaned-test-${randomUUID()}.txt`;
+        testFilename = `orphaned-test-${randomUUID()}`;
         const filePath = path.join(MEDIA_ROOT, testFilename);
         if (!fs.existsSync(MEDIA_ROOT)) {
             await mkdir(MEDIA_ROOT, { recursive: true });
@@ -31,6 +31,7 @@ test.describe("Orphaned files", () => {
 
     test("can view and import an orphaned file", async ({ page }) => {
         await page.goto("/settings/orphaned")
+        await page.waitForLoadState("networkidle")
         
         const tableRow = page.locator('tr').filter({ hasText: testFilename })
         await expect(tableRow).toBeVisible()

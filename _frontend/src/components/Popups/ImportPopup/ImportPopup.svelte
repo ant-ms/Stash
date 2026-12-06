@@ -17,6 +17,7 @@
     import ImportPopupImportablesSelection from "./ImportPopupImportablesSelection.svelte"
     import ImportPopupTransmissionSection from "./ImportPopupTransmissionSection.svelte"
     import {
+        TransmissionImportSource,
         UploadImportSource,
         UrlImportSource,
         type ImportSource
@@ -112,25 +113,48 @@
 
             <div class="sidebar-queue-entries">
                 {#each queue as queueEntry}
+                    {@const isEditableTorrent =
+                        queueEntry instanceof TransmissionImportSource &&
+                        queueEntry.isMultiFile}
+                    <!-- svelte-ignore a11y_click_events_have_key_events -->
+                    <!-- svelte-ignore a11y_no_static_element_interactions -->
                     <div
                         class="sidebar-queue-entry"
+                        class:editable={isEditableTorrent}
+                        title={isEditableTorrent
+                            ? "Click to edit selected files"
+                            : undefined}
+                        onclick={async () => {
+                            if (!isEditableTorrent) return
+                            await queueEntry.select()
+                            if (queueEntry.selected.length === 0) {
+                                queue.splice(queue.indexOf(queueEntry), 1)
+                            }
+                        }}
                         style={queueEntry.error
-                            ? "background: red"
+                            ? "background: var(--color-danger-bg); border-color: var(--color-danger)"
                             : queueEntry.progress
-                              ? `background: linear-gradient(to right, var(--color-dark-level-2) 0%, var(--color-dark-level-2) ${queueEntry.progress}%, transparent ${queueEntry.progress}%, transparent 100%)`
+                              ? `background: linear-gradient(to right, var(--accent-soft) 0%, var(--accent-soft) ${queueEntry.progress}%, transparent ${queueEntry.progress}%, transparent 100%)`
                               : ""}
                     >
                         <Icon name={queueEntry.icon} size={0.9} />
                         <span>
                             {queueEntry.name || queueEntry.filename}
-                            {#if queueEntry.size}
+                            {#if isEditableTorrent}
+                                ({queueEntry.selected
+                                    .length}/{queueEntry.totalFiles}
+                                files{#if queueEntry.size}, {prettyBytes(
+                                        queueEntry.size
+                                    )}{/if})
+                            {:else if queueEntry.size}
                                 ({prettyBytes(queueEntry.size)})
                             {/if}
                         </span>
                         <Button
                             noMargin
                             icon="mdiClose"
-                            onclick={() => {
+                            onclick={e => {
+                                e.stopPropagation()
                                 queue.splice(queue.indexOf(queueEntry), 1)
                             }}
                             styleOverride="outline: none"
@@ -236,35 +260,56 @@
 
 <style lang="scss">
     .sidebar {
+        display: flex;
+        flex-direction: column;
         flex-grow: 1;
+        gap: var(--space-sm);
+
         width: 396px;
 
         .sidebar-header {
             display: flex;
-            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
         }
 
         .sidebar-queue-entries {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
 
             .sidebar-queue-entry {
                 display: flex;
+                gap: var(--space-xs);
                 align-items: center;
 
                 max-width: 100%;
-                padding-left: 0.5rem;
-                border-radius: 5px;
+                padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-sm);
+                border: 1px solid var(--border-color-base);
+                border-radius: var(--radius-md);
 
-                transition: background 100ms;
+                background: var(--color-dark-level-1);
+
+                transition:
+                    background var(--transition-fast),
+                    border-color var(--transition-fast);
 
                 span {
                     overflow: hidden;
                     flex: 1;
-                    padding-left: 3px;
+
+                    font-size: var(--text-sm);
                     text-overflow: ellipsis;
+                    white-space: nowrap;
                 }
 
                 &:hover {
+                    border-color: var(--border-color-1-hover);
                     background: var(--color-dark-level-1-hover);
+                }
+
+                &.editable {
+                    cursor: pointer;
                 }
             }
         }
@@ -272,23 +317,38 @@
 
     main {
         width: 400px;
+        padding: var(--space-xs);
 
         .tags {
             display: grid;
-            gap: 0.5em;
+            gap: var(--space-sm);
 
             b {
-                font-size: 1.1em;
-                font-weight: 500;
+                font-size: var(--text-md);
+                font-weight: var(--weight-semibold);
             }
 
             .tagsHeader {
                 display: flex;
+                align-items: center;
                 justify-content: space-between;
 
                 div {
                     display: flex;
+                    gap: var(--space-2xs);
                     align-items: center;
+                }
+            }
+
+            .tagsList {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--space-xs);
+                align-items: center;
+
+                > span:not(.tag) {
+                    font-size: var(--text-sm);
+                    color: var(--color-text-muted);
                 }
             }
         }
