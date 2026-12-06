@@ -61,7 +61,7 @@ export const load: PageServerLoad = async () => {
                 type: true,
                 _count: {
                     select: {
-                        media: { where: { deleted: false } }
+                        Media: { where: { deleted: false } }
                     }
                 }
             },
@@ -78,7 +78,7 @@ export const load: PageServerLoad = async () => {
                 tag: true,
                 _count: {
                     select: {
-                        media: { where: { deleted: false } }
+                        Media: { where: { deleted: false } }
                     }
                 }
             },
@@ -101,7 +101,7 @@ export const load: PageServerLoad = async () => {
             id: c.id,
             name: c.name,
             type: c.type,
-            mediaCount: c._count.media,
+            mediaCount: c._count.Media,
             sizeBytes: sizeByCluster.get(c.id) ?? 0
         }))
         .sort((a, b) => b.mediaCount - a.mediaCount)

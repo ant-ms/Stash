@@ -125,7 +125,7 @@
         border-radius: var(--border-radius);
 
         font-size: var(--text-sm);
-        font-weight: var(--weight-medium);
+        font-weight: var(--weight-light);
         color: var(--color-text);
         text-decoration: none;
 
