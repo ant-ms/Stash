@@ -204,6 +204,13 @@
                             <TagChip
                                 {tag}
                                 show="both"
+                                onclick={() => {
+                                    const matchingTag =
+                                        TagsControllerSvelte.tagMap[tag]
+                                    if (!matchingTag) return
+                                    mediaController.selectedTags = [matchingTag]
+                                    $controller.setPopup(null)
+                                }}
                                 oncontextmenu={() => {
                                     if (!mediaController.visibleMedium)
                                         throw "Expected mediaController.visibleMedium to be defined"

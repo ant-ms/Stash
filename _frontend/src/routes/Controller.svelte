@@ -75,16 +75,31 @@
         window.getSelectedMediaIds = () => $selectedMediaIds
 
         const keys = new PressedKeys()
-        keys.onKeys(["meta", "o"], () => {
-            popup = "Quick Switch"
-        })
-        keys.onKeys(["meta", "k"], () => {
-            popup = "Quick Switch"
-        })
-        keys.onKeys(["meta", "/"], () => {
-            popup = "Quick Switch"
-        })
-        keys.onKeys(["meta", ","], () => goto("/settings/general"))
+        for (const mod of ["meta", "control"] as const) {
+            keys.onKeys([mod, "o"], () => {
+                popup = "Quick Switch"
+            })
+            keys.onKeys([mod, "k"], () => {
+                popup = "Quick Switch"
+            })
+            keys.onKeys([mod, "/"], () => {
+                popup = "Quick Switch"
+            })
+            keys.onKeys([mod, ","], () => goto("/settings/general"))
+        }
+
+        const handleGlobalShortcut = (e: KeyboardEvent) => {
+            if (!(e.metaKey || e.ctrlKey) || e.altKey) return
+            const key = e.key.toLowerCase()
+            if (key === "k" || key === "o" || key === "/") {
+                e.preventDefault()
+                popup = "Quick Switch"
+            } else if (key === ",") {
+                e.preventDefault()
+                goto("/settings/general")
+            }
+        }
+        window.addEventListener("keydown", handleGlobalShortcut)
 
         // TODO: These don't seem to work all that well
         keys.onKeys(["shift", "ArrowUp"], () => {
@@ -103,6 +118,10 @@
             const cluster = pageData.clusters[currentClusterIndex + 1]
             goto(`/${cluster.name}`)
         })
+
+        return () => {
+            window.removeEventListener("keydown", handleGlobalShortcut)
+        }
     })
 </script>
 

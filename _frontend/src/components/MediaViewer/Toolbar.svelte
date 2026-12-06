@@ -14,7 +14,8 @@
     import MediaViewer_replaceVideoThumbnail from "$lib/client/MediaViewer_replaceVideoThumbnail.svelte"
     import { layout } from "$lib/context"
     import { mediaController } from "$lib/controllers/MediaController.svelte"
-    import { controller } from "$lib/stores.svelte"
+    import tagsController from "$lib/controllers/TagsController.svelte"
+    import { controller, selectedMediaIds } from "$lib/stores.svelte"
     import vars from "$lib/vars.svelte"
     import Dropdown from "$reusables/Dropdown.svelte"
 
@@ -140,6 +141,33 @@
             {#each mediaController.visibleMedium.tags || [] as tag (tag)}
                 <TagChip
                     {tag}
+                    onclick={e => {
+                        const matchingTag = tagsController.tagMap[tag]
+                        if (!matchingTag) return
+                        selectedMediaIds.set([])
+                        if (e.altKey) {
+                            if (
+                                mediaController.selectedTags.some(
+                                    t => t.id == matchingTag.id
+                                )
+                            ) {
+                                mediaController.selectedTags =
+                                    mediaController.selectedTags.filter(
+                                        t => t.id != matchingTag.id
+                                    )
+                            } else {
+                                mediaController.selectedTags = [
+                                    ...mediaController.selectedTags,
+                                    matchingTag
+                                ]
+                            }
+                        } else {
+                            mediaController.selectedTags = [matchingTag]
+                        }
+                        if (vars.layout.isFullscreen) {
+                            vars.layout.isFullscreen = false
+                        }
+                    }}
                     oncontextmenu={() => {
                         if (!mediaController.visibleMedium)
                             throw "Expected mediaController.visibleMedium to be defined"

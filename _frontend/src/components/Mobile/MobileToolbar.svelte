@@ -7,6 +7,8 @@
     import { removeTagFromMedia } from "$lib/client/actions/removeTagFromMedia.svelte"
     import query from "$lib/client/call"
     import { mediaController } from "$lib/controllers/MediaController.svelte"
+    import tagsController from "$lib/controllers/TagsController.svelte"
+    import { selectedMediaIds } from "$lib/stores.svelte"
     import { controller } from "$lib/stores.svelte"
     import Dropdown from "$reusables/Dropdown.svelte"
 
@@ -70,6 +72,14 @@
                 {#each mediaController.visibleMedium.tags || [] as tag (tag)}
                     <TagChip
                         {tag}
+                        onclick={() => {
+                            const matchingTag = tagsController.tagMap[tag]
+                            if (!matchingTag) return
+                            selectedMediaIds.set([])
+                            mediaController.selectedTags = [matchingTag]
+                            dropdownVisible = false
+                            mediaController.visibleMedium = null
+                        }}
                         oncontextmenu={() => {
                             if (!mediaController.visibleMedium)
                                 throw "Expected mediaController.visibleMedium to be defined"
