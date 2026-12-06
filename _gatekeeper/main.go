@@ -47,8 +47,21 @@ func main() {
 	}
 	defer db.Close()
 
-	// Middleware to check session header for each request
-	authMiddleware := func(next http.Handler) http.Handler {
+	handler, err := newHandler(db, proxyTargetURL, "./media", "./thumbnails")
+	if err != nil {
+		log.Fatalf("Failed to parse target URL: %v", err)
+	}
+
+	// Start the server on port 8080
+	port := ":80"
+	log.Printf("Server is listening on port %s...", port)
+	if err := http.ListenAndServe(port, handler); err != nil {
+		log.Fatalf("Failed to start server: %v", err)
+	}
+}
+
+func newAuthMiddleware(db *sql.DB) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path == "/signin" || r.URL.Path == "/manifest.json" || r.URL.Path == "/worker.js" || startsWith(r.URL.Path, "/signin") || startsWith(r.URL.Path, "/_app") || startsWith(r.URL.Path, "/icons/") {
 				next.ServeHTTP(w, r)
@@ -73,20 +86,30 @@ func main() {
 			next.ServeHTTP(w, r)
 		})
 	}
+}
 
-	http.Handle("/file/", authMiddleware(http.StripPrefix("/file", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fullPath := filepath.Join("./media", r.URL.Path)
+func newHandler(db *sql.DB, proxyTargetURL, mediaDir, thumbDir string) (http.Handler, error) {
+	targetURL, err := url.Parse(proxyTargetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	mux := http.NewServeMux()
+	authMiddleware := newAuthMiddleware(db)
+
+	mux.Handle("/file/", authMiddleware(http.StripPrefix("/file", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fullPath := filepath.Join(mediaDir, r.URL.Path)
 		if resolved, err := filepath.EvalSymlinks(fullPath); err == nil {
 			fullPath = resolved
 		}
 		http.ServeFile(w, r, fullPath)
 	}))))
 
-	fs_seek := http.FileServer(http.Dir("./thumbnails"))
-	http.Handle("/thumb/", authMiddleware(http.StripPrefix("/thumb", fs_seek)))
+	fsSeek := http.FileServer(http.Dir(thumbDir))
+	mux.Handle("/thumb/", authMiddleware(http.StripPrefix("/thumb", fsSeek)))
 
 	// WebSocket to TCP proxy handler
-	http.HandleFunc("/tcp/", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/tcp/", func(w http.ResponseWriter, r *http.Request) {
 		// Extract target IP and port from the URL path
 		pathParts := strings.Split(r.URL.Path, "/")
 		if len(pathParts) < 4 {
@@ -102,23 +125,13 @@ func main() {
 	})
 
 	// Set up the reverse proxy for all other requests
-	targetURL, err := url.Parse(proxyTargetURL)
-	if err != nil {
-		log.Fatalf("Failed to parse target URL: %v", err)
-	}
-
 	proxy := httputil.NewSingleHostReverseProxy(targetURL)
-	http.Handle("/", authMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	mux.Handle("/", authMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Proxy request to the target server
 		proxy.ServeHTTP(w, r)
 	})))
 
-	// Start the server on port 8080
-	port := ":80"
-	log.Printf("Server is listening on port %s...", port)
-	if err := http.ListenAndServe(port, nil); err != nil {
-		log.Fatalf("Failed to start server: %v", err)
-	}
+	return mux, nil
 }
 
 // proxyWsToTcp handles the proxying between a WebSocket client and a backend TCP server.
