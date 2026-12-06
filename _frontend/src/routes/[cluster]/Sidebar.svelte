@@ -101,7 +101,7 @@
 
         .header {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) auto auto auto;
+            grid-template-columns: minmax(0, 1fr) auto auto;
             gap: var(--space-xs);
             align-items: center;
 

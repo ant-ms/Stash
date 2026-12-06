@@ -139,7 +139,9 @@
         gap: var(--space-xs);
         align-items: center;
 
+        box-sizing: border-box;
         width: max-content;
+        min-width: 0;
         padding: var(--space-xs) var(--space-sm);
         border: 1px solid var(--border-color-1);
         border-radius: var(--radius-sm);
