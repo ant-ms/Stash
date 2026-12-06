@@ -26,26 +26,29 @@
 <main>
     <div class="search">
         <label>
-            Search
-            <input type="search" bind:value={filter} />
+            <span>Search</span>
+            <input type="search" bind:value={filter} placeholder="Filter collections..." />
         </label>
     </div>
 
     {#each data.filter(d => d.tag.includes(filter.toLowerCase())) as d}
-        <span
+        <button
+            type="button"
             class="tag"
             onclick={async () => {
                 const matchingTag = tagsController.tagMap[d.tagid]
                 if (matchingTag) mediaController.selectedTags = [matchingTag]
             }}
         >
-            <img
-                src={`${page.data.serverURL}/api/media/${d.mediaid}/thumbnail`}
-                alt=""
-            />
+            <div class="tag-thumb">
+                <img
+                    src={`${page.data.serverURL}/api/media/${d.mediaid}/thumbnail`}
+                    alt={d.tag}
+                />
+            </div>
 
-            <span>{d.tag}</span>
-        </span>
+            <span class="tag-label">{d.tag}</span>
+        </button>
     {/each}
 </main>
 
@@ -53,56 +56,107 @@
     main {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        margin: -0.5em;
+        gap: var(--space-md);
 
         .search {
             grid-column: 1 / -1;
             width: 100%;
+            margin-bottom: var(--space-xs);
+
+            label {
+                display: inline-flex;
+                gap: var(--space-sm);
+                align-items: center;
+
+                font-size: var(--text-sm);
+                font-weight: var(--weight-medium);
+                color: var(--color-text-muted);
+            }
+
+            input {
+                min-width: 240px;
+                padding: var(--space-xs) var(--space-md);
+                border-radius: var(--radius-md);
+
+                &:focus-visible {
+                    box-shadow: var(--focus-ring);
+                }
+            }
         }
     }
 
     .tag {
+        all: unset;
+
         cursor: pointer;
 
+        overflow: hidden;
         display: grid;
-        grid-template-rows: 300px 1.8em;
-        gap: 0.5em;
-        align-items: center;
-        justify-content: center;
+        grid-template-rows: 260px auto;
 
-        margin: 0.5em;
-        border-radius: 0.4em;
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-lg);
 
         text-decoration: none;
 
-        background: #212121;
-        box-shadow:
-            rgba(0, 0, 0, 0.2) 0px 1px 3px 0px,
-            rgba(0, 0, 0, 0.12) 0px 1px 2px 0px;
+        background: var(--color-dark-level-1);
+        box-shadow: var(--shadow-sm);
 
         transition:
-            filter 200ms,
-            transform 200ms;
+            transform var(--transition-normal),
+            box-shadow var(--transition-normal),
+            border-color var(--transition-fast),
+            background var(--transition-fast);
 
-        span {
-            padding-bottom: 0.6em;
-            text-align: center;
-        }
-
-        img {
+        .tag-thumb {
+            overflow: hidden;
             width: 100%;
             height: 100%;
-            border-top-left-radius: 0.4em;
-            border-top-right-radius: 0.4em;
+            background: var(--color-lowest);
 
-            object-fit: cover;
+            img {
+                display: block;
+
+                width: 100%;
+                height: 100%;
+
+                object-fit: cover;
+
+                transition:
+                    transform var(--transition-normal),
+                    filter var(--transition-normal);
+            }
+        }
+
+        .tag-label {
+            overflow: hidden;
+
+            padding: var(--space-sm) var(--space-md);
+            border-top: 1px solid var(--divider-color);
+
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            text-align: center;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &:focus-visible {
+            box-shadow: var(--focus-ring);
         }
 
         @media (hover: hover) and (pointer: fine) {
 
             &:hover {
-                transform: scale(1.03);
-                filter: brightness(0.85);
+                transform: translateY(-2px);
+                border-color: var(--border-color-1-hover);
+                background: var(--color-dark-level-1-hover);
+                box-shadow: var(--shadow-md);
+
+                img {
+                    transform: scale(1.04);
+                    filter: brightness(0.95);
+                }
             }
         }
     }

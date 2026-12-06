@@ -145,39 +145,58 @@
 <style lang="scss">
     main {
         display: grid;
+        gap: var(--space-xs);
+        min-width: min(460px, 85vw);
         max-width: 100%;
 
         input {
-            margin-bottom: 1em;
-            padding: 0.5em;
+            margin-bottom: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
         }
 
         div {
+            cursor: pointer;
+
             display: flex;
+            gap: var(--space-sm);
+            align-items: center;
             justify-content: space-between;
 
-            margin: 0 0.15em;
-            padding: 0.4em;
+            padding: var(--space-sm) var(--space-md);
             border: 1px solid transparent;
-            border-radius: 0.35em;
+            border-radius: var(--radius-md);
 
             background: transparent;
 
-            transition: background 150ms;
+            transition:
+                background var(--transition-fast),
+                border-color var(--transition-fast);
+
+            &:hover {
+                background: var(--color-dark-level-1-hover);
+            }
 
             &.active {
-                border: 1px solid var(--border-color-1-hover);
-                background: #303030;
+                border-color: var(--border-color-1-hover);
+                background: var(--color-dark-level-2);
             }
 
             &.mobileNavigationButtons {
                 position: absolute;
-                right: 10px;
-                bottom: 10px;
+                right: var(--space-md);
+                bottom: var(--space-md);
 
+                padding: var(--space-xs);
                 border: 1px solid var(--border-color-base);
+                border-radius: var(--radius-lg);
 
                 background: var(--color-dark-level-base);
+                box-shadow: var(--shadow-md);
             }
         }
     }

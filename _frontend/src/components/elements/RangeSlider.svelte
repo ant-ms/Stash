@@ -240,7 +240,7 @@
         position: relative;
 
         width: 180px;
-        padding: 6px 8px;
+        padding: var(--space-xs) var(--space-sm);
 
         -webkit-app-region: no-drag;
     }
@@ -257,17 +257,19 @@
         right: 0;
         left: 0;
 
-        height: 3px;
-        border-radius: 2px;
+        height: 4px;
+        border-radius: var(--radius-pill);
 
         background: var(--border-color-base);
     }
 
     .track-fill {
         position: absolute;
-        height: 3px;
-        border-radius: 2px;
-        background: var(--border-color-1);
+
+        height: 4px;
+        border-radius: var(--radius-pill);
+
+        background: var(--accent);
     }
 
     .thumb {
@@ -279,19 +281,28 @@
 
         width: 14px;
         height: 14px;
-        border: 2px solid var(--border-color-1);
-        border-radius: 50%;
+        border: 2px solid var(--accent);
+        border-radius: var(--radius-pill);
 
         background: var(--color-dark-level-base);
+        box-shadow: var(--shadow-xs);
+        outline: none;
 
         transition:
-            border-color 150ms ease,
-            transform 150ms ease;
+            border-color var(--transition-fast),
+            box-shadow var(--transition-fast),
+            transform var(--duration-fast) var(--ease-spring);
 
         &:hover,
         &.active {
-            transform: translateX(-50%) scale(1.2);
-            border-color: var(--border-color-1-hover, var(--border-color-1));
+            transform: translateX(-50%) scale(1.18);
+            border-color: var(--accent-hover);
+            box-shadow: var(--shadow-sm);
+        }
+
+        &:focus-visible {
+            border-color: var(--accent-hover);
+            box-shadow: var(--focus-ring);
         }
 
         &.active {
@@ -302,20 +313,20 @@
     .marks {
         position: relative;
         height: 16px;
-        margin-top: 2px;
+        margin-top: var(--space-2xs);
 
         .mark {
             position: absolute;
             transform: translateX(-50%);
 
             font-size: 10px;
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.4);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-subtle);
 
-            transition: color 150ms ease;
+            transition: color var(--transition-fast);
 
             &.active {
-                color: rgba(255, 255, 255, 0.8);
+                color: var(--color-text-muted);
             }
         }
     }

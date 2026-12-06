@@ -305,47 +305,85 @@
 
 <style lang="scss">
     h2 {
-        margin: 0;
+        margin: 0 0 var(--space-sm);
+        font-size: var(--text-md);
+        font-weight: var(--weight-semibold);
     }
 
     main {
-        overflow-y: scroll;
+        overflow-y: auto;
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--space-lg);
 
         max-height: 70vh;
     }
 
+    .duplicateEntry {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+
+        padding: var(--space-md);
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-md);
+
+        background: var(--color-dark-level-1);
+    }
+
     img,
     video {
-        width: 200px;
+        width: 100%;
+        max-height: 220px;
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-sm);
+
+        object-fit: contain;
+        background: var(--color-lowest);
+    }
+
+    .right {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
     }
 
     .row {
         display: grid;
-        grid-template-columns: 150px 1fr auto;
-        gap: 1rem;
+        grid-template-columns: 120px 1fr auto;
+        gap: var(--space-sm);
         align-items: center;
+
+        padding: var(--space-2xs) 0;
+        border-bottom: 1px solid var(--divider-color);
+
+        font-size: var(--text-xs);
+
+        &:last-child {
+            border-bottom: none;
+        }
 
         .disabled {
             pointer-events: none;
-            opacity: 0.25;
+            opacity: 0.3;
+            transition: opacity var(--transition-fast);
         }
     }
 
     .attributesToKeepInSidebar {
         display: grid;
-        gap: 0.5rem;
+        gap: var(--space-xs);
+        width: 300px;
+        padding: var(--space-xs);
 
-        width: 325px;
-        margin-top: 0.25rem;
-        padding: 0.25rem;
+        .row {
+            grid-template-columns: 110px 1fr;
+        }
     }
 
     .left {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: var(--space-sm);
     }
 </style>

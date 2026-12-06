@@ -6,9 +6,12 @@
 </script>
 
 <SettingsPageContent title="General">
-    <section>
-        <div>
-            <span>Mobile Navigation Touch areas</span>
+    <section class="settings-card">
+        <div class="setting-row">
+            <div class="label-group">
+                <span class="label">Mobile Navigation Touch areas</span>
+                <span class="hint">Action triggered by tapping edges in mobile viewer</span>
+            </div>
             <Select
                 options={[
                     { value: "navigate", name: "Navigate" },
@@ -20,8 +23,11 @@
             />
         </div>
 
-        <div>
-            <span>Layout</span>
+        <div class="setting-row">
+            <div class="label-group">
+                <span class="label">Layout</span>
+                <span class="hint">Switch interface mode for desktop, mobile, or TV</span>
+            </div>
             <Select
                 options={[
                     { value: "desktop", name: "Desktop" },
@@ -32,8 +38,11 @@
             />
         </div>
 
-        <div>
-            <span>Theme</span>
+        <div class="setting-row">
+            <div class="label-group">
+                <span class="label">Theme</span>
+                <span class="hint">Choose your preferred colour appearance</span>
+            </div>
             <Select
                 options={[
                     { value: "default", name: "Default" },
@@ -47,18 +56,56 @@
 </SettingsPageContent>
 
 <style lang="scss">
-    section {
+    .settings-card {
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem 1rem;
-        max-width: 475px;
 
-        div {
+        max-width: 640px;
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-lg);
+
+        background: var(--color-dark-level-1);
+        box-shadow: var(--shadow-xs);
+
+        .setting-row {
             display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
             align-items: center;
+            justify-content: space-between;
 
-            span {
-                flex-grow: 1;
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--divider-color);
+
+            transition: background var(--transition-fast);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            .label-group {
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-2xs);
+
+                .label {
+                    font-size: var(--text-sm);
+                    font-weight: var(--weight-medium);
+                    color: var(--color-text);
+                }
+
+                .hint {
+                    font-size: var(--text-xs);
+                    color: var(--color-text-muted);
+                }
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+
+                &:hover {
+                    background: var(--color-dark-level-1-hover);
+                }
             }
         }
     }

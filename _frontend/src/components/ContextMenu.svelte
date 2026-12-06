@@ -44,19 +44,32 @@
 
 {#if dropdownCoordinates != null}
     <Dropdown left={dropdownCoordinates.x} top={dropdownCoordinates.y}>
-        {#each elements as { label, icon, action }}
-            <Button
-                noMargin
-                {icon}
-                onclick={() => {
-                    dropdownCoordinates = null
-                    action()
-                }}
-            >
-                {label}
-            </Button>
-        {/each}
+        <div class="context-menu-list">
+            {#each elements as { label, icon, action }}
+                <Button
+                    noMargin
+                    {icon}
+                    onclick={() => {
+                        dropdownCoordinates = null
+                        action()
+                    }}
+                >
+                    {label}
+                </Button>
+            {/each}
+        </div>
     </Dropdown>
 {/if}
 
 <svelte:window on:mousedown={onOutsideClick} />
+
+<style lang="scss">
+    .context-menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xs);
+
+        min-width: 168px;
+        padding: var(--space-xs);
+    }
+</style>

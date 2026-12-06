@@ -58,7 +58,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <main
-    transition:fade={{ duration: 100 }}
+    transition:fade={{ duration: 150 }}
     onclick={() => {
         onclose()
         $controller.setPopup(null)
@@ -68,7 +68,7 @@
 >
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <section
-        transition:scale={{ start: 1.1, duration: 100 }}
+        transition:scale={{ start: 0.96, duration: 150 }}
         class:bottomSheet
         onclick={e => e.stopPropagation()}
     >
@@ -124,9 +124,11 @@
         width: 100vw;
         height: 100vh;
 
-        background: hsla(0, 0%, 0%, 30%);
+        background: var(--surface-overlay);
+        backdrop-filter: blur(6px);
 
         section {
+            overflow: hidden;
             display: flex;
 
             min-width: 320px;
@@ -138,55 +140,68 @@
             .sidebar {
                 display: flex;
                 flex-direction: column;
-                padding: 0.5em;
-                box-shadow: inset -0.7px 0 0 rgba($color: #fff, $alpha: 0.15);
+                gap: var(--space-2xs);
+
+                padding: var(--space-sm);
+                border-right: 1px solid var(--divider-color);
+
+                background: var(--color-dark-level-lower);
             }
 
             .not-sidebar {
+                display: flex;
                 flex: 1;
+                flex-direction: column;
+                min-width: 0;
 
                 #header {
                     display: flex;
-                    gap: 1rem;
+                    gap: var(--space-md);
                     align-items: center;
-                    padding: 0.5em;
+                    padding: var(--space-md) var(--space-lg);
 
                     h2 {
                         flex-grow: 1;
-                        margin: 0 0.2em;
+                        margin: 0;
+
+                        font-size: var(--text-lg);
+                        font-weight: var(--weight-semibold);
+                        line-height: var(--leading-tight);
                     }
 
                     &:not(:has(.centralBlob)) {
-                        box-shadow: inset 0 -0.7px 0
-                            rgba($color: #fff, $alpha: 0.15);
+                        border-bottom: 1px solid var(--divider-color);
                     }
 
                     .centralBlob {
                         width: 48px;
                         height: 4px;
-                        margin: auto;
-                        margin-top: 4px;
-                        margin-bottom: 4px;
-                        border-radius: 2px;
+                        margin: var(--space-xs) auto;
+                        border-radius: var(--radius-pill);
 
-                        opacity: 40%;
-                        background: hsl(0, 0%, 50%);
+                        background: var(--border-color-2);
                     }
                 }
 
                 #content {
-                    padding: 0.5em;
+                    overflow-y: auto;
+                    flex: 1;
+                    padding: var(--space-lg);
 
                     &.hasActions {
-                        box-shadow: inset 0 -0.7px 0
-                            rgba($color: #fff, $alpha: 0.15);
+                        border-bottom: 1px solid var(--divider-color);
                     }
                 }
 
                 .actions {
                     display: flex;
+                    gap: var(--space-sm);
+                    align-items: center;
                     justify-content: space-between;
-                    padding: 0.5em;
+
+                    padding: var(--space-sm) var(--space-lg);
+
+                    background: var(--color-dark-level-lower);
 
                     .spacer {
                         flex-grow: 1;
@@ -202,8 +217,8 @@
                 border-right: none;
                 border-bottom: none;
                 border-left: none;
-                border-top-left-radius: 20px;
-                border-top-right-radius: 20px;
+                border-top-left-radius: var(--radius-xl);
+                border-top-right-radius: var(--radius-xl);
                 border-bottom-right-radius: 0;
                 border-bottom-left-radius: 0;
             }
@@ -213,10 +228,8 @@
 
             section {
                 border: 1px solid var(--border-color-1);
-                border-radius: 0.5em;
-                box-shadow:
-                    rgba(0, 0, 0, 0.3) 0px 3px 9px 0px,
-                    rgba(0, 0, 0, 0.2) 0px 2px 4px 0px;
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-lg);
             }
         }
 
@@ -239,7 +252,7 @@
 
                     #content {
                         flex: 1;
-                        padding: 1rem;
+                        padding: var(--space-lg);
                         border: none;
                     }
                 }

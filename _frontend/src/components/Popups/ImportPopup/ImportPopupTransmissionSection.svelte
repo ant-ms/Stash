@@ -75,15 +75,31 @@
     </FuzzyTemplate>
 {/if}
 
-<style>
+<style lang="scss">
     .transmission-row {
-        display: grid;
-        grid-template-columns: 30px 310px 1px;
+        display: flex;
+        gap: var(--space-sm);
+        align-items: center;
+        width: 100%;
 
         span:nth-child(2) {
-            /*background: #333;
-            border-radius: 5px;
-            padding: 3px;*/
+            overflow: hidden;
+            flex: 1;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        span:nth-child(3) {
+            flex-shrink: 0;
+
+            padding: var(--space-2xs) var(--space-xs);
+            border-radius: var(--radius-pill);
+
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+
+            background: var(--color-dark-level-1);
         }
     }
 </style>

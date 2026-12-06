@@ -51,8 +51,7 @@
 
 <style lang="scss">
     main {
-        overflow: scroll;
-        overflow-y: auto;
+        overflow: hidden;
         display: flex;
         background: var(--color-dark-level-base);
 
@@ -60,11 +59,13 @@
             display: flex;
             flex-direction: column;
             flex-grow: 1;
+            min-width: 0;
 
             #imageGallerySection {
                 position: relative;
 
-                overflow: scroll;
+                overflow-x: hidden;
+                overflow-y: auto;
                 flex-basis: 0;
                 flex-grow: 1;
 
@@ -76,6 +77,7 @@
 
             #imageGallerySection {
                 min-width: unset;
+                padding-bottom: calc(60px + var(--space-2xl));
             }
         }
     }

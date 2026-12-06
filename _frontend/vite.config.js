@@ -63,7 +63,7 @@ const config = {
     },
 
     optimizeDeps: {
-        exclude: ["svelte-markdown"]
+        exclude: ["svelte-markdown", "runed"]
     }
 }
 

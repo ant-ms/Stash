@@ -39,7 +39,7 @@
             {#each normalized as seg, i}
                 <div
                     class="seg"
-                    style={`width:${seg.pct}%; background:${seg.color ?? "#4f46e5"};`}
+                    style={`width:${seg.pct}%; background:${seg.color ?? "var(--accent)"};`}
                 ></div>
             {/each}
         </div>
@@ -53,21 +53,37 @@
             overflow: hidden;
             display: flex;
             flex-direction: row;
-            gap: 2px;
+            gap: var(--space-2xs);
             align-items: center;
 
-            height: 14px;
-            border-radius: 9999px;
+            height: 10px;
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--radius-pill);
 
-            background: color-mix(in oklab, currentColor 8%, transparent);
+            background: var(--color-dark-level-2);
         }
 
         .seg {
             height: 100%;
+            border-radius: var(--radius-pill);
+            transition: width var(--duration-slow) var(--ease-standard);
         }
 
         .empty {
-            background: color-mix(in oklab, currentColor 8%, transparent);
+            background: var(--color-dark-level-2);
+            animation: pulse 1.6s var(--ease-standard) infinite;
+        }
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            opacity: 0.6;
+        }
+
+        50% {
+            opacity: 1;
         }
     }
 </style>

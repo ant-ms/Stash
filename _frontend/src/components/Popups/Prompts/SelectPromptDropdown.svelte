@@ -20,9 +20,26 @@
 />
 
 <Dropdown top={50} right={8} position="absolute">
-    {#each options as option}
-        <Button active={option == value} onclick={() => onresult(option)}>
-            {option.substring(0, 1).toUpperCase() + option.substring(1)}
-        </Button>
-    {/each}
+    <div class="prompt-dropdown-list">
+        {#each options as option}
+            <Button
+                noMargin
+                active={option == value}
+                onclick={() => onresult(option)}
+            >
+                {option.substring(0, 1).toUpperCase() + option.substring(1)}
+            </Button>
+        {/each}
+    </div>
 </Dropdown>
+
+<style lang="scss">
+    .prompt-dropdown-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xs);
+
+        min-width: 150px;
+        padding: var(--space-xs);
+    }
+</style>

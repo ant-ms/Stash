@@ -14,12 +14,10 @@
     }: Props = $props()
 </script>
 
-<div class:justified={justify} class:horizontal>
+<div class="sidebar-section" class:justified={justify} class:horizontal>
     {#if title}
-        <div style="display: flex;justify-content: space-between">
-            {#if title}
-                <span>{title}</span>
-            {/if}
+        <div class="section-title">
+            <span>{title}</span>
         </div>
     {/if}
 
@@ -27,23 +25,43 @@
 </div>
 
 <style lang="scss">
-    div.justified {
+    .sidebar-section {
         display: flex;
-        justify-content: space-between;
-        margin: 0.5em;
+        flex-direction: column;
+        gap: var(--space-2xs);
+        margin-bottom: var(--space-sm);
     }
 
-    div.horizontal {
+    .sidebar-section.justified {
+        flex-direction: row;
+        gap: var(--space-sm);
+        justify-content: space-between;
+        margin: var(--space-sm);
+    }
+
+    .sidebar-section.horizontal {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-xs);
+
         max-width: 100%;
-        margin-top: 0.5em;
+        margin-top: var(--space-sm);
+        padding: 0 var(--space-sm);
     }
 
-    span {
-        display: block;
-        margin: 0.5em 0.75em;
-        font-weight: 200;
-        filter: opacity(0.65);
+    .section-title {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--space-xs) var(--space-md) var(--space-2xs);
+
+        span {
+            display: block;
+
+            font-size: var(--text-xs);
+            font-weight: var(--weight-semibold);
+            color: var(--color-text-subtle);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
     }
 </style>

@@ -130,7 +130,7 @@
 <style lang="scss">
     main {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+        gap: var(--space-lg);
     }
 </style>

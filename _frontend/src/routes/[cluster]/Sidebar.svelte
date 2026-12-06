@@ -41,7 +41,6 @@
             }}
             active={vars.layout.isFilterBarVisible}
             noMargin
-            styleOverride="margin-left: 1rem"
         />
         <Button
             icon="mdiCog"
@@ -66,11 +65,12 @@
         flex-direction: column;
         flex-shrink: 0;
 
-        width: 250px;
+        width: 260px;
         height: 100vh;
-        border-right: 1px solid var(--border-color-base);
+        height: 100dvh;
+        border-right: 1px solid var(--divider-color);
 
-        background: var(--color-dark-level-1);
+        background: var(--color-dark-level-lower);
 
         -webkit-app-region: drag;
 
@@ -79,9 +79,10 @@
         }
 
         section {
+            overflow-y: auto;
             flex-grow: 1;
-            padding-top: 0.5rem;
-            border-top: 1px solid var(--border-color-base);
+            padding-top: var(--space-sm);
+            border-top: 1px solid var(--divider-color);
 
             &::-webkit-scrollbar {
                 display: none;
@@ -95,13 +96,20 @@
         }
 
         &.windowControlsSpacerVisible {
-            padding-top: 1.5rem;
+            padding-top: var(--space-xl);
         }
 
         .header {
             display: grid;
-            grid-template-columns: 1fr auto auto;
-            padding: 0.5rem;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            gap: var(--space-xs);
+            align-items: center;
+
+            padding: var(--space-sm) var(--space-md);
+
+            background: var(--color-dark-level-1);
+
+            -webkit-app-region: no-drag;
         }
     }
 </style>

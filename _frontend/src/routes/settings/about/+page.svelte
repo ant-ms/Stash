@@ -61,16 +61,18 @@
                     TODO: Adjust table component to support: but keep header visible
                     max-height: 50vh;
                     overflow: auto; -->
-                    <Table
-                        headers={["Package", "Version", "License"]}
-                        data={sbom}
-                    >
-                        {#snippet children({ entry })}
-                            <td>{entry.name}</td>
-                            <td>{entry.version}</td>
-                            <td>{entry.license}</td>
-                        {/snippet}
-                    </Table>
+                    <div class="sbom-table">
+                        <Table
+                            headers={["Package", "Version", "License"]}
+                            data={sbom}
+                        >
+                            {#snippet children({ entry })}
+                                <td>{entry.name}</td>
+                                <td>{entry.version}</td>
+                                <td>{entry.license}</td>
+                            {/snippet}
+                        </Table>
+                    </div>
                 </div>
             {/if}
         </main>
@@ -82,7 +84,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 2rem 0;
+        padding: var(--space-lg) 0;
 
         main {
             display: flex;
@@ -95,22 +97,49 @@
             .details {
                 display: grid;
                 grid-template-columns: auto 1fr;
-                margin-bottom: 1rem;
+                gap: var(--space-2xs) var(--space-md);
+                align-items: center;
+
+                margin-bottom: var(--space-md);
 
                 img {
                     grid-row: span 2;
+
+                    width: 4em;
                     height: 4em;
-                    margin-right: 0.75em;
-                    border-radius: 0.65em;
+                    border: 1px solid var(--border-color-base);
+                    border-radius: var(--radius-lg);
+
+                    box-shadow: var(--shadow-sm);
                 }
 
                 b {
-                    font-size: 1.5em;
+                    align-self: end;
+                    font-size: var(--text-xl);
+                    font-weight: var(--weight-semibold);
+                    line-height: var(--leading-tight);
+                }
+
+                span {
+                    align-self: start;
+                    font-size: var(--text-sm);
+                    color: var(--color-text-muted);
+
+                    a {
+                        color: var(--accent-foreground);
+                        text-decoration: none;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
                 }
             }
 
             .description {
-                margin-bottom: 3rem;
+                margin: 0 0 var(--space-2xl);
+                font-size: var(--text-sm);
+                color: var(--color-text-muted);
                 text-align: center;
             }
 
@@ -118,13 +147,21 @@
                 width: 100%;
 
                 h3 {
-                    margin-bottom: 0.5rem;
-                    font-size: 1.25em;
+                    margin: 0 0 var(--space-xs);
+                    font-size: var(--text-lg);
+                    font-weight: var(--weight-semibold);
                 }
 
                 .sbom-desc {
-                    margin-bottom: 1rem;
-                    opacity: 0.8;
+                    margin: 0 0 var(--space-md);
+                    font-size: var(--text-sm);
+                    color: var(--color-text-muted);
+                }
+
+                .sbom-table {
+                    overflow: auto;
+                    max-height: 55vh;
+                    border-radius: var(--radius-md);
                 }
             }
         }

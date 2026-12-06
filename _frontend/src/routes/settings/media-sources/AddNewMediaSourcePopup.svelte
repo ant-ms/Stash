@@ -76,7 +76,21 @@
     section {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 0.5em 1em;
+        gap: var(--space-sm) var(--space-md);
         align-items: center;
+
+        min-width: min(380px, 80vw);
+
+        label {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: var(--space-xs) var(--space-sm);
+        }
     }
 </style>

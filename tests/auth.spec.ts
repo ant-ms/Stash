@@ -25,6 +25,7 @@ test.describe("Authentication", () => {
 
     test("wrong password shows alert", async ({ page }) => {
         await page.goto("/signin")
+        await page.waitForLoadState("networkidle")
         await page.getByLabel("Username").fill("testadmin")
         await page.getByLabel("Password").fill("wrongpassword")
 

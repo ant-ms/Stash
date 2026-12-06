@@ -55,6 +55,7 @@
 <main
     bind:this={main}
     class:large
+    class:open
     {oncontextmenu}
     onclick={() => {
         const rect = main.getBoundingClientRect()
@@ -135,43 +136,80 @@
         position: relative;
 
         display: flex;
-        gap: 0.35rem;
+        gap: var(--space-xs);
         align-items: center;
 
         width: max-content;
-        padding: 4.25px;
-        border: 1px solid var(--border-color-base);
-        border-radius: 3px;
+        padding: var(--space-xs) var(--space-sm);
+        border: 1px solid var(--border-color-1);
+        border-radius: var(--radius-sm);
 
-        font-size: 14px;
-        font-weight: 200;
+        font-size: var(--text-sm);
+        font-weight: var(--weight-medium);
+        color: var(--color-text);
 
         background: var(--color-dark-level-base);
+        box-shadow: var(--shadow-xs);
 
-        transition: all 200ms ease;
+        transition:
+            background var(--transition-fast),
+            border-color var(--transition-fast),
+            box-shadow var(--transition-fast);
 
         -webkit-app-region: no-drag;
 
+        &:focus-visible {
+            box-shadow: var(--focus-ring);
+        }
+
+        &.open {
+            border-color: var(--accent);
+            box-shadow: var(--focus-ring);
+
+            .arrow {
+                transform: rotate(180deg);
+                color: var(--accent-foreground);
+            }
+        }
+
         &.large {
-            padding: 8px;
-            border-radius: 5px;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+        }
+
+        span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .arrow {
-            position: absolute;
-            top: 50%;
-            right: 5px;
-            transform: translateY(-50%);
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+
+            margin-left: auto;
+            padding-left: var(--space-xs);
+
+            color: var(--color-text-muted);
+
+            transition:
+                transform var(--transition-fast),
+                color var(--transition-fast);
         }
 
         .icon {
-            padding-left: 0.25rem;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            color: var(--color-text-muted);
         }
 
         @media (hover: hover) and (pointer: fine) {
 
             &:hover {
-                filter: brightness(110%);
+                border-color: var(--border-color-1-hover);
+                background: var(--color-dark-level-1-hover);
             }
         }
     }
@@ -182,36 +220,47 @@
         position: fixed;
         z-index: 999;
 
-        display: grid;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xs);
 
-        margin-left: 10px;
+        padding: var(--space-xs);
+        border: 1px solid var(--border-color-1);
+        border-radius: var(--radius-md);
 
-        box-shadow: 0 0.2rem 0.5rem 0 hsl(var(--dropdown-shadow-color) / 0.4);
+        background: var(--color-dark-level-base);
+        box-shadow: var(--shadow-md);
 
         span {
             cursor: pointer;
 
-            margin-top: 1px;
-            padding: 5px;
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
 
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-xs);
+
+            font-size: var(--text-sm);
+            font-weight: var(--weight-regular);
+            color: var(--color-text);
             text-wrap: nowrap;
 
-            background: var(--color-dark-level-base);
-            outline: 1px solid var(--border-color-base);
+            transition:
+                background var(--transition-fast),
+                color var(--transition-fast);
 
             &:hover {
                 background: var(--color-dark-level-2);
-                outline: 1px solid var(--border-color-1);
             }
 
             &.active {
-                z-index: 1;
-                background: var(--color-dark-level-2);
-                outline: 1px solid var(--border-color-1);
+                font-weight: var(--weight-medium);
+                color: var(--accent-foreground);
+                background: var(--accent-soft);
 
                 &:hover {
-                    background: var(--color-dark-level-2-hover);
-                    outline: 1px solid var(--border-color-1-hover);
+                    background: var(--accent-background);
                 }
             }
         }

@@ -29,12 +29,15 @@
     })
 
     onMount(() => {
-        mediaController.init()
-        tagsController.init()
+        const cleanup = $effect.root(() => {
+            mediaController.init()
+            tagsController.init()
+        })
         if (browser) {
             // @ts-ignore
             window.mediaController = mediaController
         }
+        return cleanup
     })
 
     $effect(() => {

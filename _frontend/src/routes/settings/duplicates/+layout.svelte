@@ -19,12 +19,14 @@
     <Table data={data.duplicates}>
         {#snippet children({ entry })}
             <td>
-                {#each entry.media_ids as id}
-                    <img
-                        src={`${page.data.serverURL}/api/media/${id}/thumbnail?session=${page.data.session}`}
-                        alt={id}
-                    />
-                {/each}
+                <div class="thumbs">
+                    {#each entry.media_ids as id}
+                        <img
+                            src={`${page.data.serverURL}/api/media/${id}/thumbnail?session=${page.data.session}`}
+                            alt={id}
+                        />
+                    {/each}
+                </div>
 
                 <div class="actions">
                     <Button
@@ -64,19 +66,32 @@
 <style lang="scss">
     td {
         display: flex;
-        gap: 0.5rem;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        align-items: center;
+        justify-content: space-between;
 
-        img {
-            height: 98.05px;
+        .thumbs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            align-items: center;
+
+            img {
+                height: 96px;
+                border: 1px solid var(--border-color-base);
+                border-radius: var(--radius-sm);
+
+                object-fit: cover;
+                background: var(--color-lowest);
+            }
         }
     }
 
     .actions {
-        position: absolute;
-        top: 50%;
-        right: 7px;
-        transform: translateY(-50%);
-
-        display: grid;
+        display: flex;
+        flex-shrink: 0;
+        gap: var(--space-xs);
+        align-items: center;
     }
 </style>

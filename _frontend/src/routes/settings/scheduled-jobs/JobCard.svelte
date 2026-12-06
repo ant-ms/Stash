@@ -59,21 +59,23 @@
     {/await}
 
     <div class="footer">
-        <span>Remaning: {_itemsAwaitingProcessing.length}</span>
-        <Button
-            noMargin
-            icon="mdiPlayOutline"
-            onclick={async () =>
-                await onCreate(_itemsAwaitingProcessing.slice(0, 10))}
-            disabled={!_itemsAwaitingProcessing.length}>Process 10</Button
-        >
-        <Button
-            card
-            noMargin
-            icon="mdiPlay"
-            onclick={async () => await onCreate(_itemsAwaitingProcessing)}
-            disabled={!_itemsAwaitingProcessing.length}>Process All</Button
-        >
+        <span class="remaining">Remaining: {_itemsAwaitingProcessing.length}</span>
+        <div class="footer-actions">
+            <Button
+                noMargin
+                icon="mdiPlayOutline"
+                onclick={async () =>
+                    await onCreate(_itemsAwaitingProcessing.slice(0, 10))}
+                disabled={!_itemsAwaitingProcessing.length}>Process 10</Button
+            >
+            <Button
+                card
+                noMargin
+                icon="mdiPlay"
+                onclick={async () => await onCreate(_itemsAwaitingProcessing)}
+                disabled={!_itemsAwaitingProcessing.length}>Process All</Button
+            >
+        </div>
     </div>
 </main>
 
@@ -81,21 +83,50 @@
     main {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: var(--space-md);
 
-        padding: 0.75rem;
-        border-radius: 3px;
+        padding: var(--space-lg);
+        border: 1px solid var(--border-color-base);
+        border-radius: var(--radius-lg);
 
-        background: var(--color-dark-level-base);
+        background: var(--color-dark-level-1);
+        box-shadow: var(--shadow-xs);
 
-        .header,
-        .footer {
+        .header {
             display: flex;
-            gap: 0.5rem;
+            gap: var(--space-sm);
             align-items: center;
 
-            &.footer {
-                justify-content: flex-end;
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--divider-color);
+
+            font-size: var(--text-md);
+
+            b {
+                font-weight: var(--weight-semibold);
+            }
+        }
+
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            align-items: center;
+            justify-content: space-between;
+
+            margin-top: auto;
+            padding-top: var(--space-xs);
+
+            .remaining {
+                font-size: var(--text-xs);
+                font-variant-numeric: tabular-nums;
+                color: var(--color-text-muted);
+            }
+
+            .footer-actions {
+                display: flex;
+                gap: var(--space-xs);
+                align-items: center;
             }
         }
     }

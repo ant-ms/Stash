@@ -22,3 +22,17 @@
         <TagInputField focusOnMount onselected={onresult} />
     </label>
 </PromptFramework>
+
+<style lang="scss">
+    label {
+        display: grid;
+        gap: var(--space-sm);
+        min-width: 300px;
+
+        span {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
+        }
+    }
+</style>

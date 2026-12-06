@@ -85,11 +85,27 @@
     section {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 1em;
+        gap: var(--space-sm) var(--space-md);
         align-items: center;
 
+        min-width: min(360px, 80vw);
+
         label {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
             white-space: nowrap;
+        }
+
+        input:not([type="checkbox"]),
+        select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: var(--space-xs) var(--space-sm);
+            border: 1px solid var(--border-color-1);
+            border-radius: var(--radius-sm);
+
+            background: var(--color-dark-level-lower);
         }
 
         input[type="checkbox"] {

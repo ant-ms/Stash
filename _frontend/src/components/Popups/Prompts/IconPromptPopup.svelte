@@ -75,27 +75,39 @@
 <style lang="scss">
     label {
         display: grid;
-        gap: 0.5em;
+        gap: var(--space-sm);
         min-width: 300px;
+
+        span {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
+        }
     }
 
     input {
         width: 100%;
+        padding: var(--space-sm) var(--space-md);
+        border-radius: var(--radius-md);
+
+        &:focus-visible {
+            box-shadow: var(--focus-ring);
+        }
     }
 
     .inputbar {
         display: flex;
-        gap: 0.65rem;
-        padding: 0.5rem;
+        gap: var(--space-sm);
+        align-items: center;
     }
 
     .suggestionsGrid {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        gap: 0.5em;
+        gap: var(--space-xs);
         align-items: center;
         justify-content: center;
 
-        margin-top: 1rem;
+        margin-top: var(--space-md);
     }
 </style>

@@ -28,29 +28,56 @@
 
 <style lang="scss">
     main {
-        display: grid;
-        grid-template-rows: max-content 1fr;
-        height: calc(100vh - 2em);
-        padding: 1em;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
 
         .header {
             display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            align-items: center;
             justify-content: space-between;
 
+            padding: var(--space-lg) var(--space-xl);
+            border-bottom: 1px solid var(--divider-color);
+
+            background: var(--color-dark-level-base);
+
             h1 {
-                margin-top: 0;
+                margin: 0;
+
+                font-size: var(--text-xl);
+                font-weight: var(--weight-semibold);
+                line-height: var(--leading-tight);
+                letter-spacing: -0.015em;
             }
 
             .actions {
                 display: flex;
-                gap: 0.5em;
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+                align-items: center;
                 justify-content: flex-end;
-                height: max-content;
             }
         }
 
         .content {
-            overflow-y: scroll;
+            overflow-y: auto;
+            flex: 1;
+            padding: var(--space-xl);
+        }
+
+        @media (max-width: 768px) {
+
+            .header {
+                padding: var(--space-md) var(--space-lg);
+            }
+
+            .content {
+                padding: var(--space-lg);
+                padding-bottom: calc(60px + var(--space-2xl));
+            }
         }
     }
 </style>

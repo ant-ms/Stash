@@ -75,15 +75,15 @@
     main {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 0.5em;
-        margin-bottom: 1em;
+        gap: var(--space-md);
+        margin-bottom: var(--space-lg);
 
         .groupActions {
             display: flex;
         }
 
         &.isMobile {
-            gap: 0;
+            gap: var(--space-sm);
         }
     }
 </style>

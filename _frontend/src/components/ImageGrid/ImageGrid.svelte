@@ -77,36 +77,42 @@
                     {/if}
                 </div>
             {/each}
-            <Button
-                card
-                icon="mdiPageNext"
-                onclick={async () => {
-                    await mediaController.loadMoreMedia()
-                }}
-                styleOverride="margin: 1rem">Load More Media</Button
-            >
+            <div class="load-more">
+                <Button
+                    card
+                    icon="mdiPageNext"
+                    onclick={async () => {
+                        await mediaController.loadMoreMedia()
+                    }}
+                >
+                    Load More Media
+                </Button>
+            </div>
         </section>
     {/if}
 </main>
 
 <style lang="scss">
     main {
-        padding: 1em;
+        padding: var(--space-lg);
     }
 
     section {
         display: grid;
-        gap: 14px;
+        gap: var(--space-md);
         max-width: 100vw;
+    }
+
+    .load-more {
+        display: flex;
+        justify-content: center;
+        padding: var(--space-md) 0 var(--space-lg);
     }
 
     #collectionGroups {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-
-        margin-top: -0.5em;
-        margin-right: -0.5em;
-        margin-bottom: 0.5em;
-        margin-left: -0.5em;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
     }
 </style>

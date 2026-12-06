@@ -78,37 +78,52 @@
         <Button card icon="mdiPlus" onclick={addIcon}>Add new icon</Button>
     {/snippet}
 
-    <Table
-        headers={["Preview", "Name", "SVG Data", "Actions"]}
-        data={data.customIcons}
-    >
-        {#snippet children({ entry })}
-            <td>
-                <Icon nameAlt={entry.name} />
-            </td>
-            <td>
-                {entry.name}
-            </td>
-            <td class="svg-data">
-                {entry.svgData}
-            </td>
-            <td>
-                <Button icon="mdiPencil" onclick={() => editIcon(entry)} />
-                <Button icon="mdiDelete" onclick={() => deleteIcon(entry.id)} />
-            </td>
-        {/snippet}
-    </Table>
+    <div class="table-scroll">
+        <Table
+            headers={["Preview", "Name", "SVG Data", "Actions"]}
+            data={data.customIcons}
+        >
+            {#snippet children({ entry })}
+                <td>
+                    <Icon nameAlt={entry.name} />
+                </td>
+                <td>
+                    {entry.name}
+                </td>
+                <td class="svg-data">
+                    {entry.svgData}
+                </td>
+                <td>
+                    <div class="row-actions">
+                        <Button icon="mdiPencil" noMargin onclick={() => editIcon(entry)} />
+                        <Button icon="mdiDelete" noMargin onclick={() => deleteIcon(entry.id)} />
+                    </div>
+                </td>
+            {/snippet}
+        </Table>
+    </div>
 </SettingsPageContent>
 
 <style lang="scss">
+    .table-scroll {
+        overflow-x: auto;
+    }
+
     .svg-data {
         overflow: hidden;
 
-        max-width: 300px;
+        max-width: 320px;
 
-        font-family: monospace;
-        font-size: 0.8rem;
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--color-text-muted);
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+
+    .row-actions {
+        display: flex;
+        gap: var(--space-xs);
+        align-items: center;
     }
 </style>

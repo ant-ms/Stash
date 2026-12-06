@@ -91,11 +91,10 @@
                 {/if}
             </div>
 
-            <hr
-                style="width: 100%; margin: 0.5rem 0; border-color: var(--border-color-base); opacity: 0.5"
-            />
+            <hr class="menu-divider" />
 
             <Button
+                noMargin
                 icon="mdiInformationOutline"
                 onclick={() => {
                     $controller.setPopup("Media Details")
@@ -106,6 +105,7 @@
             </Button>
 
             <Button
+                noMargin
                 icon="mdiDownload"
                 href="/api/media/{mediaController.visibleMedium?.id}/download"
                 download
@@ -114,6 +114,7 @@
             </Button>
 
             <Button
+                noMargin
                 icon="mdiTrashCan"
                 onclick={async () => {
                     await query("markMediaAsDeleted", {
@@ -143,7 +144,7 @@
         box-sizing: border-box;
         width: 100%;
         min-height: 48px;
-        padding: 0.75rem 0.5rem;
+        padding: var(--space-md) var(--space-sm);
 
         background: transparent;
 
@@ -151,8 +152,10 @@
             display: flex;
             flex-grow: 1;
             flex-wrap: wrap;
-            gap: 0.25rem;
+            gap: var(--space-xs);
             align-items: center;
+
+            /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
 
             :global(> a) {
                 border: 1px solid var(--border-color-2) !important;
@@ -164,7 +167,9 @@
             display: flex;
             flex-shrink: 0;
             align-items: center;
-            padding-left: 0.5rem;
+            padding-left: var(--space-sm);
+
+            /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
 
             :global(> a) {
                 border: 1px solid var(--border-color-2) !important;
@@ -176,16 +181,24 @@
     .dropdown-content {
         display: flex;
         flex-direction: column;
+        gap: var(--space-2xs);
 
         width: 280px;
         max-width: calc(100vw - 32px);
-        padding: 0.5rem;
+        padding: var(--space-sm);
 
         .tags-section {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            padding: 0.25rem;
+            gap: var(--space-sm);
+            padding: var(--space-xs);
+        }
+
+        .menu-divider {
+            width: 100%;
+            margin: var(--space-xs) 0;
+            border: none;
+            border-top: 1px solid var(--divider-color);
         }
     }
 </style>

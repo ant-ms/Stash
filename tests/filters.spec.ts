@@ -10,7 +10,9 @@ test.describe("Media filters", () => {
         })
 
         // Open the filter bar via the sidebar filter toggle button
-        const sidebarButtons = page.locator("aside .header button, main .header button")
+        const sidebarButtons = page.locator(
+            "aside .header button, main .header button, aside .header [role='button'], main .header [role='button']"
+        )
         await sidebarButtons.first().click()
         await expect(page.locator(".filter-bar")).toBeVisible({ timeout: 5000 })
     })
@@ -108,8 +110,9 @@ test.describe("Media filters", () => {
         // Rapidly switch back to Format: Any and Tags: 1
         await filterBar.getByText("Format:").click()
         await page.locator(".options span", { hasText: "Any" }).click()
+        await expect(page.locator(".options")).toBeHidden()
         await filterBar.getByText("Tags:").click()
-        await page.locator(".options span", { hasText: /^1$/ }).click()
+        await page.locator(".options").getByText("1", { exact: true }).click()
 
         // Seeded cat images should reappear reliably
         await expect(gallery.locator("img").first()).toBeVisible({

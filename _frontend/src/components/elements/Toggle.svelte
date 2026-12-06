@@ -20,6 +20,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <!-- svelte-ignore event_directive_deprecated -->
 <main
+    class:on={state}
     onclick={() => {
         state = !state
         if (state != undefined && toggle) toggle(state)
@@ -32,8 +33,8 @@
 </main>
 
 <style lang="scss">
-    $size: 20px;
-    $padding: 2px;
+    $size: 18px;
+    $padding: 3px;
 
     main {
         cursor: pointer;
@@ -43,13 +44,21 @@
         width: $size * 2.25;
         height: $size;
         padding: $padding;
-        border: 1px solid var(--border-color-base);
-        border-radius: 0.6em;
+        border: 1px solid var(--border-color-1);
+        border-radius: var(--radius-pill);
 
-        background: var(--color-dark-level-base);
-        box-shadow:
-            rgba(0, 0, 0, 0.3) 0px 1px 3px 0px,
-            rgba(0, 0, 0, 0.2) 0px 1px 2px 0px;
+        background: var(--color-dark-level-2);
+        box-shadow: var(--shadow-xs);
+
+        transition:
+            background var(--transition-normal),
+            border-color var(--transition-normal),
+            box-shadow var(--transition-fast);
+
+        &.on {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
 
         div {
             position: absolute;
@@ -58,25 +67,37 @@
 
             width: $size;
             height: $size;
-            border-radius: 0.45em;
+            border-radius: var(--radius-pill);
 
-            background: hsl(0, 0%, 24%);
+            background: var(--color-text-muted);
+            box-shadow: var(--shadow-xs);
 
-            transition: all 200ms ease;
+            transition:
+                transform var(--duration-normal) var(--ease-spring),
+                background var(--transition-fast);
 
             &.off {
                 transform: translate(-125%, 0);
             }
 
             &.on {
-                background: hsl(0, 0%, 35%);
+                background: var(--accent-contrast);
             }
         }
 
         @media (hover: hover) and (pointer: fine) {
 
-            &:hover div {
-                filter: brightness(1.2);
+            &:hover {
+                border-color: var(--border-color-1-hover);
+
+                &.on {
+                    border-color: var(--accent-hover);
+                    background: var(--accent-hover);
+                }
+
+                div.off {
+                    background: var(--color-text);
+                }
             }
         }
     }

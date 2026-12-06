@@ -21,3 +21,28 @@
         </select>
     </label>
 </PromptFramework>
+
+<style lang="scss">
+    label {
+        display: grid;
+        gap: var(--space-sm);
+        min-width: 300px;
+
+        span {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--color-text-muted);
+        }
+
+        select {
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--border-color-1);
+            border-radius: var(--radius-md);
+            background: var(--color-dark-level-1);
+
+            &:focus-visible {
+                box-shadow: var(--focus-ring);
+            }
+        }
+    }
+</style>

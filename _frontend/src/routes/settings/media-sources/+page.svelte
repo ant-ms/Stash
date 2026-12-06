@@ -59,10 +59,11 @@
         </Button>
     {/snippet}
 
-    <Table
-        headers={["Id", "Name", "Base URL", "Endpoint", "Mapping"]}
-        data={data.mediaSources}
-    >
+    <div class="table-scroll">
+        <Table
+            headers={["Id", "Name", "Base URL", "Endpoint", "Mapping"]}
+            data={data.mediaSources}
+        >
         {#snippet children({ entry })}
             <td>{entry.id}</td>
             <td>
@@ -113,22 +114,39 @@
                 </div>
             </td>
         {/snippet}
-    </Table>
+        </Table>
+    </div>
 </SettingsPageContent>
 
 <style lang="scss">
+    .table-scroll {
+        overflow-x: auto;
+    }
+
     td {
         position: relative;
 
         .floating {
             position: absolute;
-            top: 0;
-            right: 0;
-            display: none;
+            top: 50%;
+            right: var(--space-xs);
+            transform: translateY(-50%);
+
+            opacity: 0;
+
+            transition: opacity var(--transition-fast);
         }
 
-        &:hover .floating {
-            display: block;
+        &:hover .floating,
+        &:focus-within .floating {
+            opacity: 1;
+        }
+
+        @media (hover: none) {
+
+            .floating {
+                opacity: 1;
+            }
         }
     }
 </style>

@@ -18,19 +18,20 @@
 </script>
 
 <SettingsPageContent title="Tags">
-    <Table
-        headers={[
-            "Id",
-            "Icons",
-            "Tag",
-            "Description",
-            "Tags",
-            "Smart Tag",
-            "Media count",
-            "Clusters"
-        ]}
-        data={data.tags}
-    >
+    <div class="table-scroll">
+        <Table
+            headers={[
+                "Id",
+                "Icons",
+                "Tag",
+                "Description",
+                "Tags",
+                "Smart Tag",
+                "Media count",
+                "Clusters"
+            ]}
+            data={data.tags}
+        >
         {#snippet children({ entry })}
             <td id={entry.id}>
                 {entry.id}
@@ -233,23 +234,38 @@
                 </div>
             </td>
         {/snippet}
-    </Table>
+        </Table>
+    </div>
 </SettingsPageContent>
 
 <style lang="scss">
+    .table-scroll {
+        overflow-x: auto;
+    }
+
     td {
         position: relative;
 
         .floating {
             position: absolute;
-            top: 0;
-            right: 0;
+            top: 50%;
+            right: var(--space-xs);
+            transform: translateY(-50%);
+
+            opacity: 0;
+
+            transition: opacity var(--transition-fast);
         }
 
-        &:not(:hover) {
+        &:hover .floating,
+        &:focus-within .floating {
+            opacity: 1;
+        }
+
+        @media (hover: none) {
 
             .floating {
-                display: none;
+                opacity: 1;
             }
         }
     }
