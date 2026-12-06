@@ -35,4 +35,31 @@ test.describe("Tags", () => {
             timeout: 10000
         })
     })
+
+    test("tag autocomplete dropdown appears and adds tag on Enter", async ({
+        page
+    }) => {
+        const gallery = page.locator("#imageGallerySection")
+        const firstThumb = gallery.locator("img").first()
+        await expect(firstThumb).toBeVisible({ timeout: 10000 })
+        await firstThumb.click()
+
+        await expect(page.locator("#media")).toBeVisible({ timeout: 5000 })
+
+        const tagInput = page.locator(".toolbar-center input[type='text']")
+        await tagInput.click()
+        await tagInput.fill("Dog")
+
+        const dropdown = page.locator(".tag-autocomplete-results")
+        await expect(dropdown).toBeVisible({ timeout: 5000 })
+        await expect(
+            dropdown.locator(".result-item", { hasText: "Dogs" })
+        ).toBeVisible()
+
+        await tagInput.press("Enter")
+        await expect(dropdown).toBeHidden()
+        await expect(
+            page.locator(".toolbar-center", { hasText: "Dogs" })
+        ).toBeVisible({ timeout: 5000 })
+    })
 })
