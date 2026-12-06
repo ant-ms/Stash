@@ -2,9 +2,39 @@
     import { invalidateAll } from "$app/navigation"
     import { addTagToMedia } from "$lib/client/actions/addTagToMedia.svelte"
     import { removeTagFromMedia } from "$lib/client/actions/removeTagFromMedia.svelte"
+    import query from "$lib/client/call"
+    import { mediaController } from "$lib/controllers/MediaController.svelte"
     import varsSvelte from "$lib/vars.svelte"
 
     import Button from "./elements/Button.svelte"
+
+    const trashSelectedMedia = async () => {
+        const selected = [...varsSvelte.selectedMedias]
+        if (!selected.length) return
+        if (
+            !window.confirm(
+                `Move ${selected.length} ${selected.length === 1 ? "item" : "items"} to trash?`
+            )
+        ) {
+            return
+        }
+
+        const trashedIds = new Set(selected.map(m => m.id))
+        await Promise.all(
+            selected.map(m => query("markMediaAsDeleted", { mediaId: m.id }))
+        )
+
+        mediaController.setMedia(
+            mediaController.media.filter(m => !trashedIds.has(m.id))
+        )
+        if (
+            mediaController.visibleMedium &&
+            trashedIds.has(mediaController.visibleMedium.id)
+        ) {
+            mediaController.visibleMedium = null
+        }
+        varsSvelte.selectedMedias = []
+    }
 </script>
 
 {#if varsSvelte.selectedMedias.length}
@@ -60,6 +90,13 @@
                 onclick={() => removeTagFromMedia(varsSvelte.selectedMedias)}
             >
                 Remove Tag
+            </Button>
+            <Button
+                card
+                icon="mdiTrashCan"
+                onclick={trashSelectedMedia}
+            >
+                Trash
             </Button>
         </div>
     </main>
