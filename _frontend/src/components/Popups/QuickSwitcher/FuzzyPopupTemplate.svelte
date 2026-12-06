@@ -145,14 +145,13 @@
 <style lang="scss">
     main {
         display: grid;
-        gap: var(--space-xs);
-        min-width: min(460px, 85vw);
         max-width: 100%;
 
         input {
-            margin-bottom: var(--space-sm);
-            padding: var(--space-sm) var(--space-md);
-            border-radius: var(--radius-md);
+            margin-bottom: 0.75em;
+            padding: 0.45em 0.6em;
+            border-radius: 3px;
+            font-weight: var(--weight-regular);
 
             &:focus-visible {
                 box-shadow: var(--focus-ring);
@@ -167,9 +166,12 @@
             align-items: center;
             justify-content: space-between;
 
-            padding: var(--space-sm) var(--space-md);
+            margin: 0 0.15em;
+            padding: 0.35em 0.5em;
             border: 1px solid transparent;
-            border-radius: var(--radius-md);
+            border-radius: 3px;
+
+            font-weight: var(--weight-regular);
 
             background: transparent;
 

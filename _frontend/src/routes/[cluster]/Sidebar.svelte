@@ -33,22 +33,6 @@
             allowMouseWheel
         />
         <Button
-            icon={vars.layout.viewMode == "collections"
-                ? "mdiFolderMultipleImage"
-                : "mdiViewGridOutline"}
-            onclick={() => {
-                vars.layout.viewMode =
-                    vars.layout.viewMode == "collections"
-                        ? "grid"
-                        : "collections"
-            }}
-            active={vars.layout.viewMode == "collections"}
-            title={vars.layout.viewMode == "collections"
-                ? "Exit Collections view"
-                : "Collections view"}
-            noMargin
-        />
-        <Button
             icon={vars.layout.isFilterBarVisible
                 ? "mdiFilter"
                 : "mdiFilterOutline"}

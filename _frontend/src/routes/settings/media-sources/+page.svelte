@@ -64,7 +64,11 @@
                 <td>{entry.id}</td>
                 <td>{entry.name}</td>
                 <td>{entry.baseUrl}</td>
-                <td>{entry.searchEndpoint}</td>
+                <td class="endpoint">
+                    <span class="truncate" title={entry.searchEndpoint}
+                        >{entry.searchEndpoint}</span
+                    >
+                </td>
                 <td>
                     {#if negativeTags.length > 0}
                         <span class="negative-tags" title={negativeTags.map(t => `-${t}`).join(" ")}>
@@ -109,6 +113,17 @@
     .muted {
         color: var(--color-text-muted);
         opacity: 0.6;
+    }
+
+    .endpoint {
+        max-width: 180px;
+    }
+
+    .truncate {
+        overflow: hidden;
+        display: block;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .actions {

@@ -134,7 +134,7 @@
         {/if}
 
         <section>
-            {#each mediaController.pages as { hash, media }: { hash: string; media: MediaType[] }, i (i)}
+            {#each mediaController.pages as { hash, media }: { hash: string; media: MediaType[] }, i (hash)}
                 <div>
                     {#if vars.layout.viewMode == "table"}
                         <ImageGridTable {media} />

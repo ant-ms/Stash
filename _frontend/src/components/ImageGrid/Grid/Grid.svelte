@@ -74,8 +74,18 @@
 
         resizeObserver.observe(container)
 
-        // This callback cleans up the observer
-        return () => resizeObserver.unobserve(container)
+        const mutationObserver = new MutationObserver(() => {
+            if (grid) {
+                grid.syncElements()
+            }
+        })
+        mutationObserver.observe(container, { childList: true })
+
+        // This callback cleans up the observers
+        return () => {
+            resizeObserver.unobserve(container)
+            mutationObserver.disconnect()
+        }
     })
 
     afterUpdate(async () => {

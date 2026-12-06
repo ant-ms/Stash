@@ -288,8 +288,6 @@
 
         &.active,
         &.active:hover {
-            color: var(--accent-foreground);
-
             background: var(--accent-background);
             outline: var(--outline-size) solid var(--accent);
             outline-offset: calc(var(--outline-size) * -1);

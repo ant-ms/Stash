@@ -23,7 +23,7 @@
             Clear selection
         </Button>
     </div>
-    <SidebarSection title="Tags">
+    <SidebarSection>
         {#each Object.values(tagsController.tagMap)
             .filter(t => !t.parentId)
             .sort( (a, b) => (page.params.cluster == "Camp Buddy" ? b.tag.localeCompare(a.tag) : b.count + b.indirectCount - (a.count + a.indirectCount)) ) as tag}

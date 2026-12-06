@@ -107,18 +107,18 @@
 <style lang="scss">
     main {
         display: grid;
-        gap: var(--space-md);
-        min-width: min(520px, 85vw);
+        gap: 0.75rem;
 
         input {
-            margin: calc(var(--space-sm) * -1);
+            margin: -0.5rem;
             margin-bottom: 0;
-            padding: var(--space-md) var(--space-lg);
+            padding: 0.5rem;
             border: none;
-            border-bottom: 1px solid var(--divider-color);
+            border-bottom: 1px solid var(--border-color-1);
             border-radius: 0;
 
-            font-size: var(--text-md);
+            font-size: 1rem;
+            font-weight: var(--weight-regular);
 
             background: transparent;
 
@@ -129,18 +129,20 @@
 
         .search-result-section {
             display: grid;
-            gap: var(--space-xs);
+            gap: 0.35rem;
 
             .result-row {
                 cursor: pointer;
 
                 display: flex;
-                gap: var(--space-sm);
+                gap: 0.5rem;
                 align-items: center;
 
-                padding: var(--space-sm) var(--space-md);
+                padding: 0.25rem 0.4rem;
                 border: 1px solid transparent;
-                border-radius: var(--radius-md);
+                border-radius: 3px;
+
+                font-weight: var(--weight-regular);
 
                 transition:
                     background var(--transition-fast),
@@ -152,16 +154,14 @@
                     align-items: center;
                     justify-content: center;
 
-                    width: 24px;
-                    height: 24px;
-                    border-radius: var(--radius-sm);
+                    border-radius: 3px;
                 }
 
                 .label {
                     display: flex;
                     flex-grow: 1;
                     align-items: center;
-                    font-weight: var(--weight-medium);
+                    font-weight: var(--weight-regular);
                 }
 
                 .action {
@@ -169,14 +169,15 @@
                     align-items: center;
                     justify-content: center;
 
-                    padding: var(--space-2xs) var(--space-sm);
+                    padding: 0.2rem 0.45rem;
                     border: 1px solid var(--border-color-base);
-                    border-radius: var(--radius-sm);
+                    border-radius: 3px;
 
-                    font-size: var(--text-xs);
+                    font-size: 0.8125rem;
+                    font-weight: var(--weight-regular);
                     color: var(--color-text-muted);
 
-                    background-color: var(--color-dark-level-2);
+                    background-color: var(--color-dark-level-3);
                 }
 
                 &.selected {

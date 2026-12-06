@@ -420,8 +420,9 @@
             </div>
         {/if}
 
-        <fieldset>
-            <legend>General & Request</legend>
+        <div class="form-section">
+            <h3 class="section-title">General & Request</h3>
+            <div class="section-card">
             <div class="grid">
                 <label for="ms-name">Name</label>
                 <input
@@ -465,10 +466,12 @@
                     <span>Allow Smart Tag syncs from this source</span>
                 </div>
             </div>
-        </fieldset>
+            </div>
+        </div>
 
-        <fieldset>
-            <legend>Authentication</legend>
+        <div class="form-section">
+            <h3 class="section-title">Authentication</h3>
+            <div class="section-card">
             <div class="grid">
                 <label for="ms-authType">Auth Type</label>
                 <select id="ms-authType" bind:value={authType}>
@@ -494,10 +497,12 @@
                     />
                 {/if}
             </div>
-        </fieldset>
+            </div>
+        </div>
 
-        <fieldset>
-            <legend>Global Negative Tags</legend>
+        <div class="form-section">
+            <h3 class="section-title">Global Negative Tags</h3>
+            <div class="section-card">
             <p class="hint">
                 Tags excluded from all queries to this media source (appended as
                 <code>-tag</code>).
@@ -535,10 +540,12 @@
                     {/each}
                 </div>
             {/if}
-        </fieldset>
+            </div>
+        </div>
 
-        <fieldset>
-            <legend>Response Mapping</legend>
+        <div class="form-section">
+            <h3 class="section-title">Response Mapping</h3>
+            <div class="section-card">
             <div class="grid">
                 <label for="ms-dataPath">Data Path</label>
                 <input
@@ -627,10 +634,12 @@
                     placeholder="e.g. created_at"
                 />
             </div>
-        </fieldset>
+            </div>
+        </div>
 
-        <fieldset>
-            <legend>Pagination & Pools</legend>
+        <div class="form-section">
+            <h3 class="section-title">Pagination & Pools</h3>
+            <div class="section-card">
             <div class="grid">
                 <label for="ms-pageParam">Page Param</label>
                 <input
@@ -680,7 +689,8 @@
                     placeholder="e.g. name"
                 />
             </div>
-        </fieldset>
+            </div>
+        </div>
     </div>
 
     {#snippet actionsLeft()}
@@ -753,20 +763,27 @@
         }
     }
 
-    fieldset {
-        margin: 0;
-        padding: var(--space-sm) var(--space-md);
-        border: 1px solid var(--border-color-base);
-        border-radius: var(--radius-md);
-        background: var(--color-dark-level-1);
+    .form-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
 
-        legend {
-            padding: 0 var(--space-xs);
+        .section-title {
+            margin: 0;
+            padding-left: var(--space-2xs);
+
             font-size: var(--text-xs);
             font-weight: var(--weight-semibold);
             color: var(--color-text-muted);
             text-transform: uppercase;
             letter-spacing: 0.04em;
+        }
+
+        .section-card {
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--border-color-base);
+            border-radius: var(--radius-md);
+            background: var(--color-dark-level-1);
         }
     }
 
