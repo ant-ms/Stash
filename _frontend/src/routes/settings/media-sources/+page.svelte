@@ -1,119 +1,96 @@
 <script lang="ts">
     import { mount, unmount } from "svelte"
 
-    import { invalidateAll } from "$app/navigation"
     import Button from "$components/elements/Button.svelte"
     import Table from "$components/elements/Table.svelte"
     import SettingsPageContent from "$components/Layouts/SettingsPageContent.svelte"
-    import { prompts } from "$lib/controllers/PromptController"
 
     import type { PageData } from "./$types"
-    import AddNewMediaSourcePopup from "./AddNewMediaSourcePopup.svelte"
+    import MediaSourceEditorPopup, {
+        type MediaSourceRecord
+    } from "./MediaSourceEditorPopup.svelte"
 
     interface Props {
         data: PageData
     }
     let { data }: Props = $props()
 
-    const editAttribute = async (
-        id: number,
-        attribute: string,
-        value: string
-    ) => {
-        const response = await fetch("/settings/media-sources/edit", {
-            method: "POST",
-            body: JSON.stringify({ id, attribute, value })
+    const openEditor = (source: MediaSourceRecord | null = null) => {
+        const element = mount(MediaSourceEditorPopup, {
+            target: document.body,
+            props: {
+                source,
+                close: () => unmount(element)
+            }
         })
-        if (!response.ok) {
-            window.alert(`Error: ${response.status}`)
-            return
-        }
-        invalidateAll()
     }
 
-    const editString = async (
-        id: number,
-        attribute: string,
-        current: string
-    ) => {
-        const newValue = await prompts.text(`New ${attribute}`, current)
-        if (newValue && newValue !== current) {
-            editAttribute(id, attribute, newValue)
+    const parseNegativeTags = (mapping: string): string[] => {
+        try {
+            const parsed = JSON.parse(mapping)
+            return Array.isArray(parsed?.negativeTags)
+                ? parsed.negativeTags
+                      .map((t: unknown) => String(t).trim().replace(/^-+/, ""))
+                      .filter(Boolean)
+                : []
+        } catch {
+            return []
         }
     }
 </script>
 
 <SettingsPageContent title="Media Sources">
     {#snippet headerActions()}
-        <Button
-            card
-            icon="mdiPlus"
-            onclick={() => {
-                const element = mount(AddNewMediaSourcePopup, {
-                    target: document.body,
-                    props: { close: () => unmount(element) }
-                })
-            }}
-        >
+        <Button card icon="mdiPlus" onclick={() => openEditor(null)}>
             Add source
         </Button>
     {/snippet}
 
     <div class="table-scroll">
         <Table
-            headers={["Id", "Name", "Base URL", "Endpoint", "Mapping"]}
+            headers={[
+                "Id",
+                "Name",
+                "Base URL",
+                "Endpoint",
+                "Negative Tags",
+                "Mapping",
+                ""
+            ]}
             data={data.mediaSources}
         >
-        {#snippet children({ entry })}
-            <td>{entry.id}</td>
-            <td>
-                {entry.name}
-                <div class="floating">
+            {#snippet children({ entry })}
+                {@const negativeTags = parseNegativeTags(entry.mapping)}
+                <td>{entry.id}</td>
+                <td>{entry.name}</td>
+                <td>{entry.baseUrl}</td>
+                <td>{entry.searchEndpoint}</td>
+                <td>
+                    {#if negativeTags.length > 0}
+                        <span class="negative-tags" title={negativeTags.map(t => `-${t}`).join(" ")}>
+                            {negativeTags.slice(0, 3).map(t => `-${t}`).join(", ")}{negativeTags.length > 3 ? ` +${negativeTags.length - 3}` : ""}
+                        </span>
+                    {:else}
+                        <span class="muted">None</span>
+                    {/if}
+                </td>
+                <td>
+                    <span class="mono" title={entry.mapping}
+                        >{entry.mapping.length > 30
+                            ? entry.mapping.substring(0, 30) + "..."
+                            : entry.mapping}</span
+                    >
+                </td>
+                <td class="actions">
                     <Button
+                        size="small"
                         icon="mdiPencil"
-                        onclick={() => editString(entry.id, "name", entry.name)}
-                    />
-                </div>
-            </td>
-            <td>
-                {entry.baseUrl}
-                <div class="floating">
-                    <Button
-                        icon="mdiPencil"
-                        onclick={() =>
-                            editString(entry.id, "baseUrl", entry.baseUrl)}
-                    />
-                </div>
-            </td>
-            <td>
-                {entry.searchEndpoint}
-                <div class="floating">
-                    <Button
-                        icon="mdiPencil"
-                        onclick={() =>
-                            editString(
-                                entry.id,
-                                "searchEndpoint",
-                                entry.searchEndpoint
-                            )}
-                    />
-                </div>
-            </td>
-            <td>
-                <span title={entry.mapping}
-                    >{entry.mapping.length > 30
-                        ? entry.mapping.substring(0, 30) + "..."
-                        : entry.mapping}</span
-                >
-                <div class="floating">
-                    <Button
-                        icon="mdiPencil"
-                        onclick={() =>
-                            editString(entry.id, "mapping", entry.mapping)}
-                    />
-                </div>
-            </td>
-        {/snippet}
+                        onclick={() => openEditor(entry)}
+                    >
+                        Edit
+                    </Button>
+                </td>
+            {/snippet}
         </Table>
     </div>
 </SettingsPageContent>
@@ -123,30 +100,19 @@
         overflow-x: auto;
     }
 
-    td {
-        position: relative;
+    .mono,
+    .negative-tags {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+    }
 
-        .floating {
-            position: absolute;
-            top: 50%;
-            right: var(--space-xs);
-            transform: translateY(-50%);
+    .muted {
+        color: var(--color-text-muted);
+        opacity: 0.6;
+    }
 
-            opacity: 0;
-
-            transition: opacity var(--transition-fast);
-        }
-
-        &:hover .floating,
-        &:focus-within .floating {
-            opacity: 1;
-        }
-
-        @media (hover: none) {
-
-            .floating {
-                opacity: 1;
-            }
-        }
+    .actions {
+        width: 1%;
+        white-space: nowrap;
     }
 </style>

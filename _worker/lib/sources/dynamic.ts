@@ -114,7 +114,15 @@ export const createSourceFetcher = (config: any) => ({
     const url = new URL(`${config.baseUrl}${config.searchEndpoint}`);
     
     if (config.queryParam) {
-      url.searchParams.append(config.queryParam, options.isPool ? `pool:${query}` : query);
+      const baseQuery = options.isPool ? `pool:${query}` : query;
+      const negativeTerms = Array.isArray(mapping.negativeTags)
+        ? mapping.negativeTags
+            .map((t) => String(t).trim())
+            .filter(Boolean)
+            .map((t) => (t.startsWith("-") ? t : `-${t}`))
+        : [];
+      const fullQuery = [baseQuery, ...negativeTerms].filter(Boolean).join(" ");
+      url.searchParams.append(config.queryParam, fullQuery);
     }
     
     if (mapping.pageParam) {
