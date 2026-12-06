@@ -131,23 +131,6 @@
 
     <div class="group toggles">
         <Button
-            icon={vars.layout.viewMode == "collections"
-                ? "mdiFolderMultipleImage"
-                : "mdiViewGridOutline"}
-            active={vars.layout.viewMode == "collections"}
-            onclick={() => {
-                vars.layout.viewMode =
-                    vars.layout.viewMode == "collections"
-                        ? "grid"
-                        : "collections"
-            }}
-            title={vars.layout.viewMode == "collections"
-                ? "Exit Collections view"
-                : "Collections view"}
-            card
-            noMargin
-        />
-        <Button
             icon={mediaController.filters.favouritesOnly
                 ? "mdiStar"
                 : "mdiStarOutline"}
