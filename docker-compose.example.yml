@@ -50,7 +50,7 @@ services:
       - "thumbnails:/thumbnails:ro"
 
   db:
-    image: postgres:18
+    image: postgres:19
     restart: always
     ports:
       - 5432:5432
