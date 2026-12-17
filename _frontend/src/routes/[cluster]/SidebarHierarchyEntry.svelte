@@ -61,7 +61,7 @@
     <div class="entry-row">
         <div class="entry-btn">
             <Button
-                styleOverride="margin-left: calc(var(--space-sm) + {indent * 0.9}rem); text-transform: capitalize"
+                styleOverride="margin-left: calc(0.5rem + {indent}rem); text-transform: capitalize"
                 count={tagsController.tagMap[tagId].count}
                 title="Total: {tagsController.tagMap[tagId].count +
                     tagsController.tagMap[tagId]
@@ -218,8 +218,7 @@
 
     {#if hiddenChildren.length > 0}
         <Button
-            size="small"
-            styleOverride="margin-left: calc(var(--space-sm) + {(indent + 1) * 0.9}rem); color: var(--color-text-muted);"
+            styleOverride="margin-left: calc(0.5rem + {(indent + 1)}rem)"
             icon={showMore ? "mdiChevronUp" : "mdiDotsHorizontal"}
             onclick={() => (showMore = !showMore)}
         >

@@ -257,8 +257,7 @@
         border: 1px solid var(--border-color-1);
         border-radius: var(--radius-xl);
 
-        background-color: var(--surface-glass);
-        backdrop-filter: blur(16px);
+        background-color: var(--color-dark-level-1);
         box-shadow: var(--shadow-lg);
 
         .indicator {
@@ -325,8 +324,7 @@
         border: 1px solid var(--border-color-1);
         border-radius: var(--radius-xl);
 
-        background-color: var(--surface-glass);
-        backdrop-filter: blur(16px);
+        background-color: var(--color-dark-level-1);
         box-shadow: var(--shadow-lg);
 
         transition: transform var(--duration-slow) var(--ease-standard);
@@ -380,6 +378,5 @@
         inset: 0;
 
         background-color: var(--surface-overlay);
-        backdrop-filter: blur(6px);
     }
 </style>

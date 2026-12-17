@@ -11,18 +11,15 @@
 </script>
 
 <main class:mobile={layout.current == "mobile"}>
-    <div class="clear-action">
-        <Button
-            size="small"
-            icon="mdiBackspaceOutline"
-            onclick={() => {
-                selectedMediaIds.set([])
-                mediaController.selectedTags = []
-            }}
-        >
-            Clear selection
-        </Button>
-    </div>
+    <Button
+        icon="mdiBackspaceOutline"
+        onclick={() => {
+            selectedMediaIds.set([])
+            mediaController.selectedTags = []
+        }}
+    >
+        Clear
+    </Button>
     <SidebarSection>
         {#each Object.values(tagsController.tagMap)
             .filter(t => !t.parentId)
@@ -36,23 +33,13 @@
     main {
         scrollbar-width: none;
         scroll-padding: 38px;
-
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-xs);
-
-        max-height: calc(100vh - 64px);
-        padding-bottom: var(--space-lg);
-
-        .clear-action {
-            padding: 0 var(--space-xs);
-        }
+        overflow: scroll;
+        max-height: calc(100vh - 69px);
 
         &.mobile {
-            max-height: calc(100vh - 56px - var(--space-lg));
-            padding-top: var(--space-sm);
-            padding-bottom: var(--space-sm);
+            max-height: calc(100vh - 56px - 1rem);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
         }
     }
 </style>

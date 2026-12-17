@@ -81,12 +81,12 @@
         flex-direction: column;
         flex-shrink: 0;
 
-        width: 260px;
+        width: 250px;
         height: 100vh;
         height: 100dvh;
-        border-right: 1px solid var(--divider-color);
+        border-right: 1px solid var(--border-color-base);
 
-        background: var(--color-dark-level-lower);
+        background: var(--color-dark-level-1);
 
         -webkit-app-region: drag;
 
@@ -95,10 +95,9 @@
         }
 
         section {
-            overflow-y: auto;
             flex-grow: 1;
-            padding-top: var(--space-sm);
-            border-top: 1px solid var(--divider-color);
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color-base);
 
             &::-webkit-scrollbar {
                 display: none;
@@ -112,18 +111,16 @@
         }
 
         &.windowControlsSpacerVisible {
-            padding-top: var(--space-xl);
+            padding-top: 1.5rem;
         }
 
         .header {
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto auto auto;
-            gap: var(--space-xs);
+            gap: 0.25rem;
             align-items: center;
 
-            padding: var(--space-sm) var(--space-md);
-
-            background: var(--color-dark-level-1);
+            padding: 0.5rem;
 
             -webkit-app-region: no-drag;
         }
