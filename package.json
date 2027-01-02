@@ -26,6 +26,6 @@
     "@playwright/test": "^1.65.1",
     "@types/mime-types": "^3.0.1",
     "prettier": "^3.10.1",
-    "prisma": "^7.10.1"
+    "prisma": "^8.0.0"
   }
 }
